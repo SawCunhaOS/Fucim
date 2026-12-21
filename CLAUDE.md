@@ -23,6 +23,7 @@ Orientações para o Claude Code (claude.ai/code) neste repositório. Respostas 
 - **O passado não muda.** Todo registro copia nome e quantidade. Mudança de cadastro só vale dali em diante (`MealPlan.since`). O app nunca altera um registro sozinho; só a pessoa corrige ou apaga.
 - **Tudo do bicho fica na ficha dele.**
 - **Nunca** sugira vacina, dose, remédio ou diagnóstico.
+- **Cruzamento é opcional** e só aparece para quem liga no cadastro. A previsão de parto usa a faixa do Manual Merck contada da cruza (cão 58 a 72 dias, gato 64 a 66, coelho cerca de 31); a data do veterinário sempre vale mais.
 - Uma pessoa por aparelho: sem compartilhar nem sincronizar.
 
 ## Desenho

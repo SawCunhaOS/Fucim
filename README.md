@@ -20,6 +20,8 @@ O desenho está completo no protótipo (`docs/prototipo/index.html`, abra no nav
 | Rotina de comida e estoque de ração | Sim | **Sim** |
 | Hoje: marcar e desmarcar refeições | Sim | **Sim** |
 | Areia, remédios, passeio e banho | Sim | Não |
+| Jeito de cada bicho e como fazer cada cuidado | Sim | Não |
+| Cruzamento: cio, cruza, gestação e filhotes | Sim | Não |
 | Vacinas e caderneta | Sim | Não |
 | Veterinário, sintomas e clínicas com "Ligar" | Sim | Não |
 | Gastos, preços e relatório por bicho | Sim | Não |
