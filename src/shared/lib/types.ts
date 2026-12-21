@@ -5,7 +5,8 @@ export type Coat = (typeof COATS)[number];
 export type Sex = '' | 'femea' | 'macho';
 
 export const FUR = ['#e8a55b', '#c98a4b', '#8f9298', '#33363b', '#f3efe6', '#7a5438'];
-export const CARD = ['#a9d8ee', '#f4c6d9', '#ffd45c', '#b9dfb0', '#d3c5f2', '#f8b6a2'];
+/** Card colours: dark text reads well on all six, and they stay apart under colour blindness (tested in colors.test.ts). */
+export const CARD = ['#84c8fd', '#e3b3c9', '#ffd45c', '#aaeec0', '#e4d9ff', '#fbaf78'];
 
 export interface Pet { id: string; name: string; species: Species; sex: Sex; birth: string; allergies: string; fur: string; coat: Coat; color: string }
 /** Stock in grams. */

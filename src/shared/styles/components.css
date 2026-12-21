@@ -16,7 +16,7 @@
 /* cards of the day */
 .grid { display: grid; gap: 12px; align-items: start; }
 .card { display: grid; gap: 8px; padding: 10px; border-radius: 28px; background: var(--fill); }
-.card.plain { margin-top: 12px; padding: 18px; } .card.pet { --muted: light-dark(#41494b, #c3cbca); }
+.card.plain { margin-top: 12px; padding: 18px; } .card.pet { --muted: light-dark(#272d2f, #dde3e2); }
 .card .btn { background: light-dark(#ffffffc7, #ffffff1f); }
 .pet__head { display: flex; align-items: center; gap: 12px; } .pet__head h2 { font-size: 24px; } .pet__head a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; } .pet__head p { color: var(--muted); }
 .thumb { flex: none; width: 76px; height: 76px; padding: 4px 3px 0; overflow: hidden; border-radius: 22px; background: light-dark(#ffffff70, var(--c)); }
@@ -27,7 +27,7 @@
 
 /* pets */
 .tiles, .trio { display: grid; gap: 12px; } .tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } .trio { grid-template-columns: repeat(3, 1fr); max-width: 520px; margin-bottom: 20px; }
-.tile { display: grid; align-content: start; overflow: hidden; border-radius: 28px; padding: 16px 16px 0; background: var(--fill); text-decoration: none; } .tile b { font: 600 21px/1.2 var(--title); } .tile small { --muted: light-dark(#41494b, #c3cbca); } .tile .portrait { height: 130px; margin-top: 8px; } .trio .tile { padding: 10px 4px 0; border-radius: 22px; } .trio .portrait { height: 96px; margin: 0; }
+.tile { display: grid; align-content: start; overflow: hidden; border-radius: 28px; padding: 16px 16px 0; background: var(--fill); text-decoration: none; } .tile b { font: 600 21px/1.2 var(--title); } .tile small { --muted: light-dark(#272d2f, #dde3e2); } .tile .portrait { height: 130px; margin-top: 8px; } .trio .tile { padding: 10px 4px 0; border-radius: 22px; } .trio .portrait { height: 96px; margin: 0; }
 .tile--new { place-content: center; justify-items: center; gap: 6px; min-height: 200px; padding: 16px; background: none; border: 2px dashed var(--edge); font-weight: 600; }
 
 /* forms */

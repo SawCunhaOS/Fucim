@@ -1,8 +1,11 @@
 /* Each pet's colour (--c) generates its own tones; everything else is neutral. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f3f3f0, #0e1011); --surface: light-dark(#fff, #1a1d1f); --surface-2: light-dark(#ecece7, #282c2f);
-  --ink: light-dark(#16181a, #f3f4f2); --muted: light-dark(#595f62, #a9b0b3); --edge: light-dark(#858b8d, #788083); --late: light-dark(#a01818, #ffb3a8);
+  --bg: light-dark(#eeeee9, #0e1011); --surface: light-dark(#fff, #1e2224); --surface-2: light-dark(#e8e8e2, #2d3235);
+  --ink: light-dark(#16181a, #f3f4f2); --muted: light-dark(#444b4e, #c5cccf); --edge: light-dark(#6c7376, #a0a9ac); --late: light-dark(#8f1010, #ffbdb3);
   --title: Gabarito, system-ui, sans-serif; --text: Figtree, system-ui, sans-serif; --ease: cubic-bezier(.2, .8, .2, 1);
 }
-.card, .tile, .sheet { --fill: light-dark(var(--c, #fff), oklch(from var(--c, #333) .3 .05 h)); }
+/* on the dark theme the lightness of each colour carries over, so two hues that look alike still differ */
+.card, .tile, .sheet { --fill: light-dark(var(--c), oklch(from var(--c) calc(.27 + (l - .75) * .75) min(calc(c * .75), .085) h)); }
+.card.plain { --fill: var(--surface); }
+@media (prefers-contrast: more) { :root { --muted: var(--ink); --edge: var(--ink); } }

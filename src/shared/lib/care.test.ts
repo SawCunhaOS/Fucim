@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { daysLeft, emptyState, firstTomorrow, savePet, savePlan, tasksOn, toggleMeal } from './care';
 import type { AppState, Pet } from './types';
 
-const pet: Pet = { id: 'mingau', name: 'Mingau', species: 'gato', sex: 'macho', birth: '', allergies: '', fur: '#e8a55b', coat: 'tigrado', color: '#a9d8ee' };
+const pet: Pet = { id: 'mingau', name: 'Mingau', species: 'gato', sex: 'macho', birth: '', allergies: '', fur: '#e8a55b', coat: 'tigrado', color: '#84c8fd' };
 const morning = new Date(2026, 11, 21, 6, 0), DAY = '2026-12-21';
 const base = (now = morning): AppState => savePlan({ ...savePet(emptyState(), pet), foods: [{ id: 'f', name: 'Ração', pack: 3000, left: 100 }] }, { pet: 'mingau', food: 'f', grams: 30, times: ['07:30', '19:00'] }, now);
 const key = `${DAY}|mingau|07:30`;
