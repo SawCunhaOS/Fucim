@@ -1,0 +1,92 @@
+name: Publicar no GitHub Pages
+
+# Publishes from the version branches (release/1.0.0, release/1.1.0, ...) when package.json carries a version
+# that has no tag yet: bumping the version is what publishes. Then it tags vX.Y.Z and opens the GitHub Release.
+# Once published, the release branch is deleted: the tag vX.Y.Z keeps the version, and only the next release/ and develop remain.
+# develop holds the next major (2.0.0, 3.0.0) and does not publish.
+# Run workflow by hand on a tag (v1.0.0) or a release branch to republish it (a rollback, for instance).
+# ponytail: one Pages site per repo, so the last published version is the one online.
+on:
+  push:
+    branches: ['release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# one deploy at a time; never cancel a deploy already publishing
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  version:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      publish: ${{ steps.v.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        run: |
+          v=$(node -p "require('./package.json').version")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git ls-remote --exit-code --tags origin "refs/tags/v$v" > /dev/null; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::v$v already published; bump package.json to publish this branch."
+          fi
+
+  build:
+    needs: version
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  release:
+    needs: [version, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      V: ${{ needs.version.outputs.version }}
+    steps:
+      # a republish (Run workflow) keeps the existing tag and release
+      - run: gh release view "v$V" > /dev/null 2>&1 || gh release create "v$V" --target "$GITHUB_SHA" --title "Versão $V" --generate-notes
+      # the tag now holds the version; the deploy key is the one actor the ruleset lets delete release/**
+      - if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
+        uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      - if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
+        run: git push origin --delete "$GITHUB_REF_NAME"

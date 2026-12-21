@@ -1,0 +1,8 @@
+/* Each pet's colour (--c) generates its own tones; everything else is neutral. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f3f0, #0e1011); --surface: light-dark(#fff, #1a1d1f); --surface-2: light-dark(#ecece7, #282c2f);
+  --ink: light-dark(#16181a, #f3f4f2); --muted: light-dark(#595f62, #a9b0b3); --edge: light-dark(#858b8d, #788083); --late: light-dark(#a01818, #ffb3a8);
+  --title: Gabarito, system-ui, sans-serif; --text: Figtree, system-ui, sans-serif; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+.card, .tile, .sheet { --fill: light-dark(var(--c, #fff), oklch(from var(--c, #333) .3 .05 h)); }
