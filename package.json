@@ -1,6 +1,10 @@
 {
   "name": "fucim",
   "private": true,
+  "description": "O diário dos seus bichos: comida, vacinas, veterinário, areia e gastos. Gratuito, sem cadastro.",
+  "homepage": "https://fucim.sawcunhaos.com.br",
+  "license": "Apache-2.0",
+  "repository": "github:SawCunhaOS/Fucim",
   "version": "1.1.0",
   "type": "module",
   "scripts": {

@@ -30,4 +30,4 @@ Orientações para o Claude Code (claude.ai/code) neste repositório. Respostas 
 
 ## Desenho
 
-`docs/prototipo/index.html` foi a referência de todas as telas, textos e comportamentos da 1.0.0; `docs/fluxo.md` explica os fluxos e os critérios de aceite; `docs/telas/` tem as imagens. A cor de cada bicho (`--c`) gera os tons da tela dele; o resto é neutro. Fontes no próprio site, sem Google Fonts.
+`docs/prototipo/index.html` foi a referência de todas as telas, textos e comportamentos da 1.0.0; `docs/fluxo.md` explica os fluxos e os critérios de aceite; `docs/telas/app/` tem as imagens do app, usadas no README (refaça quando a tela mudar), e `docs/telas/` as do protótipo. A cor de cada bicho (`--c`) gera os tons da tela dele; o resto é neutro. Fontes no próprio site, sem Google Fonts.
