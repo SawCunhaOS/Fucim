@@ -112,7 +112,7 @@ function petOnScreen(): string {
   return live(s, id) ? id : '';
 }
 export function openForm(k: string, a = '', o: { values?: Record<string, Value>; next?: Next; why?: string; here?: string } = {}) {
-  if (k === 'ajustes') { openMenu(k); return; }
+  if (k === 'ajustes' || k === 'instalar') { openMenu(k); return; }
   if (!canOpen(snap.s, k, a)) return;
   const here = o.here ?? (petOnScreen() || (snap.sheet?.here ?? '')), first = missing(snap.s, k, FORMS[k](snap.s, a, here));
   if (first) { openForm(first.form, '', { next: { form: k, a, next: o.next }, why: first.why, here }); return; }

@@ -1,3 +1,4 @@
+import { useInstall } from '@/features/settings/install';
 import { dueText } from '@/app/labels';
 import { A, F, tone } from '@/app/parts';
 import { openForm, change, toggleFold, useApp } from '@/app/store';
@@ -70,14 +71,15 @@ export function HouseCard({ all }: { all: TodayTask[] }) {
 
 /** Only for who started from zero: what is missing for the app to really help. */
 export function ToDo() {
-  const { s } = useApp();
+  const { s } = useApp(), { installed } = useInstall();
   if (!s.setup) return null;
-  const living = s.pets.filter((p) => !p.arq), off = s.setup.dis, items: { k: string; icon: 'bowl' | 'litter' | 'vac' | 'clock'; text: string; f: [string, string] }[] = [];
+  const living = s.pets.filter((p) => !p.arq), off = s.setup.dis, items: { k: string; icon: 'bowl' | 'litter' | 'vac' | 'clock' | 'down2'; text: string; f: [string, string] }[] = [];
   living.filter((p) => !s.plan.some((x) => x.pet === p.id)).forEach((p) => items.push({ k: `c${p.id}`, icon: 'bowl', text: `Horários de comida ${of(p)}`, f: ['plano', p.id] }));
   if (living.some((p) => p.sp === 'gato') && !s.boxes.length) items.push({ k: 'b', icon: 'litter', text: 'Caixa de areia', f: ['caixa', ''] });
   living.filter((p) => !s.vax.some((v) => v.pet === p.id)).forEach((p) => items.push({ k: `v${p.id}`, icon: 'vac', text: `Vacinas ${of(p)}, da carteirinha`, f: ['vacina', `p:${p.id}`] }));
   if (!s.rem.ok) items.push({ k: 'r', icon: 'clock', text: 'Escolher os avisos', f: ['ajustes', ''] });
-  const left = items.filter((x) => !off.includes(x.k)).slice(0, 4);
+  if (!installed) items.push({ k: 'i', icon: 'down2', text: 'Instalar o Fucim no aparelho', f: ['instalar', ''] });
+  const left = items.filter((x) => !off.includes(x.k)).slice(0, 5);
   if (!left.length) return null;
   return (
     <section className="cd todo" style={{ marginBottom: 12 }}><h2 style={{ padding: '12px 0 2px' }}>Para completar</h2><ul className="list">{left.map((x) => (

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { F, tone } from '@/app/parts';
+import { F, M, tone } from '@/app/parts';
 import { animate, change, openForm } from '@/app/store';
+import { useInstall } from '@/features/settings/install';
 import { CARD } from '@/shared/lib/types';
 import { Face } from '@/shared/ui/Face';
 import { Icon, Mark, type IconName } from '@/shared/ui/Icon';
@@ -15,7 +16,7 @@ const ABOUT: [IconName, string, string][] = [
 
 /** The first opening: what it is, how it works, and then the first pet. */
 export function Welcome() {
-  const [step, setStep] = useState(0), title = useRef<HTMLHeadingElement>(null), moved = useRef(false);
+  const [step, setStep] = useState(0), title = useRef<HTMLHeadingElement>(null), moved = useRef(false), { installed } = useInstall();
   useEffect(() => { if (moved.current) { scrollTo(0, 0); title.current?.focus({ preventScroll: true }); } }, [step]);
   const go = (n: number) => { moved.current = true; document.documentElement.style.setProperty('--dx', n ? '1' : '-1'); animate(() => setStep(n)); };
   const start = () => { change((d) => { d.hi = true; }); openForm('pet'); };
@@ -37,7 +38,7 @@ export function Welcome() {
           <Point mark={<Icon name="plus" />} title="Registre o resto no botão +"><p>Vacina, ida ao veterinário, sintoma, peso ou compra. Tudo vai para a ficha do bicho.</p></Point>
           <Point mark={<Icon name="clock" />} title="Receba os avisos na agenda"><p>Em Ajustes, leve os horários para a agenda do celular e guarde um backup de vez em quando.</p></Point>
         </ol>
-        <div className="end"><button type="button" className="btn p" data-start onClick={start}>Cadastrar meu primeiro bicho</button></div>
+        <div className="end"><button type="button" className="btn p" data-start onClick={start}>Cadastrar meu primeiro bicho</button>{!installed && <M k="instalar">Instalar no aparelho antes</M>}</div>
       </>}
     </div>
   );

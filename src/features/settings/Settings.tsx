@@ -4,6 +4,7 @@ import { CopyButton } from '@/app/CopyButton';
 import { F, Item } from '@/app/parts';
 import { change, closeSheet, markBackup, openMenu, replaceAll, useApp } from '@/app/store';
 import { recordCount } from '@/features/forms/setup';
+import { useInstall } from './install';
 import { reminders } from '@/shared/lib/calendar';
 import { VERSIONS } from '@/shared/lib/changelog';
 import { emptyState } from '@/shared/lib/clean';
@@ -19,7 +20,7 @@ export const backupText = (s: State) => JSON.stringify(s);
 
 /** `ask`: opens already asking to start over. */
 export function Settings({ ask }: { ask?: string }) {
-  const { s } = useApp(), go = useNavigate(), r = s.rem, [days, setDays] = useState(String(r.dias)), [reset, setReset] = useState(ask === 'vazio'), n = reminders(s).length;
+  const { s } = useApp(), go = useNavigate(), r = s.rem, [days, setDays] = useState(String(r.dias)), [reset, setReset] = useState(ask === 'vazio'), n = reminders(s).length, { installed } = useInstall();
   const set = (p: Partial<Reminders>) => { change((d) => { d.rem = { ...d.rem, ...p, ok: true }; }); };
   // leaves first: the page on screen may be of a pet that is about to go
   const start = () => { closeSheet(); void Promise.resolve(go('/', { flushSync: true })).then(() => replaceAll(emptyState(), 'App vazio, como no primeiro acesso')); };
@@ -29,6 +30,7 @@ export function Settings({ ask }: { ask?: string }) {
       <label className="f" htmlFor="f_dias"><span>Vacinas e consultas: quantos dias antes</span><input id="f_dias" name="dias" inputMode="numeric" autoComplete="off" value={days} onChange={(e) => { setDays(e.target.value); const v = Math.round(Number(e.target.value)); if (v > 0 && v <= 90) set({ dias: v }); }} /></label>
       <div><button type="button" className="btn p" data-menu="agenda" disabled={!n} style={{ width: '100%' }} onClick={() => { set({}); openMenu('agenda'); }}>Levar para a agenda</button>
         <p className="sm mut" style={{ marginTop: 8 }}>{n ? `${pl(n, 'lembrete', 'lembretes')}. Mudou a rotina? Leve de novo e apague da agenda o que não usa mais.` : 'Nada para avisar ainda. Crie a rotina de um bicho primeiro.'}</p></div>
+      {!installed && <div style={part}><ul className="list"><li><Item menu="instalar" icon="down2" title="Instalar o Fucim" sub="Ícone no aparelho e tela cheia" /></li></ul></div>}
       <div style={part}><h3>Seus dados</h3><p className="sm mut" style={{ marginTop: 4 }}>Ficam só neste aparelho. Guarde uma cópia de vez em quando. <b>{s.bk ? `Último backup: ${rel(s.bk)}, em ${fd(s.bk)}.` : 'Nenhum backup feito ainda.'}</b></p>
         <div className="acts"><button type="button" className="btn" data-down="json" onClick={() => { download(`fucim-backup-${ago(0)}.json`, backupText(s), 'application/json'); markBackup(); }}>Baixar backup</button><CopyButton id="json" label="Copiar backup" text={() => backupText(s)} onDone={markBackup} /><F f="restaurar" className="btn">Restaurar backup</F><button type="button" className="btn" data-ask="vazio" onClick={() => setReset(true)}>Começar vazio</button></div>
         {reset && <div id="ask" ref={(el) => el?.scrollIntoView({ block: 'nearest' })}><p style={{ marginTop: 16 }} role="alert"><b>Começar vazio apaga {pl(s.pets.length, 'bicho', 'bichos')} e {pl(recordCount(s), 'registro', 'registros')}.</b> Baixe o backup antes se quiser guardar.</p><div className="acts"><button type="button" className="btn p" data-reset="vazio" onClick={start}>Apagar e continuar</button><button type="button" className="btn" data-noask autoFocus onClick={() => setReset(false)}>Cancelar</button></div></div>}</div>

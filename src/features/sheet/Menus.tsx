@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Call, F, Item, Ul, useClinic } from '@/app/parts';
 import { change, closeSheet, getApp, openForm, remove, useApp } from '@/app/store';
 import { CalendarSheet } from '@/features/settings/Calendar';
+import { InstallSheet } from '@/features/settings/Install';
 import { About, News, Settings } from '@/features/settings/Settings';
 import { useReport } from '@/features/today/HealthLines';
 import { TaskRow } from '@/features/today/TaskRow';
@@ -70,6 +71,7 @@ export function Menu({ k }: { k: string }) {
     case 'ontem': return <Yesterday />;
     case 'ajustes': return <Frame title="Ajustes e lembretes"><Settings ask={id} /></Frame>;
     case 'agenda': return <Frame title="Levar para a agenda"><CalendarSheet /></Frame>;
+    case 'instalar': return <Frame title="Instalar o Fucim"><InstallSheet /></Frame>;
     case 'novidades': return <Frame title="Novidades"><News /></Frame>;
     case 'sobre': return <Frame title="Sobre o app"><About /><div><F f="ajustes">Abrir ajustes e backup</F></div></Frame>;
     default: return <Register />;

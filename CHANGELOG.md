@@ -2,6 +2,12 @@
 
 O que mudou em cada versão. O app mostra este arquivo em Sobre > Novidades, e a publicação usa o trecho da versão nas notas da release.
 
+## 1.3.0 (22/12/2026)
+
+- Instalar o Fucim no aparelho: um toque onde o navegador permite, e o passo a passo no iPhone, no Android e no computador. Fica nas boas-vindas, em Hoje e em Ajustes.
+- No iPhone, o app avisa para levar o backup, porque o app instalado começa vazio.
+- A tela de instalar explica que, sem instalar, o Safari pode apagar os dados depois de 7 dias sem uso.
+
 ## 1.2.0 (22/12/2026)
 
 - Levar para a agenda agora abre a agenda: no Google Agenda, cada lembrete já vem preenchido; no iPhone, todos vão de uma vez para o Calendário.

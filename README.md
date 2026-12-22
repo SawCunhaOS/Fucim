@@ -45,6 +45,7 @@ As imagens usam dados de exemplo. Nomes, telefones e preços são inventados.
 | **Histórico** | Tudo o que aconteceu, com busca e filtros. Cada registro pode ser corrigido ou apagado. |
 | **Relatório** | Uma página para o veterinário, o hotel ou quem vai cuidar no seu lugar. |
 | **Cruzamento** | Opcional. Cio, cruza, gestação, nascimento, peso dos filhotes e família. Avisa quando os dois são parentes pelo cadastro. |
+| **Instalar** | Coloca o Fucim na tela inicial: um toque no Chrome e no Edge, passo a passo no iPhone e no Mac, com aviso para levar o backup. |
 | **Lembretes** | Abre cada horário no Google Agenda já preenchido, ou todos de uma vez no Calendário do iPhone ou em um arquivo `.ics`. Sem servidor, um site não consegue avisar com o app fechado. |
 
 ## Regras do produto
@@ -74,7 +75,7 @@ Para outras espécies o app não calcula. A data dada pelo veterinário sempre v
 
 ## Como foi validado
 
-- **Testes automatizados (Vitest, 72 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
+- **Testes automatizados (Vitest, 74 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, instalação, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
 - **Navegador:** roteiros completos no Chromium, de 320 a 1440 px, no claro e no escuro.
 - **Tipos e lint:** TypeScript estrito e ESLint com checagem de tipos, sem APIs depreciadas.
 - **Integração contínua:** cada push roda lint, testes e build no GitHub Actions.
