@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { DateItem } from '@/app/lists';
 import { dropDraft, readDraft } from '@/app/draft';
 import { A, F, M, Ring, tone } from '@/app/parts';
-import { change, openForm, setUi, useApp } from '@/app/store';
+import { change, openForm, openMenu, setUi, useApp } from '@/app/store';
 import { HouseCard, PetCard, ToDo, cardOpen } from '@/features/today/Cards';
-import { loadExample } from '@/features/welcome/Welcome';
 import { TaskRow } from '@/features/today/TaskRow';
 import { active, due, overdue, pending, pet, shiftOf, today, tomorrow, visitsToday, yesterday, type Due } from '@/shared/lib/care';
+import { hasNews, newsSeen } from '@/shared/lib/changelog';
 import { ago, diff } from '@/shared/lib/dates';
 import { and, cap, of, pl, the } from '@/shared/lib/text';
 import { CARD, type State } from '@/shared/lib/types';
@@ -21,7 +21,7 @@ function FirstTime({ archived }: { archived: boolean }) {
     <div className="in"><div className="hd"><div className="hh"><h1>Quem mora com você?</h1></div><p>Fucim é o diário dos seus bichos. Comece pelo primeiro: só o nome é obrigatório.</p></div>
       <div className="pcs" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))', maxWidth: 520, marginBottom: 18 }} aria-hidden="true">{looks.map(({ c, ...look }) => <span key={look.sp} className="pcard pc" style={{ ...tone(CARD[c]), minHeight: 0, paddingTop: 6 }}><span className="pt" style={{ gridRow: 3, height: 110 }}><Face look={look} /></span></span>)}</div>
       <F f="pet" className="btn p">Cadastrar bicho</F>
-      <div className="acts"><F f="restaurar">Já uso em outro aparelho</F><button type="button" className="lk" data-reset="ex" onClick={loadExample}>Ver um exemplo</button>{archived && <A className="lk" to="/bichos">Ver arquivados</A>}</div></div>
+      <div className="acts"><F f="restaurar">Já uso em outro aparelho</F>{archived && <A className="lk" to="/bichos">Ver arquivados</A>}</div></div>
   );
 }
 
@@ -46,6 +46,13 @@ function DraftLine() {
   const close = () => { dropDraft(); setDraft(null); };
   return <div className="b casa" style={{ marginBottom: 12 }}><div className="w" style={{ margin: 0 }}><p>Você parou em: <b>{draft.title}</b></p><span className="r2"><button type="button" className="lk" data-draft="1" onClick={() => { close(); openForm(draft.k, draft.a, { values: draft.v }); }}>Continuar</button><button type="button" className="lk" data-draft="" onClick={close}>Descartar</button></span></div></div>;
 }
+/** Shown once after each update. */
+function NewsLine() {
+  const [on, setOn] = useState(() => hasNews(true));
+  if (!on) return null;
+  const close = () => { newsSeen(); setOn(false); };
+  return <div className="b casa" id="news" style={{ marginBottom: 12 }}><div className="w" style={{ margin: 0 }}><p>O Fucim foi atualizado para a versão <b>{__APP_VERSION__}</b></p><span className="r2"><button type="button" className="lk" data-news onClick={() => { close(); openMenu('novidades'); }}>O que mudou</button><button type="button" className="lk" data-news-off onClick={close}>Dispensar</button></span></div></div>;
+}
 export const skipYesterday = () => change((d) => { d.skip = ago(1); return 'Ontem dispensado'; });
 
 export function TodayPage() {
@@ -58,7 +65,7 @@ export function TodayPage() {
       <div className="hd home"><div><p style={{ margin: 0 }}>{cap(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</p><h1>{title}</h1>{text && <p>{text}</p>}
         {pets.flatMap((p) => visitsToday(s, p.id)).map((d) => <p key={d.visit!.id}><b style={{ color: 'var(--ink)' }}>Consulta {of(pet(s, d.pet))} hoje{d.time ? ` às ${d.time}` : ''}</b></p>)}</div>
         {day.length > 0 && <div role="img" aria-label={`${done} de ${pl(day.length, 'cuidado feito', 'cuidados feitos')} hoje`}><Ring v={(done / day.length) * 100} big={`${done}/${day.length}`} small="hoje" color="light-dark(#1d7a4c,#5cc492)" /></div>}</div>
-      <DraftLine />
+      <NewsLine /><DraftLine />
       {left.length > 0 && <div className="b casa" style={{ marginBottom: 12 }}><div className="w" style={{ margin: 0 }}><p>Ontem {left.length === 1 ? 'ficou 1 cuidado' : `ficaram ${left.length} cuidados`} sem marcar</p><span className="r2"><M k="ontem">Ver</M><button type="button" className="lk" data-skip onClick={skipYesterday}>Dispensar</button></span></div></div>}
       <ToDo />
       <div className="day"><div className="pg">{open.map((p) => <PetCard key={p.id} p={p} all={all} />)}{closed.map((p, i) => <PetCard key={p.id} p={p} all={all} solo={closed.length % 2 === 1 && i === closed.length - 1} />)}</div>

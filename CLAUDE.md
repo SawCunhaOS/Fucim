@@ -18,7 +18,7 @@ Orientações para o Claude Code (claude.ai/code) neste repositório. Respostas 
 - **Regras** em `shared/lib`: `care` (rotina, Hoje, estoque), `money` (gastos e divisão), `breeding`, `history`, `report`, `calendar`. Recebem o estado; as que mudam algo dizem "Changes `s`" e só recebem a cópia. Teste a regra, não a tela.
 - **Formulários** em `features/forms` são dados (`FormDef`): campos, dicas, conferência e `save`. `parse.ts` lê o que foi digitado e `features/sheet` desenha. Um botão abre com `<F f="peso" a="id">`.
 - **Dados** em IndexedDB (`FucimDB`), com `localStorage` (`fucim:state`) de reserva. O formato é o mesmo do protótipo. `clean` confere cada campo na leitura. Campo novo em `types.ts` entra também em `clean`.
-- **Publicação:** `.github/workflows/deploy.yml` publica no GitHub Pages em push para `release/**`, só quando a versão do `package.json` ainda não tem tag; depois cria a tag e o GitHub Release. `sync-develop.yml` leva cada merge da release para a `develop`. Os dois precisam do secret `RELEASE_DEPLOY_KEY` (chave de deploy com escrita), e em Settings > Pages a Source precisa ser GitHub Actions.
+- **Publicação:** `.github/workflows/deploy.yml` publica no GitHub Pages em push para `release/**`, só quando a versão do `package.json` ainda não tem tag; depois cria a tag e o GitHub Release. `sync-develop.yml` leva cada merge da release para a `develop`. Toda versão nova precisa do seu trecho no `CHANGELOG.md` (o app, em Sobre > Novidades, e as notas da release leem dali; um teste confere). Os dois precisam do secret `RELEASE_DEPLOY_KEY` (chave de deploy com escrita), e em Settings > Pages a Source precisa ser GitHub Actions.
 
 ## Regras do produto
 

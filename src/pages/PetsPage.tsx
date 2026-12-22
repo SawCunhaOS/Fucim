@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router';
 import { dueText } from '@/app/labels';
 import { Calendar, ClinicItem, DateItem } from '@/app/lists';
 import { A, Add, Avatar, Empty, Fold, Head, Sec, Ul, tone } from '@/app/parts';
@@ -6,7 +5,6 @@ import { change, openForm, useApp } from '@/app/store';
 import { birthWindow, windowText } from '@/shared/lib/breeding';
 import { active, calm, due, live, overdue, pet, soon, today } from '@/shared/lib/care';
 import { age, diff, fd, month } from '@/shared/lib/dates';
-import { addBreedingExample, isExample } from '@/shared/lib/example';
 import { petUrl } from '@/shared/lib/routes';
 import { cap, join, kindOf, of, pl } from '@/shared/lib/text';
 import type { Pet } from '@/shared/lib/types';
@@ -16,7 +14,7 @@ import { Icon } from '@/shared/ui/Icon';
 export const bringBack = (p: Pet) => change((d) => { delete pet(d, p.id)?.arq; return `${p.name} está de volta`; });
 
 export function PetsPage() {
-  const { s, ui } = useApp(), go = useNavigate(), all = today(s), pets = active(s), archived = s.pets.filter((p) => p.arq);
+  const { s, ui } = useApp(), all = today(s), pets = active(s), archived = s.pets.filter((p) => p.arq);
   const dates = due(s), late = dates.filter((d) => diff(d.date) < 0), ahead = dates.filter((d) => diff(d.date) >= 0), near = ahead.filter((d) => diff(d.date) <= 60), shown = ui.fold.datas || !near.length ? ahead : near;
   const births = s.cruz.filter((c) => c.st === 'sim' && !c.parto && live(s, c.pet) && birthWindow(s, c));
   const groups = ([['Vencidas', late], ['Este mês', ahead.filter((d) => d.date.startsWith(month(0)))], ['Depois', shown.filter((d) => !d.date.startsWith(month(0)))]] as const).filter(([, l]) => l.length);
@@ -34,7 +32,6 @@ export function PetsPage() {
           {near.length > 0 && near.length < ahead.length && <p style={{ paddingBlock: 6 }}><Fold k="datas" more={`Mais ${pl(ahead.length - near.length, 'data', 'datas')}`} less="Só 60 dias" /></p>}
         </Sec>}
         {pets.length > 0 && <Sec id="clinicas" title="Clínicas" right={<Add f="clinica">Clínica</Add>}>{s.clin.length ? <Ul>{s.clin.map((c) => <ClinicItem key={c.id} c={c} who />)}</Ul> : <Empty>Guarde o telefone para ligar com um toque.</Empty>}</Sec>}
-        {isExample(s) && !pet(s, 'amora') && <p className="mut sm" style={{ margin: '20px 4px 0' }}>Quer ver cio, gestação e filhotes? <button type="button" className="lk" data-demo onClick={() => { change((d) => { addBreedingExample(d); return 'Exemplo de cruzamento incluído'; }); void go(petUrl('amora', 'cruzamento')); }}>Incluir exemplo de cruzamento</button></p>}
         {archived.length > 0 && <Sec id="arq" title="Arquivados"><Ul>{archived.map((p) => <li key={p.id} className="rw"><A className="it" to={petUrl(p.id)}><Avatar p={p} /><span className="m"><b>{p.name}</b><small>Desde {fd(p.arq!)}</small></span></A><button type="button" className="lk" data-unarq={p.id} onClick={() => bringBack(p)}>Reativar</button></li>)}</Ul></Sec>}
       </div></div>
   );

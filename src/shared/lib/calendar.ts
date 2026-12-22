@@ -1,5 +1,5 @@
 import { active, live, usedOn } from './care';
-import { addDays, ago, at, diff, iso, list } from './dates';
+import { addDays, ago, at, diff, fd, hhmm, iso, list } from './dates';
 import { and, join, pl } from './text';
 import type { State } from './types';
 
@@ -12,7 +12,7 @@ function fold(line: string) {
   for (const c of line) { const n = encoder.encode(c).length; if (size + n > 74) { out.push(cur); cur = ' '; size = 1; } cur += c; size += n; }
   return [...out, cur].join('\r\n');
 }
-interface Event { id: string; day: string; time: string; title: string; note?: string; every?: number; until?: string; /** days ahead for a first alert */ ahead?: number }
+export interface Event { id: string; day: string; time: string; title: string; note?: string; every?: number; until?: string; /** days ahead for a first alert */ ahead?: number }
 
 /**
  * The reminders the person turned on, as calendar events. A web app cannot ring while closed without a server; the phone's calendar can.
@@ -41,9 +41,18 @@ export function reminders(s: State): Event[] {
   }
   return out;
 }
+/** "Todo dia, às 07:30" */
+export const eventWhen = (e: Event) => `${e.every ? (e.every > 1 ? `A cada ${e.every} dias` : 'Todo dia') : fd(e.day)}, às ${e.time}${e.until ? `, até ${fd(e.until)}` : ''}`;
+const utc = (d: Date) => `${d.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+/** Opens Google Calendar with the event already filled in; the person only has to save it. */
+export function googleLink(e: Event): string {
+  const start = at(e.day, e.time), end = new Date(start.getTime() + 15 * 6e4), rule = `RRULE:FREQ=DAILY${(e.every ?? 1) > 1 ? `;INTERVAL=${e.every}` : ''}${e.until ? `;UNTIL=${utc(at(e.until, '23:59'))}` : ''}`;
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates: `${stamp(iso(start), hhmm(start))}/${stamp(iso(end), hhmm(end))}`, ctz: Intl.DateTimeFormat().resolvedOptions().timeZone, ...(e.note && { details: e.note }), ...(e.every && { recur: rule }) });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+}
 /** The .ics file for the phone's calendar. Times are local, without a time zone: 8 am is 8 am wherever the phone is. */
 export function calendarFile(s: State): string {
-  const now = `${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+  const now = utc(new Date());
   const alarm = (trigger: string, text: string) => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${safe(text)}`, `TRIGGER:${trigger}`, 'END:VALARM'];
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SawCunhaOS//Fucim//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Fucim',
     ...reminders(s).flatMap((e) => [

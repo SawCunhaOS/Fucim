@@ -28,6 +28,7 @@ const PATHS = {
   edit: 'M4 20h4L19 9l-4-4L4 16Z',
   plus: 'M12 5v14M5 12h14',
   x: 'M6 6l12 12M18 6 6 18',
+  code: 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
   back: 'm15 6-6 6 6 6', sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z', down2: 'M12 4v11m-5-5 5 5 5-5M5 20h14', print: 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7Z',
 };
 export type IconName = keyof typeof PATHS;

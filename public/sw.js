@@ -15,12 +15,14 @@ async function prepare() {
 // a failure here only means the files are saved as they are used
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(prepare().catch(() => undefined)); });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== 'fucim-agenda').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // the reminders file is made on the device and left in a cache of its own
+  if (new URL(req.url).pathname.endsWith('/fucim-lembretes.ics')) { e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.error())); return; }
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match('./'))));

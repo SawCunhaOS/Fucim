@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { F, tone } from '@/app/parts';
-import { animate, change, openForm, replaceAll } from '@/app/store';
-import { example } from '@/shared/lib/example';
+import { animate, change, openForm } from '@/app/store';
 import { CARD } from '@/shared/lib/types';
 import { Face } from '@/shared/ui/Face';
 import { Icon, Mark, type IconName } from '@/shared/ui/Icon';
 
-export const loadExample = () => replaceAll(example(), 'Este é um exemplo. Para apagar, use Começar do zero');
 const FACES = [{ sp: 'gato', fur: '#e8a55b', pat: 'tigrado', c: 1 }, { sp: 'cachorro', fur: '#c98a4b', pat: 'liso', c: 0 }, { sp: 'coelho', fur: '#f3efe6', pat: 'liso', c: 5 }] as const;
 const Point = ({ mark, title, children }: { mark: ReactNode; title: string; children: ReactNode }) => <li><span className="dot">{mark}</span><div><b>{title}</b>{children}</div></li>;
 const ABOUT: [IconName, string, string][] = [
@@ -39,7 +37,7 @@ export function Welcome() {
           <Point mark={<Icon name="plus" />} title="Registre o resto no botão +"><p>Vacina, ida ao veterinário, sintoma, peso ou compra. Tudo vai para a ficha do bicho.</p></Point>
           <Point mark={<Icon name="clock" />} title="Receba os avisos na agenda"><p>Em Ajustes, leve os horários para a agenda do celular e guarde um backup de vez em quando.</p></Point>
         </ol>
-        <div className="end"><button type="button" className="btn p" data-start onClick={start}>Cadastrar meu primeiro bicho</button><button type="button" className="lk" data-reset="ex" onClick={loadExample}>Ver um exemplo antes</button></div>
+        <div className="end"><button type="button" className="btn p" data-start onClick={start}>Cadastrar meu primeiro bicho</button></div>
       </>}
     </div>
   );

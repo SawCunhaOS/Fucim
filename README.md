@@ -29,13 +29,13 @@ No computador, o menu fica ao lado, com todos os bichos e o que falta em cada um
 <tr><td align="center" valign="top"><img src="docs/telas/app/computador-hoje.webp" width="400" alt="Hoje no computador, com menu lateral"><br><b>Hoje</b></td><td align="center" valign="top"><img src="docs/telas/app/computador-ficha.webp" width="400" alt="Ficha da Frida no computador"><br><b>Ficha</b></td></tr>
 </table>
 
-As imagens usam os dados do exemplo que vem no app. Nomes, telefones e preços são inventados.
+As imagens usam dados de exemplo. Nomes, telefones e preços são inventados.
 
 ## O que faz
 
 | Parte | Conteúdo |
 |---|---|
-| **Boas-vindas** | Na primeira abertura, explica o que é o app e como usar, e pede o primeiro cadastro. Só o nome é obrigatório. Também dá para restaurar um backup ou ver um exemplo. |
+| **Boas-vindas** | Na primeira abertura, explica o que é o app e como usar, e pede o primeiro cadastro. Só o nome é obrigatório. Também dá para restaurar um backup de outro aparelho. |
 | **Hoje** | O que falta em cada turno. Um toque marca, outro desfaz. Mostra datas vencidas, consulta do dia, ração e areia acabando, e o que ficou de ontem sem marcar. |
 | **Bichos** | Um cartão para cada um, agenda de vacinas e consultas, clínicas com botão Ligar e os arquivados. |
 | **Ficha** | Resumo, saúde, rotina, gastos e histórico do bicho, com fotos, documentos e o jeito dele: medos, manias, o que pode comer. |
@@ -45,7 +45,7 @@ As imagens usam os dados do exemplo que vem no app. Nomes, telefones e preços s
 | **Histórico** | Tudo o que aconteceu, com busca e filtros. Cada registro pode ser corrigido ou apagado. |
 | **Relatório** | Uma página para o veterinário, o hotel ou quem vai cuidar no seu lugar. |
 | **Cruzamento** | Opcional. Cio, cruza, gestação, nascimento, peso dos filhotes e família. Avisa quando os dois são parentes pelo cadastro. |
-| **Lembretes** | Leva os horários para a agenda do celular em um arquivo `.ics`. Sem servidor, um site não consegue avisar com o app fechado. |
+| **Lembretes** | Abre cada horário no Google Agenda já preenchido, ou todos de uma vez no Calendário do iPhone ou em um arquivo `.ics`. Sem servidor, um site não consegue avisar com o app fechado. |
 
 ## Regras do produto
 
@@ -57,7 +57,7 @@ As imagens usam os dados do exemplo que vem no app. Nomes, telefones e preços s
 
 ## Dados e privacidade
 
-- **Onde ficam:** IndexedDB do navegador (banco `FucimDB`). Se o IndexedDB não estiver disponível, o app usa o `localStorage` (chave `fucim:state`). Os registros não são enviados a nenhum servidor.
+- **Onde ficam:** IndexedDB do navegador (banco `FucimDB`). Se o IndexedDB não estiver disponível, o app usa o `localStorage` (chave `fucim:state`). Os registros não são enviados a nenhum servidor. A única saída é escolha da pessoa: ao tocar em um lembrete para o Google Agenda, o título e o horário dele vão para o Google.
 - **Backup:** arquivo JSON com tudo, que pode ser restaurado em outro aparelho. Limpar os dados do navegador apaga os registros, então vale guardar uma cópia.
 - **Dado guardado é entrada não confiável:** cada campo é conferido em `clean` antes de chegar à tela. O que não der para ler é guardado à parte, com aviso.
 - **Fotos** são reduzidas no próprio aparelho antes de guardar.
@@ -74,7 +74,7 @@ Para outras espécies o app não calcula. A data dada pelo veterinário sempre v
 
 ## Como foi validado
 
-- **Testes automatizados (Vitest, 70 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
+- **Testes automatizados (Vitest, 72 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
 - **Navegador:** roteiros completos no Chromium, de 320 a 1440 px, no claro e no escuro.
 - **Tipos e lint:** TypeScript estrito e ESLint com checagem de tipos, sem APIs depreciadas.
 - **Integração contínua:** cada push roda lint, testes e build no GitHub Actions.
@@ -104,7 +104,11 @@ docs           protótipo, fluxos, marca e imagens das telas
 
 A arquitetura está no [`CLAUDE.md`](CLAUDE.md). O desenho começou em um [protótipo](docs/prototipo/index.html), com os [fluxos e critérios de aceite](docs/fluxo.md).
 
-**Publicação:** GitHub Pages pelo GitHub Actions, a cada versão nova numa branch `release/X.Y.Z`. As versões estão em [Releases](https://github.com/SawCunhaOS/Fucim/releases).
+**Publicação:** GitHub Pages pelo GitHub Actions, a cada versão nova numa branch `release/X.Y.Z`. As novidades de cada versão estão no [`CHANGELOG.md`](CHANGELOG.md) e em [Releases](https://github.com/SawCunhaOS/Fucim/releases).
+
+## Quem faz
+
+Desenvolvedor principal: **Samuel Gonçalves Cunha**, no [SawCunha Open System](https://github.com/SawCunhaOS).
 
 ## Contribuir
 
