@@ -12,6 +12,7 @@ Gratuito, sem anúncios, sem cadastro e sem servidor: os dados ficam só no nave
 
 ## O que tem
 
+- **Boas-vindas:** na primeira abertura, o que é, como usar e o cadastro do primeiro bicho.
 - **Hoje:** o que falta em cada turno, com um toque para marcar e outro para desfazer. O que ficou de ontem pode ser marcado depois.
 - **Bichos:** ficha com retrato, saúde, rotina, gastos e histórico; o jeito de cada um; fotos e documentos; arquivo para quem já não está em casa.
 - **Saúde:** caderneta de vacinação com selos, remédios, idas ao veterinário, sintomas, peso e clínicas com "Ligar".

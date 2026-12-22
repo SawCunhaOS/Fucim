@@ -60,6 +60,7 @@ export interface State {
   syms: Symptom[]; docs: Doc[]; clin: Clinic[]; cios: Heat[]; cruz: Mating[]; fil: Pup[]; fw: PupWeight[]; buys: Buy[];
   sand: Sand; rem: Reminders;
   /** first steps still offered to who started from zero, minus the dismissed */ setup?: { dis: string[] };
+  /** the welcome was already seen */ hi?: boolean;
   /** day whose leftovers were dismissed */ skip?: string;
   /** day of the last backup */ bk?: string;
 }

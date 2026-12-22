@@ -93,6 +93,6 @@ export function clean(raw: unknown): State | null {
     ...(out as unknown as Pick<State, ListName>), v: 1,
     sand: { pkg: amount(a.pkg) || 12, left: amount(a.left) || 0, use: amount(a.use) || 3, ...(a.off ? { off: true } : {}) },
     rem: { refeicao: !!m.refeicao, areia: !!m.areia, remedio: !!m.remedio, saude: !!m.saude, dias: amount(m.dias) || 7, ...(m.ok ? { ok: true } : {}) },
-    ...(isObject(src.setup) && { setup: { dis: texts(src.setup.dis) } }), ...(isDay(src.skip) && { skip: src.skip }), ...(isDay(src.bk) && { bk: src.bk }),
+    ...(isObject(src.setup) && { setup: { dis: texts(src.setup.dis) } }), ...(src.hi === true && { hi: true }), ...(isDay(src.skip) && { skip: src.skip }), ...(isDay(src.bk) && { bk: src.bk }),
   };
 }

@@ -1,0 +1,11 @@
+/* First opening: what the app is, how it works, then the first pet. No menu around it */
+body[data-k=welcome] { padding: 0; }
+body[data-k=welcome] :is(.chrome, .foot) { display: none; }
+.wel { min-height: 100dvh; max-width: 560px; margin-inline: auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.wel .top { display: flex; align-items: center; min-height: 44px; font: 600 20px/1 var(--h); gap: 8px; } .wel .top .ico { margin-left: -10px; } .wel .top .mk { width: 28px; height: 28px; } .wel .top .n { margin-left: auto; font: 500 14px/1 Figtree, sans-serif; color: var(--mut); }
+.wel h1 { font-size: clamp(32px, 9vw, 42px); } .wel .lead { font-size: 18px; color: var(--mut); margin-top: 8px; }
+.wel .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .wel .trio span { background: var(--c); border-radius: 26px; padding: 14px 8px 0; aspect-ratio: 1 / 1.05; overflow: hidden; }
+.wel .pts { display: grid; gap: 16px; } .wel .pts > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; } .wel .pts p { color: var(--mut); margin-top: 2px; }
+.wel .pts .num { font: 600 19px/1 var(--h); } .wel .pts .b { margin-top: 10px; pointer-events: none; }
+.wel .end { position: sticky; bottom: 0; margin-top: auto; display: grid; gap: 6px; padding-block: 12px 4px; background: var(--bg); } .wel .end .btn { min-height: 56px; font-size: 17px; } .wel .end .lk { justify-self: center; }
+.wel .k i .ic { stroke-dashoffset: 0; }

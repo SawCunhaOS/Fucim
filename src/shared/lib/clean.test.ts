@@ -10,7 +10,7 @@ describe('dados guardados e backups', () => {
   it('recusa o que não é um estado do Fucim', () => { for (const x of [null, 'oi', '{}', [], {}, { v: 2, pets: [] }, { v: 1, pets: {} }, { v: 1, pets: [], log: 'x' }]) expect(clean(x)).toBeNull(); });
   it('devolve idêntico tudo o que o app grava', () => {
     const s = example(); addBreedingExample(s);
-    s.buys[0].prev = { 'fg|': { split: { frida: 1 }, nm: 'X' } }; s.setup = { dis: ['r'] }; s.skip = s.bk = '2026-12-20';
+    s.buys[0].prev = { 'fg|': { split: { frida: 1 }, nm: 'X' } }; s.setup = { dis: ['r'] }; s.hi = true; s.skip = s.bk = '2026-12-20';
     expect(clean(JSON.stringify(s))).toEqual(json(s));
     expect(clean(json(emptyState()))).toEqual(emptyState());
   });

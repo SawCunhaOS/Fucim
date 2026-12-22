@@ -2,19 +2,18 @@ import { useState } from 'react';
 import { DateItem } from '@/app/lists';
 import { dropDraft, readDraft } from '@/app/draft';
 import { A, F, M, Ring, tone } from '@/app/parts';
-import { change, openForm, replaceAll, setUi, useApp } from '@/app/store';
+import { change, openForm, setUi, useApp } from '@/app/store';
 import { HouseCard, PetCard, ToDo, cardOpen } from '@/features/today/Cards';
+import { loadExample } from '@/features/welcome/Welcome';
 import { TaskRow } from '@/features/today/TaskRow';
 import { active, due, overdue, pending, pet, shiftOf, today, tomorrow, visitsToday, yesterday, type Due } from '@/shared/lib/care';
 import { ago, diff } from '@/shared/lib/dates';
-import { example } from '@/shared/lib/example';
 import { and, cap, of, pl, the } from '@/shared/lib/text';
 import { CARD, type State } from '@/shared/lib/types';
 import { Face } from '@/shared/ui/Face';
 import { Icon } from '@/shared/ui/Icon';
 
 const SHIFTS = ['manhã', 'tarde', 'noite'];
-const loadExample = () => replaceAll({ ...example() }, 'Este é um exemplo. Para apagar, use Começar do zero');
 
 function FirstTime({ archived }: { archived: boolean }) {
   const looks = [{ sp: 'gato', fur: '#e8a55b', pat: 'tigrado', c: 1 }, { sp: 'cachorro', fur: '#c98a4b', pat: 'liso', c: 0 }, { sp: 'coelho', fur: '#f3efe6', pat: 'liso', c: 5 }] as const;

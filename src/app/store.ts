@@ -169,6 +169,6 @@ export function remove(list: Deletable, id: string) {
   });
 }
 /** Replaces everything, as a restore or a fresh start does. */
-export const replaceAll = (next: State, msg: string) => { change((d) => { delete d.setup; delete d.skip; delete d.bk; Object.assign(d, next); return msg; }); set({ ui: { ...UI } }); };
+export const replaceAll = (next: State, msg: string) => { change((d) => { delete d.setup; delete d.skip; delete d.bk; delete d.hi; Object.assign(d, next); return msg; }); set({ ui: { ...UI } }); };
 export const markBackup = () => { const s = structuredClone(snap.s); s.bk = ago(0); set({ s }); persist(); };
 export const forgetUnreadable = () => set({ unreadable: null });

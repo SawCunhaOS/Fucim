@@ -4,6 +4,7 @@ import { CopyButton } from '@/app/CopyButton';
 import { A, Avatar, F, M, tone, useGo } from '@/app/parts';
 import { clearFresh, fixHour, forgetUnreadable, openMenu, retry, setUi, undo, useApp } from '@/app/store';
 import { SheetHost } from '@/features/sheet/SheetHost';
+import { Welcome } from '@/features/welcome/Welcome';
 import { active, overdue, pending, pet, today } from '@/shared/lib/care';
 import { isExample } from '@/shared/lib/example';
 import { petUrl, sameTabs, screenOf, type Screen } from '@/shared/lib/routes';
@@ -69,19 +70,19 @@ function ToastBar() {
 
 /** Everything around the screens: navigation, warnings, the sheet and the notice. */
 export function Layout() {
-  const { pathname } = useLocation(), go = useNavigate(), move = useGo(), { s, ui, sheetOpen } = useApp(), { screen, pet: id } = screenOf(pathname), inner = INNER.includes(screen), color = screen === 'bicho' ? pet(s, id)?.col : undefined;
+  const { pathname } = useLocation(), go = useNavigate(), move = useGo(), { s, ui, sheetOpen } = useApp(), { screen, pet: id } = screenOf(pathname), first = !s.pets.length && !s.hi, inner = INNER.includes(screen), color = screen === 'bicho' ? pet(s, id)?.col : undefined;
   useScreenChange(); useKeepFocus();
   // the top bar takes the pet's colour on its page
-  useLayoutEffect(() => { document.body.dataset.k = screen; document.body.style.setProperty('--pf', color ? `light-dark(${color},oklch(from ${color} calc(.27 + (l - .75)*.75) min(calc(c*.75),.085) h))` : 'var(--bg)'); }, [screen, color]);
+  useLayoutEffect(() => { document.body.dataset.k = first ? 'welcome' : screen; document.body.style.setProperty('--pf', color ? `light-dark(${color},oklch(from ${color} calc(.27 + (l - .75)*.75) min(calc(c*.75),.085) h))` : 'var(--bg)'); }, [screen, color, first]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (sheetOpen || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('input,textarea,select')) return;
+      if (first || sheetOpen || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('input,textarea,select')) return;
       if (e.key.toLowerCase() === 'n') { e.preventDefault(); openMenu('reg'); }
       if (e.key === '/') { e.preventDefault(); clearPet(); void go('/historico'); setTimeout(() => document.querySelector<HTMLElement>('#q')?.focus(), 80); }
     };
     addEventListener('keydown', on);
     return () => removeEventListener('keydown', on);
-  }, [go, sheetOpen]);
+  }, [go, sheetOpen, first]);
   const back = () => { move(screen === 'caderneta' ? petUrl(id, 'saude') : screen === 'cruzamento' ? petUrl(id) : screen === 'historico' ? '/' : screen === 'relatorio' && pet(s, ui.report) ? petUrl(ui.report) : '/bichos'); };
   return (
     <>
@@ -95,7 +96,7 @@ export function Layout() {
         <F id="bSet" f="ajustes" className="ico" label="Ajustes e lembretes"><Icon name="sliders" /><span className="ds">Ajustes</span></F>
       </header>
       <Warning />
-      <main id="app"><Outlet /></main>
+      <main id="app">{first ? <Welcome /> : <Outlet />}</main>
       <footer className="in foot" id="foot">{isExample(s) && <><p>Dados de exemplo.</p><button type="button" className="lk" data-zero onClick={() => openMenu('ajustes:vazio')}>Começar do zero</button></>}<M k="sobre">Sobre o app</M></footer>
       <SheetHost /><ToastBar />
     </>
