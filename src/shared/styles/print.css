@@ -1,0 +1,8 @@
+/* Reports on paper or PDF: only the content, always light */
+@media print {
+  :root { color-scheme: light; --bar: 0px; }
+  body { padding: 0; background: #fff; }
+  .chrome, .foot, #toast, .warn, dialog, .acts, .fl, .sgs, .flt { display: none !important; }
+  .in { max-width: none; padding: 0; } .g2 { columns: 2; column-gap: 24px; } .hd { padding-block: 0 8px; } h1 { font-size: 26px; }
+  .cd { box-shadow: none; border: 1px solid #ccc; border-radius: 12px; } section.z { break-inside: avoid; margin-top: 14px; } .list > li { break-inside: avoid; }
+}

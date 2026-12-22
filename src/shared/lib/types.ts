@@ -1,18 +1,80 @@
-export const SPECIES = ['gato', 'cachorro', 'coelho', 'ave', 'outro'] as const;
-export type Species = (typeof SPECIES)[number];
-export const COATS = ['liso', 'tigrado', 'branco'] as const;
-export type Coat = (typeof COATS)[number];
-export type Sex = '' | 'femea' | 'macho';
+/** Saved data. Field names match the prototype, so its backups open here unchanged. Days are YYYY-MM-DD, times "HH:MM, HH:MM". */
+export type Species = 'gato' | 'cachorro' | 'coelho' | 'ave' | 'outro';
+export type Coat = 'liso' | 'tigrado' | 'branco';
+export type VaxKind = 'vacina' | 'vermifugo' | 'antipulga';
+export type LogType = 'refeicao' | 'remedio' | 'areia' | 'cuidado';
+/** '' means "not informed", which is different from zero. */
+export type Amount = number | '';
 
-export const FUR = ['#e8a55b', '#c98a4b', '#8f9298', '#33363b', '#f3efe6', '#7a5438'];
-/** Card colours: dark text reads well on all six, and they stay apart under colour blindness (tested in colors.test.ts). */
-export const CARD = ['#84c8fd', '#e3b3c9', '#ffd45c', '#aaeec0', '#e4d9ff', '#fbaf78'];
+export interface Pet {
+  id: string; name: string; sp: Species; fur: string; pat: Coat; col: string;
+  breed?: string; sex?: string; birth?: string; cast?: string; chip?: string; rg?: string; al?: string;
+  /** clinic id */ cli?: string;
+  /** '1' when the person follows breeding */ rep?: string;
+  /** archived since */ arq?: string;
+  /** the pet's ways, by JEITO key */ j?: Record<string, string>;
+  /** checklist before breeding, comma separated */ chk?: string;
+  pai?: string; pain?: string; mae?: string; maen?: string; ped?: string;
+}
+export interface Vax { id: string; pet: string; kind: VaxKind; name: string; date: string; next: string; vet?: string; lot?: string; price?: Amount; img?: string }
+export interface Visit {
+  id: string; pet: string; date: string; time?: string; kind: string; reason: string; done: boolean; cost: Amount; extra: Amount;
+  clinic?: string; vet?: string; notes?: string; ret?: string; /** the visit created by `ret` */ retId?: string;
+}
+/** `desde`: changes to a routine only count from this moment on; the past never changes. */
+interface Routine { times: string; desde?: number }
+export interface Med extends Routine { id: string; pet: string; name: string; dose: string; start: string; end: string }
+export interface Food { id: string; name: string; /** grams */ pkg: number; /** grams */ left: number }
+export interface Plan extends Routine { pet: string; food: string; g: number }
+export interface Box extends Routine { id: string; name: string; pets: string[]; /** days between full changes */ every: number }
+export interface Care extends Routine { id: string; pet: string; name: string; every: number; start: string; how?: string }
+export interface Weight { id: string; pet: string; kg: number; date: string }
+/** What was done. Names, amounts and who used the box are copied in, so later edits elsewhere never rewrite it. */
+export interface Log {
+  id: string; ts: number; type: LogType; key?: string; pet?: string; food?: string; g?: number; used?: number; name?: string; dose?: string;
+  op?: string; box?: string; note?: string; nm?: string; pets?: string[];
+}
+export interface Symptom { id: string; pet: string; kinds: string[]; date: string; time?: string; note?: string }
+export interface Doc { id: string; pet: string; kind: string; title?: string; date: string; img: string }
+export interface Clinic { id: string; name: string; tel?: string; vet?: string; end?: string; h?: string }
+export interface Heat { id: string; pet: string; start: string; end: string; note?: string }
+export interface Mating {
+  id: string; /** the female, when she lives here */ pet: string; /** the male, when he lives here */ macho: string; /** the partner's name */ par?: string;
+  date: string; date2: string; price: Amount; note?: string; st: '' | 'sim' | 'nao'; /** date given by the vet */ prev: string;
+  parto: string; vivos: Amount; perd: Amount;
+}
+export interface Pup { id: string; cruz: string; name: string; sexo: string; marca?: string; dest: '' | 'casa' | 'lar' | 'perda'; quem?: string; ddata?: string; pid?: string }
+export interface PupWeight { id: string; fil: string; date: string; g: number }
+export type Split = Record<string, number>;
+export interface Buy {
+  id: string; /** food id, 'areia', 'remedio' or 'outro' */ item: string; desc?: string; price: number; kg: Amount; store?: string; pet: string; date: string; stk?: boolean;
+  /** how the cost was shared on the day */ split?: Split; nm?: string;
+  /** earlier shares, brought back when an edit is reverted */ prev?: Record<string, { split?: Split; nm?: string }>;
+}
+export interface Sand { pkg: number; left: number; use: number; off?: boolean }
+export interface Reminders { refeicao: boolean; areia: boolean; remedio: boolean; saude: boolean; dias: number; ok?: boolean }
 
-export interface Pet { id: string; name: string; species: Species; sex: Sex; birth: string; allergies: string; fur: string; coat: Coat; color: string }
-/** Stock in grams. */
-export interface Food { id: string; name: string; pack: number; left: number }
-/** `since` (epoch ms): a schedule only creates tasks from the moment it was saved. */
-export interface MealPlan { pet: string; food: string; grams: number; times: string[]; since: number }
-/** A meal that happened. Names and amounts are copied here, so later changes never rewrite the past. */
-export interface Meal { id: string; ts: number; key: string; pet: string; food: string; foodName: string; grams: number; used: number }
-export interface AppState { v: 1; pets: Pet[]; foods: Food[]; plans: MealPlan[]; meals: Meal[] }
+export interface State {
+  v: 1;
+  pets: Pet[]; vax: Vax[]; visits: Visit[]; meds: Med[]; foods: Food[]; plan: Plan[]; boxes: Box[]; w: Weight[]; log: Log[]; care: Care[];
+  syms: Symptom[]; docs: Doc[]; clin: Clinic[]; cios: Heat[]; cruz: Mating[]; fil: Pup[]; fw: PupWeight[]; buys: Buy[];
+  sand: Sand; rem: Reminders;
+  /** first steps still offered to who started from zero, minus the dismissed */ setup?: { dis: string[] };
+  /** day whose leftovers were dismissed */ skip?: string;
+  /** day of the last backup */ bk?: string;
+}
+export const LISTS = ['pets', 'vax', 'visits', 'meds', 'foods', 'plan', 'boxes', 'w', 'log', 'care', 'syms', 'docs', 'clin', 'cios', 'cruz', 'fil', 'fw', 'buys'] as const;
+export type ListName = (typeof LISTS)[number];
+/** Lists whose items have an id: everything but the meal plan. */
+export type Deletable = Exclude<ListName, 'plan'>;
+
+export const SPECIES: Record<Species, string> = { gato: 'Gato', cachorro: 'Cachorro', coelho: 'Coelho', ave: 'Ave', outro: 'Outro' };
+export const COATS: Coat[] = ['liso', 'tigrado', 'branco'];
+export const CARD = ['#ffd45c', '#84c8fd', '#fbaf78', '#aaeec0', '#e4d9ff', '#e3b3c9'];
+export const FUR = ['#e8a55b', '#c98a4b', '#8d8f94', '#33363b', '#f3efe6', '#7a5438'];
+export const VAX_KINDS: Record<VaxKind, string> = { vacina: 'Vacina', vermifugo: 'Vermífugo', antipulga: 'Antipulgas' };
+/** [key, title, hint] */
+export const JEITO: [string, string, string][] = [
+  ['come', 'Comida e petiscos', 'O que pode, o que não pode'], ['medo', 'Medos', 'Barulho, lugar, objeto'], ['social', 'Com gente e outros bichos', 'Como chegar perto'],
+  ['remj', 'Como aceita remédio', 'Escondido na comida, na toalha'], ['dorme', 'Onde dorme e se esconde', ''], ['emerg', 'Em uma emergência', 'Quem chamar, o que fazer'],
+];

@@ -1,0 +1,24 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { calendarFile, reminders } from './calendar';
+import { example } from './example';
+
+beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-21T12:00:00')); });
+afterEach(() => { vi.useRealTimers(); });
+
+describe('agenda do celular', () => {
+  it('junta os bichos do mesmo horário em um aviso', () => expect(reminders(example()).find((e) => e.id === 'comida-0730')?.title).toBe('Dar comida: Mingau e Frida'));
+  it('remédio termina na data, e o que não é todo dia repete no intervalo', () => {
+    const f = calendarFile(example());
+    expect(f).toContain('RRULE:FREQ=DAILY;UNTIL=20261224T235900');
+    expect(f).toContain('RRULE:FREQ=DAILY;INTERVAL=45');
+  });
+  it('só leva o que a pessoa ligou', () => { const s = example(); s.rem = { refeicao: false, areia: false, remedio: false, saude: false, dias: 7 }; expect(reminders(s).every((e) => e.id.startsWith('cuidado-'))).toBe(true); });
+  it('segue o formato: linhas curtas, texto protegido e ids que não mudam', () => {
+    const s = example(); s.pets[0].name = 'Mia; a, "fera"\nBEGIN:VEVENT';
+    const f = calendarFile(s), lines = f.split('\r\n');
+    expect(lines.every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true);
+    expect(f.match(/^BEGIN:VEVENT/gm)).toHaveLength(reminders(s).length);
+    expect(f.replace(/\r\n /g, '')).toContain('Mia\\; a\\, "fera"\\nBEGIN:VEVENT');
+    expect(reminders(s).map((e) => e.id)).toEqual(reminders(structuredClone(s)).map((e) => e.id));
+  });
+});
