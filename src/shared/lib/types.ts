@@ -75,7 +75,7 @@ export const SPECIES: Record<Species, string> = { gato: 'Gato', cachorro: 'Cacho
 export const COATS: Coat[] = ['liso', 'tigrado', 'branco'];
 export const CARD = ['#ffd45c', '#84c8fd', '#fbaf78', '#aaeec0', '#e4d9ff', '#e3b3c9'];
 export const FUR = ['#e8a55b', '#c98a4b', '#8d8f94', '#33363b', '#f3efe6', '#7a5438'];
-export const VAX_KINDS: Record<VaxKind, string> = { vacina: 'Vacina', vermifugo: 'Vermífugo', antipulga: 'Antipulgas' };
+export const VAX_KINDS: Record<VaxKind, string> = { vacina: 'Vacina', vermifugo: 'Remédio de verme', antipulga: 'Remédio de pulga e carrapato' };
 /** [key, title, hint] */
 export const JEITO: [string, string, string][] = [
   ['come', 'Comida e petiscos', 'O que pode, o que não pode'], ['medo', 'Medos', 'Barulho, lugar, objeto'], ['social', 'Com gente e outros bichos', 'Como chegar perto'],

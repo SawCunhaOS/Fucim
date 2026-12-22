@@ -16,7 +16,7 @@ import { SheetTop } from './FormSheet';
 const Frame = ({ title, children }: { title: string; children: ReactNode }) => <div className="mn"><SheetTop title={title} />{children}</div>;
 const CallClinic = ({ id }: { id: string }) => <Call c={useClinic(id)} className="btn" named />;
 
-const EVENTS: [f: string, a: string, icon: IconName, label: string][] = [['refeicao', '', 'bowl', 'Refeição'], ['areia', '', 'litter', 'Areia'], ['cuidado', '', 'walk', 'Passeio, água, brincar'], ['dose', '', 'pill', 'Dei um remédio'], ['sintoma', '', 'note', 'Sintoma'], ['peso', '', 'scale', 'Peso'], ['vacina', '', 'vac', 'Vacina, vermífugo, antipulgas'], ['consulta', 'd:', 'vet', 'Ida ao veterinário'], ['compra', '', 'bag', 'Compra']];
+const EVENTS: [f: string, a: string, icon: IconName, label: string][] = [['refeicao', '', 'bowl', 'Refeição'], ['areia', '', 'litter', 'Areia'], ['cuidado', '', 'walk', 'Passeio, água, brincar'], ['dose', '', 'pill', 'Dei um remédio'], ['sintoma', '', 'note', 'Sintoma'], ['peso', '', 'scale', 'Peso'], ['vacina', '', 'vac', 'Vacina, vermes e pulgas'], ['consulta', 'd:', 'vet', 'Ida ao veterinário'], ['compra', '', 'bag', 'Compra']];
 const NEW: [f: string, label: string][] = [['remedio', 'Novo remédio'], ['rotina', 'Novo cuidado'], ['doc', 'Exame, foto ou receita'], ['clinica', 'Nova clínica'], ['pet', 'Novo bicho']];
 function Register() {
   if (!active(useApp().s).length) return <Frame title="Registrar"><p className="mut">Cadastre um bicho para começar a registrar.</p><F f="pet" className="btn p">Cadastrar bicho</F></Frame>;
@@ -26,7 +26,7 @@ function Register() {
 function AfterVisit({ id }: { id: string }) {
   const { s, did } = useApp(), v = by(s.visits, id);
   if (!v) return null;
-  const steps: [string, IconName, string, string, string][] = [['remedio', 'pill', 'Remédio receitado', 'Com horários e valor', 'Guardado. Toque para outro'], ['vacina', 'vac', 'Dose aplicada', 'Vacina, vermífugo ou antipulgas', 'Guardada. Toque para outra'], ['doc', 'cam', 'Exame ou receita', 'Foto ou PDF', 'Guardada. Toque para outra']];
+  const steps: [string, IconName, string, string, string][] = [['remedio', 'pill', 'Remédio receitado', 'Com horários e valor', 'Guardado. Toque para outro'], ['vacina', 'vac', 'Dose aplicada', 'Vacina ou remédio de verme e pulga', 'Guardada. Toque para outra'], ['doc', 'cam', 'Exame ou receita', 'Foto ou PDF', 'Guardada. Toque para outra']];
   return (
     <Frame title="O que mais saiu da consulta?"><p className="mut">A ida {of(pet(s, v.pet))} já está salva.</p>
       <Ul>{steps.map(([f, icon, t, hint, ok]) => <li key={f}><Item data={{ 'data-f': f, 'data-a': `p:${v.pet}` }} onClick={() => openForm(f, `p:${v.pet}`, { next: { menu: `c:${id}` } })} icon={did[f] ? 'check' : icon} title={t} sub={did[f] ? ok : hint} /></li>)}</Ul><button type="button" className="btn p" data-close>Concluir</button></Frame>
@@ -76,7 +76,7 @@ export function Menu({ k }: { k: string }) {
     case 'agenda': return <Frame title="Levar para a agenda"><CalendarSheet /></Frame>;
     case 'instalar': return <Frame title="Instalar o Fucim"><InstallSheet /></Frame>;
     case 'novidades': return <Frame title="Novidades"><News /></Frame>;
-    case 'sobre': return <Frame title="Sobre o app"><About /><div><F f="ajustes">Abrir ajustes e backup</F></div></Frame>;
+    case 'sobre': return <Frame title="Sobre o app"><About /><div><F f="ajustes">Abrir ajustes</F></div></Frame>;
     default: return <Register />;
   }
 }

@@ -1,9 +1,14 @@
 import { join } from './text';
 
+const LABELS: Record<string, string> = { comprimido: 'Comprimido', ml: 'Líquido (ml)', gota: 'Gotas', capsula: 'Cápsula', sache: 'Sachê (pacotinho)', aplicacao: 'Pomada ou spray' };
+/** What each measure means, in everyday words. */
+export const UNIT_HINTS: Record<string, string> = {
+  comprimido: '½ é meio, ¼ é um quarto', ml: 'ml é a medida marcada na seringa ou no copinho. Ex.: 2,5', gota: 'quantas gotas', capsula: 'quantas cápsulas, inteiras', sache: 'quantos pacotinhos', aplicacao: 'quantas vezes passar em cada horário',
+};
 /** Units offered for what the vet prescribed: [key, one, many]. */
 const UNITS: [string, string, string][] = [['comprimido', 'comprimido', 'comprimidos'], ['ml', 'ml', 'ml'], ['gota', 'gota', 'gotas'], ['capsula', 'cápsula', 'cápsulas'], ['sache', 'sachê', 'sachês'], ['aplicacao', 'aplicação', 'aplicações']];
 export const FREE = 'livre';
-export const UNIT_OPTIONS: [string, string][] = [...UNITS.map(([k, one, many]): [string, string] => [k, k === 'ml' ? 'ml' : (k === 'gota' ? many : one).replace(/^./, (c) => c.toUpperCase())]), [FREE, 'Escrever do meu jeito']];
+export const UNIT_OPTIONS: [string, string][] = [...UNITS.map(([k]): [string, string] => [k, LABELS[k]]), [FREE, 'Escrever do meu jeito']];
 /** Amounts one touch away. Only shortcuts for typing: the app never says how much to give. */
 export const QUICK: Record<string, string[]> = { comprimido: ['¼', '½', '1', '1 ½', '2'] };
 

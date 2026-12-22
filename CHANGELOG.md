@@ -4,13 +4,15 @@ O que mudou em cada versão. O app mostra este arquivo em Sobre > Novidades, e a
 
 ## 1.4.0 (22/12/2026)
 
-- Remédio com quantidade e unidade: comprimido, ml, gotas, cápsula, sachê ou aplicação, com ¼ e ½ a um toque. Dá para continuar escrevendo do seu jeito.
+- Remédio com quantidade e unidade: comprimido, líquido (ml), gotas, cápsula, sachê, pomada ou spray, com ¼ e ½ a um toque. Dá para continuar escrevendo do seu jeito.
 - Observação no remédio, como "dar com comida". Aparece em Hoje, no relatório e na agenda.
-- Vermífugo e antipulgas com repetição: 30, 40, 60, 90 dias ou o número que o veterinário disser. A próxima data é preenchida sozinha.
+- Remédio de verme e de pulga com repetição: 30, 40, 60, 90 dias ou o número que o veterinário disser. A próxima data é preenchida sozinha.
 - Exames em PDF, além de foto, também na aba Saúde.
 - Trocar a água e brincar sugeridos logo depois do cadastro.
 - Página de bem-estar de cada bicho, com as cinco liberdades.
+- Doenças de cada espécie em linguagem simples: sinais, como prevenir, quando correr ao veterinário e o que passa para gente, com as fontes. Não é diagnóstico.
 - Convite para conversar com o veterinário sobre castração, que pode ser dispensado.
+- Textos mais simples em todo o app, sem palavra difícil.
 - Tudo o que já estava cadastrado continua igual.
 
 ## 1.3.0 (22/12/2026)

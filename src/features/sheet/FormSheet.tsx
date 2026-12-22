@@ -23,7 +23,7 @@ export function FormSheet({ sheet, guardRef }: { sheet: Extract<Sheet, { kind: '
   const touched = useRef(new Set(editing ? def.fields.map((f) => f.id).filter((id) => id !== def.free) : [])), dirty = useRef(!!sheet.values), summary = useRef<HTMLDivElement>(null);
   const more = def.more ?? [], extra = def.fields.filter((f) => more.includes(f.id)), main = def.fields.filter((f) => !more.includes(f.id));
   const [opened, setOpened] = useState(() => editing && extra.some((f) => f.value));
-  const get: Get = (id) => values[id] ?? '', shown = def.show?.(get) ?? {}, quick = def.quick?.(get) ?? {}, hint = def.hintFor ? def.hintFor(get) : def.hint;
+  const get: Get = (id) => values[id] ?? '', shown = def.show?.(get) ?? {}, quick = def.quick?.(get) ?? {}, hints = def.hints?.(get) ?? {}, hint = def.hintFor ? def.hintFor(get) : def.hint;
 
   useEffect(() => {
     guardRef.current = () => { if (!dirty.current) { dropDraft(); return true; } setPrompt((p) => (p ? null : 'drop')); return false; };
@@ -66,7 +66,7 @@ export function FormSheet({ sheet, guardRef }: { sheet: Extract<Sheet, { kind: '
 
   const wrap = (f: Field) => (
     <div key={f.id} id={`w_${f.id}`} hidden={f.id in shown && !shown[f.id] && !errors[f.id]}>
-      <FieldInput f={quick[f.id] ? { ...f, words: quick[f.id] } : f} value={values[f.id] ?? initial(f)} error={errors[f.id]} onChange={(v) => edit(f.id, v)} onText={edit} onError={(m) => setErrors((e) => ({ ...e, [f.id]: m }))} />
+      <FieldInput f={quick[f.id] || hints[f.id] ? { ...f, words: quick[f.id] ?? f.words, hint: hints[f.id] ?? f.hint } : f} value={values[f.id] ?? initial(f)} error={errors[f.id]} onChange={(v) => edit(f.id, v)} onText={edit} onError={(m) => setErrors((e) => ({ ...e, [f.id]: m }))} />
       {errors[f.id] && <p className="fe" id={`e_${f.id}`}>{errors[f.id]}</p>}</div>
   );
   const record = def.del && !PLACES.includes(def.del[0]), wrong = Object.keys(errors).filter((id) => errors[id]);

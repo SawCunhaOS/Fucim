@@ -16,7 +16,7 @@ const refeicao: FormBuilder = (s, _a, here) => {
   const p = s.plan.find((x) => x.pet === pick(s, '', here));
   return form<When & { pet: string; food: string; g: number }>({
     title: 'Registrar refeição', need: ['pets', 'foods'], more: ['quando', 'note'], check: notFuture,
-    fields: [whoField(s, 'Quem comeu', here), field('food', 'O quê', 'sel', p?.food ?? s.foods[0]?.id, s.foods.map((f): [string, string] => [f.id, f.name])), field('g', 'Quantidade (g)', 'num', p?.g), ...whenFields()],
+    fields: [whoField(s, 'Quem comeu', here), field('food', 'O quê', 'sel', p?.food ?? s.foods[0]?.id, s.foods.map((f): [string, string] => [f.id, f.name])), field('g', 'Quantidade (gramas)', 'num', p?.g), ...whenFields()],
     follow(id, get, set) {
       const plans = s.plan.filter((x) => x.pet === get('pet'));
       if (id === 'pet' && plans[0]) set('food', plans[0].food);
@@ -73,7 +73,7 @@ const marca: FormBuilder = (s, a, here) => {
   return form<When & { pet: string; food: string; g: number; box: string; op: string; name: string; med: string; dose: string }>({
     title: { refeicao: 'Corrigir refeição', areia: 'Corrigir areia', cuidado: 'Corrigir cuidado', remedio: 'Corrigir remédio dado' }[T], free: 'dose', del: ['log', a], check: notFuture,
     hint: l.key ? 'Se marcou sem querer, apague: o cuidado volta a ficar pendente.' : 'Muda só este registro.',
-    fields: [...(T === 'refeicao' ? [whoField(s, 'Quem comeu', here, l.pet), field('food', 'O quê', 'sel', l.food, keep(s.foods.map((f) => [f.id, f.name]), l.food, l.nm)), field('g', 'Quantidade (g)', 'num', l.g)]
+    fields: [...(T === 'refeicao' ? [whoField(s, 'Quem comeu', here, l.pet), field('food', 'O quê', 'sel', l.food, keep(s.foods.map((f) => [f.id, f.name]), l.food, l.nm)), field('g', 'Quantidade (gramas)', 'num', l.g)]
       : T === 'areia' ? [field('box', 'Caixa', 'sel', l.box, keep(s.boxes.map((b) => [b.id, b.name]), l.box, l.nm)), field('op', 'O que foi feito', 'sel', l.op, OPS)]
         : T === 'cuidado' ? [whoField(s, 'Quem recebeu', here, l.pet), field('name', 'O que foi feito', 'text', l.name, CARES)]
           : [field('med', 'Qual remédio', 'sel', current, [...(current === '=' ? [['=', `${l.name}, ${nameOf(s, l.pet)}`] as [string, string]] : []), ...meds.map((m): [string, string] => [m.id, `${m.name}, ${nameOf(s, m.pet)}`])]), field('dose', 'Quanto foi dado', 'text?', l.dose)]), ...when],
@@ -146,13 +146,13 @@ const repeat = (x: unknown) => (/^[1-9]\d{0,2}$/.test(String(x).trim()) ? Number
 const vacina: FormBuilder = (s, a, here) => {
   const ed = by(s.vax, after(a, 'e:')), v0 = ed ?? by(s.vax, after(a, 'v:')), [, who, kind] = a.startsWith('p:') ? a.split(':') : [], seen = v0?.pet ?? pick(s, who, here);
   return form<Omit<Vax, 'id' | 'price' | 'cada'> & { price: Amount; cada: string }>({
-    title: ed ? 'Editar registro' : v0 ? `Nova dose: ${v0.name}` : 'Registrar vacina, vermífugo ou antipulgas', need: ['pets'], del: ed && ['vax', ed.id], more: ['vet', 'lot', 'img'],
+    title: ed ? 'Editar registro' : v0 ? `Nova dose: ${v0.name}` : 'Registrar vacina ou remédio de verme e pulga', need: ['pets'], del: ed && ['vax', ed.id], more: ['vet', 'lot', 'img'],
     hint: !ed && v0 && has(v0.price) ? `Da última vez: ${brl(v0.price)}, em ${fd(v0.date)}.` : '',
     fields: [whoField(s, 'Bicho', here, v0?.pet, who), field('kind', 'Tipo', 'sel', v0?.kind ?? kind ?? 'vacina', Object.entries(VAX_KINDS)),
       field('name', 'Nome', 'text', v0?.name, unique([...s.vax.filter((y) => !seen || y.pet === seen).map((y) => y.name), 'V4', 'V5', 'Antirrábica', 'V8', 'V10', 'Gripe canina', 'FeLV']), 'como está na carteirinha'),
-      field('date', 'Data', 'date', ed?.date ?? ago(0)), field('price', 'Valor pago (R$)', 'money?', ed?.price), field('cada', 'Repete a cada (dias)', 'quick?', v0?.cada ? String(v0.cada) : '', ['30', '40', '60', '90'], 'como está na bula ou o veterinário disse'),
-      field('next', 'Próxima dose', 'date?', ed ? ed.next : v0?.cada ? addDays(ago(0), v0.cada) : '', undefined, 'a que o veterinário anotou'),
-      field('vet', 'Quem aplicou', 'text?', v0?.vet), field('lot', 'Lote', 'text?', ed?.lot), field('img', 'Foto do selo (opcional)', 'image?', ed?.img)],
+      field('date', 'Data', 'date', ed?.date ?? ago(0)), field('price', 'Valor pago (R$)', 'money?', ed?.price), field('cada', 'Repete a cada (dias)', 'quick?', v0?.cada ? String(v0.cada) : '', ['30', '40', '60', '90'], 'como diz a caixa ou o veterinário'),
+      field('next', 'Próxima dose', 'date?', ed ? ed.next : v0?.cada ? addDays(ago(0), v0.cada) : '', undefined, 'data que o veterinário anotou'),
+      field('vet', 'Quem aplicou', 'text?', v0?.vet), field('lot', 'Lote', 'text?', ed?.lot, undefined, 'número que vem no adesivo da vacina'), field('img', 'Foto do adesivo da vacina (opcional)', 'image?', ed?.img)],
     check: (v) => (later(v.date) ? ['date', NO_FUTURE] : v.kind !== 'vacina' && !!v.cada && !repeat(v.cada) ? ['cada', 'Informe os dias, de 1 a 999.'] : !!v.next && v.next <= v.date && ['next', 'Precisa ser depois da dose registrada.']),
     show: (get) => ({ cada: get('kind') !== 'vacina' }),
     follow(id, get, set) {
@@ -172,9 +172,9 @@ const consulta: FormBuilder = (s, a, here) => {
   const clinic = clinicOf(s, pick(s, who, here));
   return form<Omit<Visit, 'id' | 'retId'>>({
     title: 'Ida ao veterinário', need: ['pets'], del: x && ['visits', x.id], more: ['clinic', 'vet', 'notes', 'ret'],
-    fields: [field('done', 'Situação', 'seg', x ? !!finish || x.done : done, ['Já foi', 'Vou marcar']), whoField(s, 'Bicho', here, x?.pet, who), field('kind', 'Tipo', 'sel', x?.kind ?? 'Consulta', same(unique(['Consulta', 'Retorno', 'Exame', 'Emergência', 'Cirurgia', x?.kind]))),
+    fields: [field('done', 'Esta ida ao veterinário', 'seg', x ? !!finish || x.done : done, ['Já foi', 'Vou marcar']), whoField(s, 'Bicho', here, x?.pet, who), field('kind', 'Tipo', 'sel', x?.kind ?? 'Consulta', same(unique(['Consulta', 'Retorno', 'Exame', 'Emergência', 'Cirurgia', x?.kind]))),
       field('reason', 'Motivo', 'text', x?.reason ?? (sy ? sy.kinds.join(', ') || sy.note : sym === 'cast' ? CAST_REASON : '')), field('date', 'Data', 'date', x?.date ?? (done ? ago(0) : iso(day(1)))), field('time', 'Hora', 'time?', x?.time),
-      field('cost', 'Valor do atendimento (R$)', 'money?', x?.cost), field('extra', 'Exames e procedimentos (R$)', 'money?', x?.extra),
+      field('cost', 'Valor do atendimento (R$)', 'money?', x?.cost), field('extra', 'Exames, curativos e outros (R$)', 'money?', x?.extra),
       field('clinic', 'Clínica', 'text?', x ? x.clinic : clinic?.name, unique([...s.clin.map((c) => c.name), ...s.visits.map((v) => v.clinic)])), field('vet', 'Quem atendeu', 'text?', x ? x.vet : clinic?.vet),
       field('notes', 'O que o veterinário disse', 'area?', x?.notes), field('ret', 'Data de retorno', 'date?', x?.ret, undefined, 'já deixa marcada')],
     show: (get) => ({ cost: get('done'), extra: get('done'), notes: get('done'), ret: get('done') }),

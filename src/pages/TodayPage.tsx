@@ -25,7 +25,7 @@ function FirstTime({ archived }: { archived: boolean }) {
   );
 }
 
-const DATE: Record<Due['k'], string> = { vacina: 'a vacina', vermifugo: 'o vermífugo', antipulga: 'o antipulgas', consulta: 'a data do veterinário' };
+const DATE: Record<Due['k'], string> = { vacina: 'a vacina', vermifugo: 'o remédio de verme', antipulga: 'o remédio de pulga', consulta: 'a data do veterinário' };
 /** The screen in one sentence: [title, complement]. */
 function headline(s: State, all: ReturnType<typeof today>): [string, string] {
   const pets = active(s), date = (d: Due) => `${DATE[d.k]} ${of(pet(s, d.pet))}`, next = all.find((t) => !t.log && t.later), after = next ? `Próximo: ${next.a}, ${next.time}` : '';

@@ -27,7 +27,7 @@ export interface FormDef<V extends object = Values> {
   /** full screen with the live portrait */ full?: boolean; /** offers "Agora não" */ skip?: boolean;
   /** what the delete button removes */ del?: [Deletable, string]; editing?: boolean; /** field that still follows others while editing */ free?: string;
   hintFor?: (get: Get) => string; show?: (get: Get) => Record<string, unknown>; follow?: (id: string, get: Get, set: Set) => void;
-  /** shortcuts of a "quick" field, when they depend on another one */ quick?: (get: Get) => Record<string, string[]>;
+  /** shortcuts of a "quick" field, when they depend on another one */ quick?: (get: Get) => Record<string, string[]>; /** explanations that depend on another field */ hints?: (get: Get) => Record<string, string | undefined>;
   check?: (v: V) => Problem; ask?: (v: V) => { q: string; yes: string; no: string; field?: string } | undefined;
   save: (v: V) => string | { msg: string; go?: Next };
 }

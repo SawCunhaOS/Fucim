@@ -12,6 +12,7 @@ import { breedingSummary } from '@/shared/lib/breeding';
 import { currentDoses, due, foodDays, lastCare, pending, pet, today, tomorrow, usedOn } from '@/shared/lib/care';
 import { ago, diff, fd, list, month, rel, relTs } from '@/shared/lib/dates';
 import { isPdf } from '@/shared/lib/download';
+import { MANY, diseasesOf } from '@/shared/lib/diseases';
 import { history } from '@/shared/lib/history';
 import { sharesOf, total } from '@/shared/lib/money';
 import { castText, waysOf } from '@/shared/lib/report';
@@ -48,7 +49,7 @@ export function Summary({ p }: { p: Pet }) {
       <button type="button" className="cap pc" style={{ ...tone(p.col), border: 0, textAlign: 'left' }} data-rep={id} onClick={() => report(id)}><CapBody icon="note" title="Relatório para o veterinário" sub="Vacinas, sintomas, remédios e peso em uma página" /></button>
       <div className="bento">
         <Tile to={u('saude')} icon="vac" tint sec={next?.visit ? 'marcadas' : 'vacinas'} big={next ? next.t.split(' e ')[0] : 'Em dia'} small={next ? <span className={diff(next.date) < 0 ? 'lt' : ''}>{diff(next.date) < 0 ? 'venceu ' : ''}{rel(next.date)}</span> : 'sem datas marcadas'} />
-        <Tile to={u('saude')} icon="scale" sec="peso" extra={<Spark list={weights.slice(-8)} />} big={kg ? `${nf(kg.kg)} kg` : 'Sem peso'} small={kg ? `em ${fd(kg.date)}` : 'registre a primeira pesagem'} />
+        <Tile to={u('saude')} icon="scale" sec="peso" extra={<Spark list={weights.slice(-8)} />} big={kg ? `${nf(kg.kg)} kg` : 'Sem peso'} small={kg ? `em ${fd(kg.date)}` : 'registre a primeira medida de peso'} />
         <Tile to={u('rotina')} icon="bowl" big={grams ? `${nf(grams)} g por dia` : 'Sem rotina'} small={days !== null ? `ração para ${pl(days, 'dia', 'dias')}` : 'comida'} />
         <Tile to={u('gastos')} icon="wallet" big={brl(total(year))} small="em 12 meses" />
         <Tile to={u('saude')} icon="vet" sec="vet" big={visit ? cap(rel(visit.date)) : 'Nenhuma ida'} small={visit ? `última ida: ${visit.reason.toLowerCase()}` : 'ao veterinário'} />
@@ -77,7 +78,7 @@ function VisitItem({ x, l }: { x: Visit; l: boolean }) {
 }
 const MedItem = ({ x, l }: { x: Med; l: boolean }) => {
   const on = usedOn(x, ago(0));
-  return <li className="rw"><Item f={['remedio', x.id]} icon="pill" title={x.name} sub={<Lines of={[`${x.dose}, às ${and(list(x.times))}`, `${on ? 'Em uso' : x.start > ago(0) ? 'Vai começar' : 'Encerrado'}${x.end ? `, até ${fd(x.end)}` : ', uso contínuo'}`, x.obs]} />} />{l && on && <F f="dose" a={x.id}>Dei</F>}</li>;
+  return <li className="rw"><Item f={['remedio', x.id]} icon="pill" title={x.name} sub={<Lines of={[`${x.dose}, às ${and(list(x.times))}`, `${on ? 'Em uso' : x.start > ago(0) ? 'Vai começar' : 'Encerrado'}${x.end ? `, até ${fd(x.end)}` : ', sem data para acabar'}`, x.obs]} />} />{l && on && <F f="dose" a={x.id}>Dei</F>}</li>;
 };
 
 export function Health({ p }: { p: Pet }) {
@@ -87,16 +88,17 @@ export function Health({ p }: { p: Pet }) {
   const syms = s.syms.filter(own).sort((a, b) => (b.date + (b.time ?? '')).localeCompare(a.date + (a.time ?? ''))), weights = weightsOf(s, id), kg = weights.at(-1), right = (node: ReactNode) => l && node;
   return (
     <><A className="cap pc" style={tone(p.col)} to={petUrl(id, 'caderneta')} sec="book"><CapBody icon="book" title="Caderneta de vacinação" sub={pl(s.vax.filter(own).length, 'dose registrada', 'doses registradas')} /></A>
+      {diseasesOf(p.sp).length > 0 && <A className="cap pc" style={tone(p.col)} to={petUrl(id, 'doencas')}><CapBody icon="note" title={`Doenças em ${MANY[p.sp]}`} sub="Sinais, como prevenir e quando correr" /></A>}
       <div className="g2">
         {booked.length > 0 && <Sec id="marcadas" title="Consultas marcadas" right={right(<Add f="consulta" a={`p:${id}`}>Consulta</Add>)}><Ul>{booked.map((x) => <VisitItem key={x.id} x={x} l={l} />)}</Ul></Sec>}
         <Sec id="remedios" title="Remédios" right={right(<Add f="remedio" a={`p:${id}`}>Remédio</Add>)}>{shown.length ? <Ul>{shown.map((x) => <MedItem key={x.id} x={x} l={l} />)}</Ul> : <Empty>{meds.length ? 'Nenhum em uso agora.' : 'Nenhum remédio cadastrado.'}</Empty>}{old > 0 && <FoldLine k={`m-${id}`} more={pl(old, 'encerrado', 'encerrados')} less="Só os em uso" />}</Sec>
-        <Sec id="vacinas" title="Vacinas e antiparasitários" right={right(<Add f="vacina" a={`p:${id}`}>Dose</Add>)}>{doses.length ? <Ul>{doses.map((v) => <DoseItem key={v.id} v={v} l={l} />)}</Ul> : <Empty>Nada registrado ainda.</Empty>}</Sec>
+        <Sec id="vacinas" title="Vacinas, vermes e pulgas" right={right(<Add f="vacina" a={`p:${id}`}>Dose</Add>)}>{doses.length ? <Ul>{doses.map((v) => <DoseItem key={v.id} v={v} l={l} />)}</Ul> : <Empty>Nada registrado ainda.</Empty>}</Sec>
         <Sec id="vet" title="Veterinário" right={right(<Add f="consulta" a={`d:${id}`}>Ida</Add>)}>{year.length > 0 && <p className="mut sm" style={{ paddingTop: 10 }}>{pl(year.length, 'ida', 'idas')} em 12 meses, {brl(year.reduce((a, v) => a + (v.cost || 0) + (v.extra || 0), 0))}</p>}
           {done.length ? <Ul>{(ui.fold[`v-${id}`] ? done : done.slice(0, 3)).map((x) => <VisitItem key={x.id} x={x} l={l} />)}</Ul> : <Empty>Nenhuma ida registrada.</Empty>}{done.length > 3 && <FoldLine k={`v-${id}`} more={`Todas as ${done.length}`} less="Só as 3 últimas" />}</Sec>
         <Sec id="sintomas" title="Diário de sintomas" right={right(<Add f="sintoma" a={`p:${id}`}>Sintoma</Add>)}>{syms.length ? <Ul>{(ui.fold[`y-${id}`] ? syms : syms.slice(0, 3)).map((x) => <li key={x.id}><Item f={['sintoma', `e:${x.id}`]} icon="note" title={x.kinds.join(', ') || 'Observação'} sub={<Lines of={[`${fd(x.date)}${x.time ? ` às ${x.time}` : ''}`, x.note]} />} /></li>)}</Ul>
           : <Empty>Nada anotado. Registre vômito, falta de apetite ou o que mudar, para contar ao veterinário.</Empty>}{syms.length > 3 && <FoldLine k={`y-${id}`} more={`Todos os ${syms.length}`} less="Só os 3 últimos" />}</Sec>
         <Sec id="exames" title="Exames" raw><DocsRow p={p} kind="Exame" /></Sec>
-        <Sec id="peso" title="Peso" right={right(<Add f="peso" a={id}>Peso</Add>)}>{kg ? <><p style={{ paddingTop: 10 }}><span className="mid num">{nf(kg.kg)} kg</span> <span className="mut sm">em {fd(kg.date)}</span></p><WeightChart list={weights} /></> : <Empty>Nenhuma pesagem ainda.</Empty>}</Sec>
+        <Sec id="peso" title="Peso" right={right(<Add f="peso" a={id}>Peso</Add>)}>{kg ? <><p style={{ paddingTop: 10 }}><span className="mid num">{nf(kg.kg)} kg</span> <span className="mut sm">em {fd(kg.date)}</span></p><WeightChart list={weights} /></> : <Empty>Nenhuma medida de peso ainda.</Empty>}</Sec>
       </div></>
   );
 }
@@ -119,7 +121,7 @@ export function Costs({ p }: { p: Pet }) {
   const { s } = useApp(), go = useNavigate(), items = sharesOf(s, p.id).filter((e) => e.date >= month(11));
   return (
     <><section className="cd pd" style={{ marginTop: 12 }}><p className="mut">Em 12 meses</p><p className="big num" id="pt">{brl(total(items))}</p><p className="mut sm" style={{ marginTop: 6 }}>Inclui a parte {of(p)} na ração e na areia.</p>
-      <div className="acts"><button type="button" className="btn" data-pg={p.id} onClick={() => { setUi({ pet: p.id, per: '12' }); void go('/gastos/relatorio'); }}>Ver todos os lançamentos</button></div></section>
+      <div className="acts"><button type="button" className="btn" data-pg={p.id} onClick={() => { setUi({ pet: p.id, per: '12' }); void go('/gastos/relatorio'); }}>Ver todos os gastos</button></div></section>
       <Sec id="gastos" title="Por tipo">{items.length ? <CostTypes items={items} /> : <Empty>Nenhum gasto ainda.</Empty>}</Sec></>
   );
 }

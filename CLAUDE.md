@@ -13,7 +13,7 @@ Orientações para o Claude Code (claude.ai/code) neste repositório. Respostas 
 
 - **React 19 + TypeScript + Vite**, estático, sem backend e sem cadastro. `base: './'`, rotas por hash.
 - **Pastas:** `src/app` (store, rotas, layout e peças que usam o store), `src/pages` (uma por tela), `src/features/<funcionalidade>`, `src/shared` (`lib` com as regras, `ui`, `styles`). Alias `@/` aponta para `src/`.
-- **Endereços** em `shared/lib/routes.ts`: `/`, `/bichos`, `/bichos/:id/:aba?`, `/bichos/:id/caderneta`, `/bichos/:id/cruzamento`, `/casa`, `/gastos`, `/gastos/precos`, `/gastos/relatorio`, `/historico`, `/relatorio`.
+- **Endereços** em `shared/lib/routes.ts`: `/`, `/bichos`, `/bichos/:id/:aba?`, `/bichos/:id/caderneta`, `/bichos/:id/cruzamento`, `/bichos/:id/bem-estar`, `/bichos/:id/doencas`, `/casa`, `/gastos`, `/gastos/precos`, `/gastos/relatorio`, `/historico`, `/relatorio`.
 - **Estado** em `app/store.ts`. Toda mudança passa por `change(d => ...)`, que trabalha em uma cópia, congela nomes e divisões (`freeze`), grava e oferece Desfazer. Nunca mude o estado da tela.
 - **Regras** em `shared/lib`: `care` (rotina, Hoje, estoque), `money` (gastos e divisão), `breeding`, `history`, `report`, `calendar`. Recebem o estado; as que mudam algo dizem "Changes `s`" e só recebem a cópia. Teste a regra, não a tela.
 - **Formulários** em `features/forms` são dados (`FormDef`): campos, dicas, conferência e `save`. `parse.ts` lê o que foi digitado e `features/sheet` desenha. Um botão abre com `<F f="peso" a="id">`.
@@ -24,7 +24,8 @@ Orientações para o Claude Code (claude.ai/code) neste repositório. Respostas 
 
 - **O passado não muda.** Todo registro copia nome e quantidade. Mudança de cadastro só vale dali em diante (`MealPlan.since`). O app nunca altera um registro sozinho; só a pessoa corrige ou apaga.
 - **Tudo do bicho fica na ficha dele.**
-- **Nunca** sugira vacina, dose, remédio ou diagnóstico.
+- **Nunca** sugira vacina, dose, remédio ou diagnóstico. A lista de doenças (`shared/data/diseases.json`) é texto geral por espécie, com fonte em cada item e em linguagem simples (um teste confere); nunca cruze com os sintomas anotados.
+- **O que foi cadastrado continua funcionando.** Campo novo é opcional; a dose do remédio continua um texto só (`lib/dose.ts`).
 - **Cruzamento é opcional** e só aparece para quem liga no cadastro. A previsão de parto usa a faixa do Manual Merck contada da cruza (cão 58 a 72 dias, gato 64 a 66, coelho cerca de 31); a data do veterinário sempre vale mais.
 - Uma pessoa por aparelho: sem compartilhar nem sincronizar.
 

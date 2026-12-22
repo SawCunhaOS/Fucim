@@ -1,0 +1,1420 @@
+{
+ "doencas": [
+  {
+   "k": "cinomose",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Cinomose",
+   "outro": "",
+   "oque": "Vírus que ataca o corpo todo, até o cérebro. Pega pelo ar, perto de um cão doente.",
+   "sinais": [
+    "Febre",
+    "Remela ou catarro",
+    "Não quer comer",
+    "Tosse, vômito ou diarreia",
+    "Tremores ou andar torto",
+    "Convulsão (tremedeira forte, caindo)"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. Afaste seu cão de cães doentes.",
+   "urgente": true,
+   "urgencia": "Vá no mesmo dia se houver tremores, convulsão ou dificuldade para respirar.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Cães sem vacina"
+   ],
+   "fontes": [
+    {
+     "titulo": "Canine Distemper (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/canine-distemper-hardpad-disease"
+    }
+   ]
+  },
+  {
+   "k": "parvovirose",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Parvovirose",
+   "outro": "Parvo",
+   "oque": "Vírus que ataca a barriga e pode matar. Pega pelo cocô de cão doente e por objetos sujos dele.",
+   "sinais": [
+    "Vômito",
+    "Diarreia com sangue",
+    "Não quer comer",
+    "Quieto, sem ânimo",
+    "Febre"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. O vírus dura meses no lugar, então limpe bem tudo.",
+   "urgente": true,
+   "urgencia": "Vômito com diarreia de sangue é caso de correr. Filhote piora em poucas horas.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Filhotes",
+    "Cães sem vacina"
+   ],
+   "fontes": [
+    {
+     "titulo": "Disorders of the Stomach and Intestines in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs"
+    }
+   ]
+  },
+  {
+   "k": "calazar",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Calazar",
+   "outro": "Leishmaniose visceral",
+   "oque": "Doença causada por um parasita (bichinho que só se vê no microscópio). Pega pela picada do mosquito-palha infectado.",
+   "sinais": [
+    "Feridas ou descamação na pele",
+    "Unhas que crescem demais",
+    "Emagrecimento",
+    "Caroços (ínguas) pelo corpo",
+    "Bebe água e faz xixi demais",
+    "Feridas no focinho ou nos olhos"
+   ],
+   "prevenir": "Pergunte ao veterinário sobre coleira que afasta o mosquito. Limpe folhas e restos do quintal. Use tela fina e recolha o cão ao anoitecer.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": true,
+   "gentetxt": "O cão não passa direto. O mosquito pica o cão doente e depois pica a pessoa.",
+   "risco": [
+    "Cães em região com casos da doença",
+    "Cães que ficam fora de casa à noite"
+   ],
+   "fontes": [
+    {
+     "titulo": "Manual de vigilância e controle da leishmaniose visceral, 2026 (Ministério da Saúde)",
+     "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2026/manual-de-vigilancia-e-controle-da-leishmaniose-visceral.pdf"
+    },
+    {
+     "titulo": "Perguntas e respostas sobre leishmaniose (CFMV)",
+     "url": "https://www.cfmv.gov.br/wp-content/uploads/2019/12/Perguntas-e-rsspostas-sobre-leishmaniose.pdf"
+    }
+   ]
+  },
+  {
+   "k": "carrapato",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Doença do carrapato",
+   "outro": "Erliquiose e babesiose",
+   "oque": "Infecção no sangue passada pela picada de carrapato. Pode ser leve ou muito grave.",
+   "sinais": [
+    "Febre",
+    "Quieto, sem ânimo",
+    "Não quer comer",
+    "Gengiva pálida ou amarelada",
+    "Sangue no nariz ou manchas roxas",
+    "Xixi avermelhado"
+   ],
+   "prevenir": "Converse com o veterinário sobre como proteger contra carrapatos. Olhe o pelo do cão depois do passeio.",
+   "urgente": true,
+   "urgencia": "Corra se houver sangramento, gengiva pálida, xixi avermelhado ou muita fraqueza.",
+   "gente": false,
+   "gentetxt": "Carrapatos também picam gente e podem passar doenças.",
+   "risco": [
+    "Cães que andam onde há muito carrapato"
+   ],
+   "fontes": [
+    {
+     "titulo": "Ehrlichiosis and Related Infections in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/ehrlichiosis-and-related-infections-in-dogs"
+    },
+    {
+     "titulo": "Blood Parasites of Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/blood-parasites-of-dogs"
+    }
+   ]
+  },
+  {
+   "k": "leptospirose",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Leptospirose",
+   "outro": "Lepto",
+   "oque": "Bactéria que ataca os rins e o fígado. Pega pelo xixi de bicho doente ou por água suja com ele.",
+   "sinais": [
+    "Vômito",
+    "Não quer comer",
+    "Gengiva ou olho amarelado",
+    "Mudança na quantidade de xixi",
+    "Dor no corpo",
+    "Sangue no nariz ou manchas roxas"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. Não deixe o cão beber nem entrar em água parada ou de enchente.",
+   "urgente": true,
+   "urgencia": "Vá no mesmo dia se ele ficar amarelado, vomitar ou parar de fazer xixi.",
+   "gente": true,
+   "gentetxt": "Passa para gente pelo xixi. Use luvas para limpar e lave bem as mãos.",
+   "risco": [
+    "Cães que têm contato com água suja"
+   ],
+   "fontes": [
+    {
+     "titulo": "Leptospirosis in Dogs (Manual MSD Veterinário)",
+     "url": "https://www.msdvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/leptospirosis-in-dogs"
+    }
+   ]
+  },
+  {
+   "k": "raiva",
+   "sp": [
+    "cachorro",
+    "gato"
+   ],
+   "nome": "Raiva",
+   "outro": "",
+   "oque": "Vírus que ataca o cérebro. Pega pela mordida ou saliva de bicho doente, como cão, gato ou morcego. Depois dos sinais, mata.",
+   "sinais": [
+    "Mudança repentina de jeito",
+    "Fica agressivo ou se esconde",
+    "Baba muito",
+    "Não consegue engolir",
+    "Patas sem força",
+    "Convulsão (tremedeira forte, caindo)"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário e mantenha em dia. Não deixe o bicho mexer com morcegos.",
+   "urgente": true,
+   "urgencia": "Se suspeitar, não toque no bicho. Ligue já para o veterinário ou para a prefeitura (controle de zoonoses).",
+   "gente": true,
+   "gentetxt": "Pode matar. Se for mordido, lave com água e sabão e vá logo ao posto de saúde.",
+   "risco": [
+    "Bichos sem vacina",
+    "Quem tem contato com morcegos"
+   ],
+   "fontes": [
+    {
+     "titulo": "O que é a raiva (Instituto Evandro Chagas, Ministério da Saúde)",
+     "url": "https://www.gov.br/iec/pt-br/centrais-de-conteudo/publicacoes/folders-sobre-doencas/folder_o_que_e_a_raiva_iec.pdf"
+    },
+    {
+     "titulo": "Raiva em cães (Manual MSD Veterinário)",
+     "url": "https://www.msdvetmanual.com/pt/dog-owners/distúrbios-do-cérebro-da-medula-espinhal-e-dos-nervos-em-cães/raiva-em-cães"
+    },
+    {
+     "titulo": "Raiva em gatos (Manual MSD Veterinário)",
+     "url": "https://www.msdvetmanual.com/pt/cat-owners/distúrbios-do-cérebro-da-medula-espinhal-e-dos-nervos-em-gatos/raiva-em-gatos"
+    }
+   ]
+  },
+  {
+   "k": "vermecoracao",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Verme do coração",
+   "outro": "Dirofilariose",
+   "oque": "Verme que vive no coração e nos vasos do pulmão. Pega pela picada de mosquito infectado.",
+   "sinais": [
+    "Tosse",
+    "Cansaço em passeio ou brincadeira",
+    "Dificuldade para respirar",
+    "Desmaio",
+    "Barriga inchada"
+   ],
+   "prevenir": "Dá para prevenir. Converse com o veterinário sobre exame e proteção do seu cão.",
+   "urgente": false,
+   "urgencia": "Corra se ele desmaiar, tossir sangue ou ficar com a gengiva roxa.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Cães que ficam fora de casa",
+    "Cães em lugar com muito mosquito"
+   ],
+   "fontes": [
+    {
+     "titulo": "Heartworm Disease in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/heartworm-disease-in-dogs"
+    }
+   ]
+  },
+  {
+   "k": "tossecanis",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Gripe do cachorro",
+   "outro": "Tosse dos canis, traqueobronquite infecciosa",
+   "oque": "Infecção da garganta e do peito, por vírus e bactérias. Passa rápido entre cães que ficam juntos.",
+   "sinais": [
+    "Tosse seca e forte",
+    "Engasgo ou ânsia depois da tosse",
+    "Catarro no nariz",
+    "Febre",
+    "Não quer comer"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. Separe o cão que está tossindo.",
+   "urgente": false,
+   "urgencia": "Vá no mesmo dia se houver febre, catarro grosso ou dificuldade para respirar.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Filhotes",
+    "Cães idosos ou fracos",
+    "Cães de creche, hotel ou canil"
+   ],
+   "fontes": [
+    {
+     "titulo": "Kennel Cough (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/kennel-cough"
+    }
+   ]
+  },
+  {
+   "k": "otite",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Dor de ouvido",
+   "outro": "Otite externa",
+   "oque": "Inflamação do ouvido. Pode vir de alergia, ácaros (bichinhos minúsculos), bactérias, fungos ou algo preso lá dentro.",
+   "sinais": [
+    "Balança muito a cabeça",
+    "Coça a orelha",
+    "Cheiro ruim no ouvido",
+    "Orelha vermelha ou inchada",
+    "Pus ou cera demais"
+   ],
+   "prevenir": "Olhe as orelhas com frequência e não deixe entrar água no banho. Não use cotonete.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Cães com alergia",
+    "Cães que nadam muito",
+    "Cães que já tiveram dor de ouvido"
+   ],
+   "fontes": [
+    {
+     "titulo": "Ear Infections and Otitis Externa in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/ear-infections-and-otitis-externa-in-dogs"
+    }
+   ]
+  },
+  {
+   "k": "alergia",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Alergia na pele",
+   "outro": "Dermatite alérgica, dermatite atópica",
+   "oque": "A pele reage a coisas como poeira, pólen ou comida. Não pega de outro cão. Pulgas podem piorar.",
+   "sinais": [
+    "Coceira que não passa",
+    "Lambe muito as patas",
+    "Pele vermelha ou ferida",
+    "Queda de pelo",
+    "Dor de ouvido que sempre volta"
+   ],
+   "prevenir": "Nem sempre dá para evitar. Controlar pulgas e descobrir a causa com o veterinário ajuda a reduzir as crises.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Cães jovens",
+    "Algumas raças, como labrador, golden e shih tzu"
+   ],
+   "fontes": [
+    {
+     "titulo": "Allergies in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/allergies-in-dogs?redirectid=349%3Fruleredirectid%3D30"
+    }
+   ]
+  },
+  {
+   "k": "sarna",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Sarna",
+   "outro": "Escabiose, sarna sarcóptica",
+   "oque": "Bichinhos minúsculos que vivem na pele e dão muita coceira. Pega pelo contato com cão doente ou, às vezes, pela cama dele.",
+   "sinais": [
+    "Coceira forte que começa de repente",
+    "Bolinhas na pele",
+    "Casquinhas grossas",
+    "Feridas na orelha, no cotovelo ou na barriga"
+   ],
+   "prevenir": "Evite contato com cães com sarna. Se um pegou, o veterinário deve ver todos os bichos da casa.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": true,
+   "gentetxt": "Pode passar para gente pelo contato. Se você tiver coceira, procure um médico.",
+   "risco": [
+    "Cães que convivem com cão com sarna"
+   ],
+   "fontes": [
+    {
+     "titulo": "Mite Infestation (Mange, Acariasis, Scabies) in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/mite-infestation-mange-acariasis-scabies-in-dogs"
+    }
+   ]
+  },
+  {
+   "k": "dentes",
+   "sp": [
+    "cachorro",
+    "gato"
+   ],
+   "nome": "Doença da gengiva e dos dentes",
+   "outro": "Gengivite, tártaro, doença periodontal",
+   "oque": "A sujeira dos dentes vira tártaro e inflama a gengiva. Com o tempo, os dentes podem ficar moles e cair.",
+   "sinais": [
+    "Mau hálito",
+    "Gengiva vermelha ou sangrando",
+    "Baba mais que o normal",
+    "Come menos",
+    "Dente mole ou caindo"
+   ],
+   "prevenir": "Escove os dentes com pasta própria para bichos, nunca a de gente. Peça ao veterinário para olhar a boca.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Adultos e idosos",
+    "Cães de raça pequena"
+   ],
+   "fontes": [
+    {
+     "titulo": "Dental Disorders of Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/dental-disorders-of-dogs"
+    },
+    {
+     "titulo": "Feline Dental Disease (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/3924"
+    }
+   ]
+  },
+  {
+   "k": "piometra",
+   "sp": [
+    "cachorro"
+   ],
+   "nome": "Infecção no útero",
+   "outro": "Piometra",
+   "oque": "Infecção com pus no útero (onde ficam os filhotes). Costuma aparecer algumas semanas depois do cio.",
+   "sinais": [
+    "Pus ou sangue saindo da vulva",
+    "Bebe água e faz xixi demais",
+    "Barriga inchada",
+    "Vômito",
+    "Não quer comer",
+    "Quieta, sem ânimo"
+   ],
+   "prevenir": "A castração é a principal forma de evitar. Converse com o veterinário sobre o melhor momento.",
+   "urgente": true,
+   "urgencia": "Vá no mesmo dia, mesmo sem ver pus. Ela pode piorar rápido e morrer.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Fêmeas não castradas",
+    "Fêmeas de meia-idade e idosas"
+   ],
+   "fontes": [
+    {
+     "titulo": "Reproductive Disorders of Female Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/reproductive-disorders-of-dogs/reproductive-disorders-of-female-dogs"
+    }
+   ]
+  },
+  {
+   "k": "obesidade",
+   "sp": [
+    "cachorro",
+    "gato"
+   ],
+   "nome": "Peso demais",
+   "outro": "Obesidade",
+   "oque": "O bicho come mais do que gasta e junta gordura. Isso força o coração e as juntas e pode encurtar a vida.",
+   "sinais": [
+    "Difícil sentir as costelas",
+    "Sem cintura",
+    "Cansa rápido",
+    "Sofre com o calor",
+    "Dificuldade para pular ou andar"
+   ],
+   "prevenir": "Meça a comida, dê poucos petiscos e brinque todo dia. Nunca corte a comida por conta própria.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Castrados",
+    "Mais velhos",
+    "Quem se mexe pouco"
+   ],
+   "fontes": [
+    {
+     "titulo": "Nutrition in Disease Management in Small Animals (Manual MSD Veterinário)",
+     "url": "https://www.msdvetmanual.com/management-and-nutrition/nutrition-small-animals/nutrition-in-disease-management-in-small-animals"
+    },
+    {
+     "titulo": "Obesity (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/4071"
+    }
+   ]
+  },
+  {
+   "k": "fiv",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Aids do gato",
+   "outro": "FIV, imunodeficiência felina",
+   "oque": "Vírus que enfraquece aos poucos a defesa do corpo. Pega quase sempre pela mordida de gato infectado.",
+   "sinais": [
+    "Emagrecimento",
+    "Gengiva muito inflamada",
+    "Infecções que sempre voltam",
+    "Febre",
+    "Caroços (ínguas) pelo corpo"
+   ],
+   "prevenir": "Mantenha o gato em casa e castrado, para evitar brigas. Faça exame antes de juntar um gato novo aos outros.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "Não há sinal de que passe para gente. Só gatos pegam.",
+   "risco": [
+    "Machos não castrados",
+    "Gatos que saem à rua e brigam"
+   ],
+   "fontes": [
+    {
+     "titulo": "Feline Immunodeficiency Virus (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-immunodeficiency-virus-fiv"
+    }
+   ]
+  },
+  {
+   "k": "felv",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Leucemia do gato",
+   "outro": "FeLV",
+   "oque": "Vírus que enfraquece o corpo e pode causar câncer. Pega por lambida, mordida, potes e caixa de areia divididos.",
+   "sinais": [
+    "Emagrecimento",
+    "Gengiva pálida",
+    "Febre que não passa",
+    "Infecções que sempre voltam",
+    "Diarreia que não passa",
+    "Caroços (ínguas) pelo corpo"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. Mantenha o gato em casa e faça exame antes de juntar um gato novo.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Filhotes",
+    "Gatos que saem à rua",
+    "Quem vive com gato infectado"
+   ],
+   "fontes": [
+    {
+     "titulo": "Feline Leukemia Virus (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/4016"
+    }
+   ]
+  },
+  {
+   "k": "pif",
+   "sp": [
+    "gato"
+   ],
+   "nome": "PIF",
+   "outro": "Peritonite infecciosa felina",
+   "oque": "Um vírus comum da barriga do gato às vezes muda e fica grave. Só uma pequena parte dos gatos adoece.",
+   "sinais": [
+    "Barriga inchada",
+    "Dificuldade para respirar",
+    "Febre",
+    "Emagrecimento",
+    "Andar torto ou convulsão"
+   ],
+   "prevenir": "Não há forma garantida de evitar. Ajuda ter poucos gatos por cômodo e a caixa de areia sempre limpa.",
+   "urgente": true,
+   "urgencia": "Corra se ele respirar com dificuldade, tiver convulsão ou a barriga inchar rápido.",
+   "gente": false,
+   "gentetxt": "Pelo que se sabe, não passa para gente.",
+   "risco": [
+    "Filhotes e gatos jovens",
+    "Gatos de abrigo ou gatil",
+    "Gatos de raça"
+   ],
+   "fontes": [
+    {
+     "titulo": "Feline Infectious Peritonitis (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/3928"
+    }
+   ]
+  },
+  {
+   "k": "panleucopenia",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Parvovirose do gato",
+   "outro": "Panleucopenia felina",
+   "oque": "Vírus que ataca a barriga e a defesa do corpo. Pega por cocô, vômito, objetos, mãos e roupas sujas.",
+   "sinais": [
+    "Vômito",
+    "Diarreia",
+    "Febre",
+    "Não quer comer",
+    "Quieto, sem ânimo",
+    "Dor na barriga"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. Separe o gato novo dos outros até ele passar por consulta.",
+   "urgente": true,
+   "urgencia": "Vá ao veterinário logo nos primeiros sinais. Filhote pode morrer de repente.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Filhotes",
+    "Gatos sem vacina",
+    "Gatos de abrigo ou de rua"
+   ],
+   "fontes": [
+    {
+     "titulo": "Feline Panleukopenia Virus (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-panleukopenia-virus"
+    }
+   ]
+  },
+  {
+   "k": "gripegato",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Gripe do gato",
+   "outro": "Rinotraqueíte e calicivirose",
+   "oque": "Infecção no nariz, nos olhos e na boca, causada por vírus. Passa fácil de um gato para outro.",
+   "sinais": [
+    "Espirros e catarro",
+    "Olho vermelho ou com remela",
+    "Febre",
+    "Feridas na boca",
+    "Não quer comer"
+   ],
+   "prevenir": "Há vacina, converse com o veterinário. Ela não evita todos os casos, mas deixa a doença mais leve.",
+   "urgente": false,
+   "urgencia": "Vá no mesmo dia se ele respirar com dificuldade ou parar de comer.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Filhotes",
+    "Gatos sem vacina",
+    "Lugares com muitos gatos"
+   ],
+   "fontes": [
+    {
+     "titulo": "Respiratory Infections (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections"
+    }
+   ]
+  },
+  {
+   "k": "esporotricose",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Esporotricose",
+   "outro": "Doença da roseira, doença do jardineiro",
+   "oque": "Fungo que causa feridas na pele. Pega de gato doente, por arranhão ou mordida, e de terra, palha ou espinhos.",
+   "sinais": [
+    "Feridas que não fecham",
+    "Feridas com casca ou pus",
+    "Mau cheiro na ferida",
+    "Feridas depois de briga"
+   ],
+   "prevenir": "Mantenha o gato em casa, com telas, e castrado. Se ele tiver ferida, use luvas e deixe-o separado.",
+   "urgente": false,
+   "urgencia": "Marque a consulta logo que vir a ferida. Ele pode passar para outros.",
+   "gente": true,
+   "gentetxt": "Passa por arranhão, mordida ou contato com a ferida. Se aparecer ferida em você, vá ao posto.",
+   "risco": [
+    "Gatos que saem à rua",
+    "Gatos que brigam",
+    "Machos não castrados"
+   ],
+   "fontes": [
+    {
+     "titulo": "Nota técnica sobre esporotricose, 2025 (CRMV-SP)",
+     "url": "https://crmvsp.gov.br/wp-content/uploads/2025/08/NOTA-TECNICA-00001.2025-ESPOROTRICOSE-CRMV_SP-15.12.2025.pdf"
+    }
+   ]
+  },
+  {
+   "k": "xixi",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Entupimento ou dor no xixi",
+   "outro": "Doença do trato urinário inferior (DTUIF)",
+   "oque": "A bexiga inflama ou o canal do xixi entope. Pode vir de estresse, pedras ou infecção.",
+   "sinais": [
+    "Tenta fazer xixi e sai pouco ou nada",
+    "Mia de dor ao fazer xixi",
+    "Sangue no xixi",
+    "Xixi fora da caixa",
+    "Lambe muito a parte de baixo"
+   ],
+   "prevenir": "Deixe água fresca sempre e caixas de areia limpas, em lugar calmo. Cuide do peso e evite mudanças bruscas.",
+   "urgente": true,
+   "urgencia": "Se ele tenta e não sai xixi, corra agora. Pode morrer em um ou dois dias.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Machos",
+    "Gatos acima do peso",
+    "Gatos que bebem pouca água",
+    "Gatos estressados"
+   ],
+   "fontes": [
+    {
+     "titulo": "Feline Lower Urinary Tract Disease (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease"
+    }
+   ]
+  },
+  {
+   "k": "rim",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Doença dos rins",
+   "outro": "Doença renal crônica",
+   "oque": "Os rins vão perdendo a força aos poucos, e isso não volta. É muito comum em gatos idosos.",
+   "sinais": [
+    "Bebe água e faz xixi demais",
+    "Emagrecimento",
+    "Come menos",
+    "Pelo feio e bagunçado",
+    "Quieto, sem ânimo"
+   ],
+   "prevenir": "Não dá para evitar sempre. Consultas e exames de rotina no gato idoso ajudam a descobrir cedo.",
+   "urgente": false,
+   "urgencia": "Vá no mesmo dia se ele parar de comer ou perder a visão de repente.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Gatos idosos"
+   ],
+   "fontes": [
+    {
+     "titulo": "Chronic Kidney Disease (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/4058"
+    }
+   ]
+  },
+  {
+   "k": "diabetes",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Diabetes",
+   "outro": "Açúcar alto no sangue",
+   "oque": "O corpo não consegue usar bem o açúcar, que sobra no sangue. Não pega de outro bicho.",
+   "sinais": [
+    "Bebe água demais",
+    "Faz xixi demais",
+    "Emagrece mesmo comendo bem",
+    "Fraqueza nas patas de trás"
+   ],
+   "prevenir": "Mantenha o gato no peso certo e brinque com ele todo dia.",
+   "urgente": false,
+   "urgencia": "Corra se ele vomitar, ficar muito fraco, parar de comer ou tiver convulsão.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Gatos acima do peso",
+    "Mais velhos",
+    "Machos",
+    "Gatos que se mexem pouco"
+   ],
+   "fontes": [
+    {
+     "titulo": "Feline Diabetes (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/3987"
+    },
+    {
+     "titulo": "Diabetes Mellitus in Dogs and Cats (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/endocrine-system/the-pancreas/diabetes-mellitus-in-dogs-and-cats?autoredirectid=11523%3Fredirectid%3D570%3Fruleredirectid%3D30"
+    }
+   ]
+  },
+  {
+   "k": "figado",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Gordura no fígado",
+   "outro": "Lipidose hepática",
+   "oque": "Quando o gato quase não come, a gordura se junta no fígado. Quase sempre há outra doença por trás.",
+   "sinais": [
+    "Não quer comer",
+    "Gengiva ou orelha amarelada",
+    "Baba mais que o normal",
+    "Fica escondido"
+   ],
+   "prevenir": "Cuide do peso sem dieta por conta própria. Se o gato parar de comer, não espere para procurar ajuda.",
+   "urgente": true,
+   "urgencia": "Gato que parou de comer ou ficou amarelado precisa de veterinário logo.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Gatos acima do peso",
+    "Gatos com outra doença"
+   ],
+   "fontes": [
+    {
+     "titulo": "Hepatic Lipidosis (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/4062"
+    }
+   ]
+  },
+  {
+   "k": "toxoplasmose",
+   "sp": [
+    "gato"
+   ],
+   "nome": "Toxoplasmose",
+   "outro": "",
+   "oque": "Parasita (bichinho que só se vê no microscópio). O gato pega ao caçar ou comer carne crua. A maioria não mostra sinal nenhum.",
+   "sinais": [
+    "Febre",
+    "Não quer comer",
+    "Quieto, sem ânimo",
+    "Dificuldade para respirar",
+    "Problema nos olhos"
+   ],
+   "prevenir": "Não dê carne crua e não deixe o gato caçar. Limpe a caixa de areia todo dia, com luvas, e lave as mãos.",
+   "urgente": false,
+   "urgencia": "Corra se ele respirar com dificuldade.",
+   "gente": true,
+   "gentetxt": "Gente pega mais por carne malpassada e verdura mal lavada. Grávida deve falar com o médico e não limpar a caixa.",
+   "risco": [
+    "Filhotes",
+    "Gatos com FIV ou FeLV",
+    "Gatos que caçam"
+   ],
+   "fontes": [
+    {
+     "titulo": "Toxoplasmosis in Cats (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/node/3942"
+    }
+   ]
+  },
+  {
+   "k": "barrigaparada",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Barriga parada",
+   "outro": "Estase gastrointestinal",
+   "oque": "A barriga quase para de funcionar. Costuma vir de pouco feno, dor, dente ruim ou outra doença.",
+   "sinais": [
+    "Para de comer",
+    "Faz pouco ou nenhum cocô",
+    "Barriga inchada ou com dor",
+    "Quieto, encolhido",
+    "Range os dentes"
+   ],
+   "prevenir": "Deixe feno à vontade, escove o pelo e dê tempo fora da gaiola. Evite sustos e estresse.",
+   "urgente": true,
+   "urgencia": "Coelho que parou de comer ou de fazer cocô precisa de veterinário na hora.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Coelhos que comem pouco feno",
+    "Coelhos com problema nos dentes"
+   ],
+   "fontes": [
+    {
+     "titulo": "Digestive Disorders of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/digestive-disorders-of-rabbits"
+    },
+    {
+     "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
+    }
+   ]
+  },
+  {
+   "k": "dentescoelho",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Dente que cresce demais",
+   "outro": "Má oclusão",
+   "oque": "Os dentes não se gastam direito, crescem demais e machucam. Pode ser de nascença ou por falta de feno.",
+   "sinais": [
+    "Baba e queixo molhado",
+    "Come menos",
+    "Range os dentes",
+    "Dente da frente comprido ou torto",
+    "Olho lacrimejando ou saltado"
+   ],
+   "prevenir": "Deixe feno sempre à vontade. Peça ao veterinário para olhar também os dentes do fundo.",
+   "urgente": false,
+   "urgencia": "Se ele parou de comer, vá na hora.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Coelhos que comem pouco feno",
+    "Quem nasceu com dente torto"
+   ],
+   "fontes": [
+    {
+     "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
+    }
+   ]
+  },
+  {
+   "k": "pasteurelose",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Gripe do coelho",
+   "outro": "Pasteurelose",
+   "oque": "Bactéria que ataca nariz, olhos, ouvido e pulmão. Passa fácil de um coelho para outro.",
+   "sinais": [
+    "Espirros e catarro",
+    "Remela nos olhos",
+    "Pelo das patas da frente grudado",
+    "Cabeça torta",
+    "Dificuldade para respirar",
+    "Caroço com pus"
+   ],
+   "prevenir": "Deixe a casa dele limpa, seca e arejada. Separe o coelho doente e evite estresse.",
+   "urgente": false,
+   "urgencia": "Corra se ele respirar com dificuldade, parar de comer ou entortar a cabeça.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Coelhos novos",
+    "Quem vive com muitos coelhos",
+    "Gaiola suja e abafada"
+   ],
+   "fontes": [
+    {
+     "titulo": "Bacterial and Mycotic Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/bacterial-and-mycotic-diseases-of-rabbits"
+    }
+   ]
+  },
+  {
+   "k": "cabecatorta",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Doença da cabeça torta",
+   "outro": "Encefalitozoonose",
+   "oque": "Parasita (bichinho que só se vê no microscópio) que ataca o cérebro e os rins. Pega pelo xixi de coelho infectado ou da mãe para o filhote.",
+   "sinais": [
+    "Cabeça torta",
+    "Cai ou rola para o lado",
+    "Tremores",
+    "Convulsão (tremedeira forte, caindo)"
+   ],
+   "prevenir": "Limpe sempre o xixi e não deixe que ele suje a água e a comida.",
+   "urgente": true,
+   "urgencia": "Vá no mesmo dia se ele entortar a cabeça, rolar ou tiver convulsão.",
+   "gente": true,
+   "gentetxt": "Pode passar para gente. Lave as mãos depois de limpar a gaiola.",
+   "risco": [
+    "Coelhos que vivem com coelho infectado"
+   ],
+   "fontes": [
+    {
+     "titulo": "Disorders Affecting Multiple Body Systems of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/disorders-affecting-multiple-body-systems-of-rabbits"
+    }
+   ]
+  },
+  {
+   "k": "patas",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Ferida na sola da pata",
+   "outro": "Pododermatite",
+   "oque": "A pele embaixo da pata machuca e pode infeccionar. Acontece com piso de arame, sujeira ou peso demais.",
+   "sinais": [
+    "Sola sem pelo, vermelha ou ferida",
+    "Evita apoiar a pata",
+    "Anda na ponta dos pés",
+    "Fica mais parado"
+   ],
+   "prevenir": "Dê piso liso e macio, sempre limpo e seco. Não deixe o coelho engordar demais.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Coelhos em gaiola de arame",
+    "Coelhos grandes ou acima do peso"
+   ],
+   "fontes": [
+    {
+     "titulo": "Skin Disorders of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/skin-disorders-of-rabbits"
+    },
+    {
+     "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
+    }
+   ]
+  },
+  {
+   "k": "sarnacoelho",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Sarna do coelho",
+   "outro": "Ácaros da orelha e do pelo",
+   "oque": "Bichinhos minúsculos que vivem na orelha ou no pelo. Dão coceira e irritam a pele.",
+   "sinais": [
+    "Casca grossa e marrom na orelha",
+    "Balança a cabeça",
+    "Coça muito",
+    "Caspa que parece se mexer",
+    "Cabeça torta"
+   ],
+   "prevenir": "Olhe as orelhas e o pelo com frequência. Não arranque as cascas, porque dói e pode sangrar.",
+   "urgente": false,
+   "urgencia": "Vá no mesmo dia se ele entortar a cabeça.",
+   "gente": true,
+   "gentetxt": "O ácaro do pelo pode irritar um pouco a pele de gente.",
+   "risco": [
+    "Coelhos estressados ou doentes"
+   ],
+   "fontes": [
+    {
+     "titulo": "Skin Disorders of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/skin-disorders-of-rabbits"
+    }
+   ]
+  },
+  {
+   "k": "utero",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Câncer no útero",
+   "outro": "Adenocarcinoma uterino",
+   "oque": "Câncer no útero (onde ficam os filhotes). É o tumor mais comum em coelhas e pode se espalhar.",
+   "sinais": [
+    "Líquido ou sangue saindo da vulva",
+    "Xixi vermelho-escuro",
+    "Caroço na barriga",
+    "Não quer comer",
+    "Quieta, sem ânimo"
+   ],
+   "prevenir": "A castração evita esse câncer. Converse com o veterinário sobre o melhor momento.",
+   "urgente": false,
+   "urgencia": "Corra se houver sangramento, dificuldade para respirar ou se ela parar de comer.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Coelhas não castradas",
+    "Coelhas mais velhas"
+   ],
+   "fontes": [
+    {
+     "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
+    },
+    {
+     "titulo": "Disorders Affecting Multiple Body Systems of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/disorders-affecting-multiple-body-systems-of-rabbits"
+    },
+    {
+     "titulo": "Uterine disorders in 59 rabbits (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20173107/"
+    },
+    {
+     "titulo": "Illness of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/illness-of-rabbits?mredirectid=5870"
+    },
+    {
+     "titulo": "Uterine disorders in 50 pet rabbits (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25415217/"
+    },
+    {
+     "titulo": "Uterine Adenocarcinoma in Rabbits (Universidade Estadual de Michigan)",
+     "url": "https://www.canr.msu.edu/uploads/219/38708/Uterine_Adenocarcinoma_in_Rabbits_Jan-Feb_20130001.pdf"
+    }
+   ]
+  },
+  {
+   "k": "mixomatose",
+   "sp": [
+    "coelho"
+   ],
+   "nome": "Mixomatose",
+   "outro": "",
+   "oque": "Vírus que costuma matar o coelho. Pega por picada de mosquito e pulga ou contato com coelho doente.",
+   "sinais": [
+    "Olhos, orelhas e cabeça inchados",
+    "Remela grossa",
+    "Catarro ou pus no nariz",
+    "Febre",
+    "Não quer comer"
+   ],
+   "prevenir": "Use telas contra mosquitos e converse com o veterinário sobre pulgas. Separe já o coelho doente.",
+   "urgente": true,
+   "urgencia": "Cabeça ou olhos inchados pedem veterinário na hora.",
+   "gente": false,
+   "gentetxt": "Não passa para gente.",
+   "risco": [
+    "Coelhos que vivem fora de casa",
+    "Lugares com muito mosquito"
+   ],
+   "fontes": [
+    {
+     "titulo": "Viral Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/viral-diseases-of-rabbits"
+    },
+    {
+     "titulo": "Situação das doenças de animais terrestres no Brasil, 2023 (Ministério da Agricultura)",
+     "url": "https://www.gov.br/agricultura/pt-br/assuntos/sanidade-animal-e-vegetal/saude-animal/arquivos-sisa/Situacao_doencas_animais_terrestres_Brasil_2023.pdf"
+    }
+   ]
+  },
+  {
+   "k": "psitacose",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Febre do papagaio",
+   "outro": "Psitacose, clamidiose",
+   "oque": "Bactéria que sai no cocô e no catarro da ave. Pega também pelo pó das fezes secas e das penas.",
+   "sinais": [
+    "Penas arrepiadas",
+    "Quieta, canta ou fala menos",
+    "Dificuldade para respirar",
+    "Remela ou catarro",
+    "Cocô verde ou amarelado",
+    "Come menos"
+   ],
+   "prevenir": "Leve a ave nova ao veterinário e deixe-a separada no começo. Limpe a gaiola todo dia, com luvas.",
+   "urgente": true,
+   "urgencia": "Vá no mesmo dia se ela respirar com dificuldade, tremer ou parar de comer.",
+   "gente": true,
+   "gentetxt": "Passa para gente. Se você ficar doente, conte ao médico que tem ave em casa.",
+   "risco": [
+    "Aves novas na casa",
+    "Aves que vivem com muitas outras"
+   ],
+   "fontes": [
+    {
+     "titulo": "Disorders Affecting Multiple Body Systems of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds"
+    }
+   ]
+  },
+  {
+   "k": "aspergilose",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Fungo no pulmão",
+   "outro": "Aspergilose",
+   "oque": "A ave respira o pó de um mofo que ataca o pulmão. É mais comum em ave fraca ou estressada.",
+   "sinais": [
+    "Dificuldade para respirar",
+    "Mudança na voz",
+    "Emagrecimento",
+    "Quieta, sem ânimo",
+    "Come menos"
+   ],
+   "prevenir": "Deixe a gaiola limpa e arejada. Jogue fora comida e forro com mofo e cuide da alimentação.",
+   "urgente": true,
+   "urgencia": "Dificuldade para respirar em ave é sempre caso de correr.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Aves novas",
+    "Aves estressadas ou mal alimentadas",
+    "Lugar abafado ou com mofo"
+   ],
+   "fontes": [
+    {
+     "titulo": "Lung and Airway Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+    }
+   ]
+  },
+  {
+   "k": "vitaminaa",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Falta de vitamina A",
+   "outro": "Hipovitaminose A",
+   "oque": "Acontece quando a ave come quase só sementes. Afeta o nariz, os olhos, a boca e as penas.",
+   "sinais": [
+    "Espirros e nariz escorrendo",
+    "Olho inchado",
+    "Placas brancas na boca",
+    "Penas feias",
+    "Feridas nos pés",
+    "Come menos"
+   ],
+   "prevenir": "Peça ao veterinário uma alimentação variada, não só sementes. Não dê vitamina por conta própria, pois sobra faz mal.",
+   "urgente": false,
+   "urgencia": "Corra se ela respirar com dificuldade.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Aves que comem só sementes"
+   ],
+   "fontes": [
+    {
+     "titulo": "Nutritional Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds"
+    }
+   ]
+  },
+  {
+   "k": "bicopenas",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Doença do bico e das penas",
+   "outro": "Circovirose",
+   "oque": "Vírus que estraga as penas e pode atingir o bico. Pega de ave doente e do pó de penas e cocô. Não tem cura.",
+   "sinais": [
+    "Penas caindo até na cabeça",
+    "Penas novas tortas ou estranhas",
+    "Penas perdendo a cor",
+    "Fraqueza de repente"
+   ],
+   "prevenir": "Deixe a ave nova separada e peça exame ao veterinário. Mantenha a gaiola limpa e sem pó.",
+   "urgente": false,
+   "urgencia": "Vá no mesmo dia se ela ficar fraca de repente.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Aves jovens",
+    "Papagaios e parentes, como agapórnis e cacatua"
+   ],
+   "fontes": [
+    {
+     "titulo": "Skin and Feather Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+    }
+   ]
+  },
+  {
+   "k": "arrancapenas",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Arrancar as próprias penas",
+   "outro": "Bicamento de penas",
+   "oque": "A ave puxa ou rói as penas. Pode ser doença, comida ruim, tédio ou estresse. Não pega de outra ave.",
+   "sinais": [
+    "Falhas nas penas do corpo",
+    "Cabeça com penas normais",
+    "Penas roídas na ponta",
+    "Pele machucada"
+   ],
+   "prevenir": "Dê companhia, brinquedos variados, banho, boas noites de sono e comida variada. Não brigue nem faça festa na hora.",
+   "urgente": false,
+   "urgencia": "Vá no mesmo dia se houver ferida aberta ou sangue.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Aves muito sozinhas",
+    "Aves que comem só sementes"
+   ],
+   "fontes": [
+    {
+     "titulo": "Skin and Feather Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+    }
+   ]
+  },
+  {
+   "k": "ovopreso",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Ovo preso",
+   "outro": "Retenção de ovo",
+   "oque": "A fêmea não consegue botar o ovo. Falta de cálcio, peso demais e pouco exercício ajudam a causar.",
+   "sinais": [
+    "Faz força e o ovo não sai",
+    "Fica no fundo da gaiola",
+    "Barriga inchada",
+    "Cauda balança ao respirar",
+    "Cocô com sangue",
+    "Fraqueza"
+   ],
+   "prevenir": "Cuide da alimentação, do peso e do exercício. Pergunte ao veterinário se falta cálcio.",
+   "urgente": true,
+   "urgencia": "Fêmea fazendo força, fraca ou no fundo da gaiola precisa de veterinário na hora.",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Fêmeas que botam muitos ovos",
+    "Calopsitas, periquitos e agapórnis",
+    "Aves acima do peso"
+   ],
+   "fontes": [
+    {
+     "titulo": "Reproductive Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/reproductive-disorders-of-pet-birds"
+    }
+   ]
+  },
+  {
+   "k": "sarnaave",
+   "sp": [
+    "ave"
+   ],
+   "nome": "Sarna do bico e das patas",
+   "outro": "Sarna knemidocóptica",
+   "oque": "Bichinhos minúsculos que vivem na pele. Formam cascas no bico, na cara e nas patas.",
+   "sinais": [
+    "Casca branca em volta do bico",
+    "Casca perto dos olhos",
+    "Patas grossas e descamando",
+    "Bico torto"
+   ],
+   "prevenir": "Limpe bem a gaiola e troque poleiros e brinquedos de madeira se houver caso. Leve a ave ao veterinário cedo.",
+   "urgente": false,
+   "urgencia": "",
+   "gente": false,
+   "gentetxt": "",
+   "risco": [
+    "Periquitos",
+    "Canários"
+   ],
+   "fontes": [
+    {
+     "titulo": "Skin and Feather Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+    }
+   ]
+  }
+ ],
+ "emergencia": {
+  "cachorro": {
+   "sinais": [
+    "Dificuldade para respirar ou gengiva roxa ou muito pálida",
+    "Barriga inchada e ânsia de vômito sem sair nada",
+    "Convulsão (tremedeira forte, caindo)",
+    "Desmaio, muita fraqueza ou não consegue ficar em pé",
+    "Vomita sem parar ou tem diarreia com sangue",
+    "Atropelamento, queda ou sangramento",
+    "Fêmea faz força para parir há mais de 1 hora e nada nasce"
+   ],
+   "fontes": [
+    {
+     "titulo": "Help! Is This a Pet Emergency? (AAHA)",
+     "url": "https://www.aaha.org/resources/help-is-this-a-pet-emergency/"
+    },
+    {
+     "titulo": "Disorders of the Stomach and Intestines in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs"
+    },
+    {
+     "titulo": "Reproductive Disorders of Female Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/dog-owners/reproductive-disorders-of-dogs/reproductive-disorders-of-female-dogs"
+    }
+   ]
+  },
+  "gato": {
+   "sinais": [
+    "Tenta fazer xixi e não consegue, mais comum em machos",
+    "Dificuldade para respirar ou gengiva roxa ou muito pálida",
+    "Convulsão (tremedeira forte, caindo)",
+    "Muita fraqueza ou patas que param de mexer",
+    "Vomita sem parar ou tem diarreia com sangue",
+    "Queda, atropelamento ou sangramento",
+    "Olho machucado, saltado ou que ele não abre"
+   ],
+   "fontes": [
+    {
+     "titulo": "Help! Is This a Pet Emergency? (AAHA)",
+     "url": "https://www.aaha.org/resources/help-is-this-a-pet-emergency/"
+    },
+    {
+     "titulo": "Feline Lower Urinary Tract Disease (Cornell Feline Health Center)",
+     "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease"
+    }
+   ]
+  },
+  "coelho": {
+   "sinais": [
+    "Parou de comer",
+    "Sem fazer cocô há mais de 12 horas",
+    "Dificuldade para respirar",
+    "Cabeça torta, cai ou rola",
+    "Não pula nem anda como sempre",
+    "No calor, fica esticado e respira muito rápido",
+    "Diarreia"
+   ],
+   "fontes": [
+    {
+     "titulo": "Illness of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/illness-of-rabbits?mredirectid=5870"
+    },
+    {
+     "titulo": "Disorders Affecting Multiple Body Systems of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/disorders-affecting-multiple-body-systems-of-rabbits"
+    },
+    {
+     "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
+    }
+   ]
+  },
+  "ave": {
+   "sinais": [
+    "Respira de bico aberto ou balança a cauda ao respirar",
+    "Fica no fundo da gaiola, com as penas arrepiadas",
+    "Muito fraca ou sem equilíbrio",
+    "Sangramento",
+    "Convulsão (tremedeira forte, caindo)",
+    "Respirou fumaça de panela antiaderente muito quente",
+    "Faz força para botar e o ovo não sai"
+   ],
+   "fontes": [
+    {
+     "titulo": "Illness in Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds"
+    },
+    {
+     "titulo": "Three Household Items Toxic to Birds (Universidade de Illinois)",
+     "url": "https://vetmed.illinois.edu/pet-health-columns/bird-toxins-teflon-avocado-lead-zinc/"
+    },
+    {
+     "titulo": "Management of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/management-of-pet-birds"
+    },
+    {
+     "titulo": "Reproductive Disorders of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/reproductive-disorders-of-pet-birds"
+    }
+   ]
+  }
+ }
+}

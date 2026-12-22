@@ -1,6 +1,6 @@
 import { active, pet as petOf } from '@/shared/lib/care';
 import { clean } from '@/shared/lib/clean';
-import { FREE, QUICK, UNIT_OPTIONS, amountText, doseText, readDose } from '@/shared/lib/dose';
+import { FREE, QUICK, UNIT_HINTS, UNIT_OPTIONS, amountText, doseText, readDose } from '@/shared/lib/dose';
 import { PLAY, WATER } from '@/shared/lib/welfare';
 import { ago } from '@/shared/lib/dates';
 import { isExample } from '@/shared/lib/example';
@@ -23,9 +23,9 @@ const pet: FormBuilder = (s, a) => {
       field('birth', 'Nascimento', 'date?', x?.birth, undefined, 'pode ser aproximado'), field('al', 'Alergias', 'text?', x?.al),
       field('cli', 'Clínica', 'sel', by(s.clin, x?.cli)?.id ?? (!x && s.clin.length === 1 ? s.clin[0].id : ''), [['', 'Não informada'], ...s.clin.map((c): [string, string] => [c.id, c.name]), ['nova', 'Outra clínica']]),
       field('cn', 'Nome da clínica', 'text?'), field('ct', 'Telefone da clínica', 'tel?', '', undefined, 'com DDD'),
-      field('fur', 'Cor do pelo', 'color', x?.fur ?? FUR[0], FUR), field('pat', 'Padrão', 'pick', x?.pat ?? 'liso', [['liso', 'Liso'], ['tigrado', 'Tigrado'], ['branco', 'Com branco no rosto']]), field('col', 'Cor do cartão', 'color', x?.col ?? nextColor(s), CARD),
-      field('breed', 'Raça', 'text?', x?.breed), field('cast', 'Castração', 'pick', x?.cast ?? '', [['', 'Não informada'], ['Sim', 'Feita'], ['Não', 'Não feita']]), field('rep', 'Cruzamento', 'pick', x?.rep ?? '', [['', 'Não acompanhar'], ['1', 'Acompanhar cio e filhotes']]),
-      field('chip', 'Microchip', 'text?', x?.chip), field('rg', 'RG Animal', 'text?', x?.rg, undefined, 'número do SinPatinhas, cadastro gratuito do governo')],
+      field('fur', 'Cor do pelo', 'color', x?.fur ?? FUR[0], FUR), field('pat', 'Desenho do pelo', 'pick', x?.pat ?? 'liso', [['liso', 'Liso'], ['tigrado', 'Tigrado'], ['branco', 'Com branco no rosto']]), field('col', 'Cor do cartão', 'color', x?.col ?? nextColor(s), CARD),
+      field('breed', 'Raça', 'text?', x?.breed), field('cast', 'Já foi castrado?', 'pick', x?.cast ?? '', [['', 'Não sei'], ['Sim', 'Sim'], ['Não', 'Ainda não']]), field('rep', 'Cruzamento', 'pick', x?.rep ?? '', [['', 'Não acompanhar'], ['1', 'Acompanhar cio e filhotes']]),
+      field('chip', 'Microchip', 'text?', x?.chip, undefined, 'número do chip na pele, se tiver'), field('rg', 'RG Animal', 'text?', x?.rg, undefined, 'número do SinPatinhas, cadastro gratuito do governo')],
     show: (get) => ({ cn: get('cli') === 'nova', ct: get('cli') === 'nova', rep: get('cast') !== 'Sim' }),
     check: (v) => (later(v.birth) ? ['birth', 'Não pode ser no futuro.'] : v.cli === 'nova' && !v.cn ? ['cn', 'Diga o nome da clínica.'] : v.cli === 'nova' && badPhone(v.ct) && ['ct', SHORT_PHONE]),
     save({ cn, ct, ...v }) {
@@ -45,7 +45,7 @@ const plano: FormBuilder = (s, a) => {
   return form<{ food: string; rn: string; rk: Amount; rp: Amount; g: number; times: string }>({
     title: `Comida ${of(petOf(s, a))}`, skip: !x, editing: !!x, hint: x ? FROM_NOW : 'Com os horários, o app mostra em Hoje o que falta e avisa quando a ração está acabando.',
     fields: [field('food', 'Ração', 'sel', by(s.foods, x?.food)?.id ?? s.foods[0]?.id ?? 'nova', [...s.foods.map((f): [string, string] => [f.id, f.name]), ['nova', 'Outra ração']]), field('rn', 'Nome da ração', 'text?', '', undefined, 'como está no pacote'), field('rk', 'Tamanho do pacote (kg)', 'num?', '', undefined, 'para avisar quando estiver acabando'),
-      field('rp', 'Valor pago (R$)', 'money?'), field('g', 'Quantidade por refeição (g)', 'num', x?.g), field('times', 'Horários', 'times', x?.times ?? '07:30, 19:00', undefined, 'ex.: 8h e 20h')],
+      field('rp', 'Valor pago (R$)', 'money?'), field('g', 'Quanto come por refeição (gramas)', 'num', x?.g), field('times', 'Horários', 'times', x?.times ?? '07:30, 19:00', undefined, 'ex.: 8h e 20h')],
     show: (get) => { const n = get('food') === 'nova'; return { rn: n, rk: n, rp: n }; },
     check: (v) => v.food === 'nova' && (!v.rn ? ['rn', 'Diga o nome da ração.'] : !v.rk && ['rk', 'Informe o peso do pacote.']),
     save(v) {
@@ -119,9 +119,9 @@ const remedio: FormBuilder = (s, a, here) => {
   return form<{ pet: string; name: string; un: string; qt: string; dose: string; obs: string; times: string; start: string; end: string; price?: Amount }>({
     title: x ? 'Editar remédio' : 'Novo remédio', need: ['pets'], del: x && ['meds', a], hint: x ? FROM_NOW : 'Copie da receita. Depois, marque cada dose em Hoje.',
     fields: [whoField(s, 'Bicho', here, x?.pet, after(a, 'p:')), field('name', 'Nome', 'text', x?.name), field('un', 'Quanto dar', 'pick', was.un, UNIT_OPTIONS), field('qt', 'Quantidade', 'quick?', was.qt, undefined, 'como está na receita, ex.: 2,5 ou ½'), field('dose', 'Escreva como está na receita', 'text?', was.un === FREE ? x?.dose : '', undefined, 'ex.: 1 comprimido de manhã e meio à noite'), field('times', 'Horários', 'times', x?.times, undefined, 'ex.: 08:00, 20:00'), field('start', 'Começa em', 'date', x?.start ?? ago(0)),
-      field('end', 'Termina em', 'date?', x?.end, undefined, 'em branco, uso contínuo'), field('obs', 'Observação', 'area?', x?.obs, undefined, 'ex.: dar com comida. Aparece em Hoje'), ...(x ? [] : [field('price', 'Valor pago (R$)', 'money?', '', undefined, 'opcional, entra nos gastos')])],
-    show: (get) => { const f = free(get('un') as string, get('dose') as string); return { dose: f, qt: !!get('un') && !f }; }, quick: (get) => ({ qt: QUICK[get('un') as string] ?? [] }),
-    check: (v) => (free(v.un, v.dose) ? !v.dose && ['dose', 'Escreva quanto dar.'] : !v.un ? ['un', 'Escolha comprimido, ml ou outra opção.'] : !amountText(v.qt) && ['qt', 'Escreva um número, como 2,5 ou ½.']) || (!!v.end && v.end < v.start && ['end', 'Precisa ser depois do começo.']),
+      field('end', 'Termina em', 'date?', x?.end, undefined, 'deixe em branco se não tem data para acabar'), field('obs', 'Observação', 'area?', x?.obs, undefined, 'ex.: dar com comida. Aparece em Hoje'), ...(x ? [] : [field('price', 'Valor pago (R$)', 'money?', '', undefined, 'opcional, entra nos gastos')])],
+    show: (get) => { const f = free(get('un') as string, get('dose') as string); return { dose: f, qt: !!get('un') && !f }; }, quick: (get) => ({ qt: QUICK[get('un') as string] ?? [] }), hints: (get) => ({ qt: UNIT_HINTS[get('un') as string] }),
+    check: (v) => (free(v.un, v.dose) ? !v.dose && ['dose', 'Escreva quanto dar.'] : !v.un ? ['un', 'Escolha comprimido, líquido ou outra opção.'] : !amountText(v.qt) && ['qt', 'Escreva um número, como 2,5 ou ½.']) || (!!v.end && v.end < v.start && ['end', 'Precisa ser depois do começo.']),
     save({ price, un, qt, ...v }) {
       if (!free(un, v.dose)) v.dose = doseText(qt, un);
       if (x) { Object.assign(x, v, x.times === v.times ? {} : { desde: Date.now() }); return 'Remédio salvo'; }
@@ -164,10 +164,10 @@ const clinica: FormBuilder = (s, a) => {
 const restaurar: FormBuilder = (s) => {
   const count = (x: State) => `${pl(x.pets.length, 'bicho', 'bichos')} e ${pl(recordCount(x), 'registro', 'registros')}`;
   return form<{ txt: string }>({
-    title: 'Restaurar backup', hint: 'Troca tudo que está neste aparelho pelo que está no backup. Dá para desfazer logo depois.',
-    fields: [field('arq', 'Arquivo do backup', 'json?'), field('txt', 'Ou cole o texto do backup', 'area?')],
-    check: (v) => !clean(v.txt) && ['txt', 'Este texto não é um backup do Fucim.'], ask: (v) => ({ q: `Entram ${count(clean(v.txt)!)}. Saem ${count(s)}.`, yes: 'Restaurar', no: 'Voltar' }),
-    save(v) { const next = clean(v.txt)!; delete s.setup; delete s.skip; delete s.bk; Object.assign(s, next); return `Backup restaurado: ${pl(s.pets.length, 'bicho', 'bichos')}`; },
+    title: 'Usar uma cópia guardada', hint: 'Troca tudo que está neste aparelho pelo que está na cópia. Dá para desfazer logo depois.',
+    fields: [field('arq', 'Arquivo da cópia', 'json?'), field('txt', 'Ou cole o texto da cópia', 'area?')],
+    check: (v) => !clean(v.txt) && ['txt', 'Este texto não é uma cópia do Fucim.'], ask: (v) => ({ q: `Entram ${count(clean(v.txt)!)}. Saem ${count(s)}.`, yes: 'Usar a cópia', no: 'Voltar' }),
+    save(v) { const next = clean(v.txt)!; delete s.setup; delete s.skip; delete s.bk; Object.assign(s, next); return `Cópia recuperada: ${pl(s.pets.length, 'bicho', 'bichos')}`; },
   });
 };
 export const recordCount = (s: State) => s.log.length + s.vax.length + s.visits.length + s.buys.length + s.w.length + s.syms.length + s.docs.length + s.cios.length + s.cruz.length;

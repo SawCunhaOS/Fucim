@@ -43,7 +43,7 @@ export function breedingReport(s: State, p: Pet): string[][] {
 }
 /** Points to talk about with the vet: [key, title, detail]. The app records them, never advises. */
 export const CHECKLIST: [string, string, string][] = [
-  ['geral', 'Avaliação de saúde e idade', 'Se o corpo já está pronto e se há algum risco para ela ou para ele'], ['vac', 'Vacinas e vermífugo em dia', ''],
+  ['geral', 'Avaliação de saúde e idade', 'Se o corpo já está pronto e se há algum risco para ela ou para ele'], ['vac', 'Vacinas e remédio de verme em dia', ''],
   ['exa', 'Exames de doenças transmissíveis', 'Nos cães, a brucelose é uma delas'], ['gen', 'Doenças hereditárias da raça', 'Nos dois, e a cor da pelagem quando importa'],
   ['par', 'Parentesco entre os dois', ''], ['des', 'Quem ajuda no parto e para onde vão os filhotes', 'Combine antes, com telefone de plantão'],
 ];

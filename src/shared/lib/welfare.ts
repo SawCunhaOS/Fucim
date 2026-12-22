@@ -17,7 +17,7 @@ const NATURAL: Record<Species, Tick[]> = {
   gato: [{ k: 'alto', title: 'Lugar alto para subir', hint: 'Prateleira, nicho ou casinha para escalar' }, { k: 'arranha', title: 'Onde arranhar', hint: 'Arranhador firme' }],
   cachorro: [{ k: 'cheira', title: 'Tempo para cheirar', hint: 'No passeio ou com petisco escondido' }, { k: 'roer', title: 'O que roer', hint: 'Brinquedo próprio para ele' }],
   coelho: [{ k: 'toca', title: 'Toca para se esconder', hint: 'Com espaço para correr perto' }, { k: 'roer', title: 'O que roer', hint: 'Feno e brinquedo próprio' }],
-  ave: [{ k: 'poleiro', title: 'Poleiros diferentes', hint: 'Em alturas e grossuras variadas' }, { k: 'voar', title: 'Espaço para abrir as asas', hint: '' }],
+  ave: [{ k: 'poleiro', title: 'Poleiros diferentes', hint: 'Altos, baixos, finos e grossos' }, { k: 'voar', title: 'Espaço para abrir as asas', hint: '' }],
   outro: [{ k: 'explora', title: 'Espaço para explorar', hint: 'Do jeito da espécie dele' }],
 };
 export const TICKS = ['cama', 'abrigo', 'alto', 'arranha', 'cheira', 'roer', 'toca', 'poleiro', 'voar', 'explora', 'canto', 'companhia'];
@@ -38,7 +38,7 @@ export function freedoms(s: State, p: Pet): Freedom[] {
       { title: 'Comida', ok: plan.length > 0, text: plan.length ? cap(plan.map((x) => `às ${and(list(x.times))}`).join('; ')) : 'Sem horários', f: ['plano', id] }, routine('Água', /\bagua\b/, WATER, 'Sem lembrete de trocar')] },
     { k: 'conforto', title: 'Livre de desconforto', facts: [], ticks: [{ k: 'cama', title: 'Cama ou canto macio', hint: `Só ${it}, longe de barulho` }, { k: 'abrigo', title: 'Abrigo', hint: 'Protegido de chuva, sol forte e frio' }] },
     { k: 'dor', title: 'Livre de dor e doença', ticks: [], facts: [
-      dose('Vacinas', 'vacina'), ...(parasites ? [dose('Vermífugo', 'vermifugo'), dose('Antipulgas', 'antipulga')] : []), { title: 'Veterinário', ok: !!visit, text: visit ? `Última ida em ${fd(visit.date)}` : 'Nenhuma ida anotada', f: ['consulta', `d:${id}`] }] },
+      dose('Vacinas', 'vacina'), ...(parasites ? [dose('Remédio de verme', 'vermifugo'), dose('Remédio de pulga e carrapato', 'antipulga')] : []), { title: 'Veterinário', ok: !!visit, text: visit ? `Última ida em ${fd(visit.date)}` : 'Nenhuma ida anotada', f: ['consulta', `d:${id}`] }] },
     { k: 'natural', title: 'Livre para ser bicho', ticks: NATURAL[p.sp], facts: [
       ...(p.sp === 'cachorro' ? [routine('Passeio', /passe/, 'Passeio', 'Sem horário')] : []), routine('Brincadeira', /brinca/, PLAY, 'Sem horário')] },
     { k: 'medo', title: 'Livre de medo e estresse', ticks: [{ k: 'canto', title: 'Lugar calmo para se esconder', hint: 'Onde ninguém incomoda' }, { k: 'companhia', title: 'Companhia todo dia', hint: 'Tempo com quem gosta' }],

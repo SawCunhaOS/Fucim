@@ -12,8 +12,8 @@ import { pl } from '@/shared/lib/text';
 import { Icon, Mark, type IconName } from '@/shared/ui/Icon';
 import { backupText } from '@/features/settings/Settings';
 
-const NAV: [string, IconName, string, Screen[]][] = [['/', 'home', 'Hoje', ['hoje']], ['/bichos', 'paw', 'Bichos', ['bichos', 'bicho', 'caderneta', 'cruzamento', 'bem-estar', 'relatorio']], ['/casa', 'bowl', 'Casa', ['casa']], ['/gastos', 'wallet', 'Gastos', ['gastos']]];
-const INNER: Screen[] = ['bicho', 'caderneta', 'cruzamento', 'bem-estar', 'relatorio', 'historico'];
+const NAV: [string, IconName, string, Screen[]][] = [['/', 'home', 'Hoje', ['hoje']], ['/bichos', 'paw', 'Bichos', ['bichos', 'bicho', 'caderneta', 'cruzamento', 'bem-estar', 'doencas', 'relatorio']], ['/casa', 'bowl', 'Casa', ['casa']], ['/gastos', 'wallet', 'Gastos', ['gastos']]];
+const INNER: Screen[] = ['bicho', 'caderneta', 'cruzamento', 'bem-estar', 'doencas', 'relatorio', 'historico'];
 const focusOn = (e: HTMLElement | null) => { if (!e) return; if (!e.matches('a[href],button,select,input')) e.tabIndex = -1; e.focus({ preventScroll: true }); };
 const clearPet = () => setUi({ pet: 'all' });
 
@@ -51,7 +51,7 @@ function useKeepFocus() {
 
 function Warning() {
   const { s, failed, unreadable, locked } = useApp();
-  if (failed) return <div id="warn" className="warn" role="alert"><div className="in"><p>Não foi possível guardar neste aparelho. O que você registrar agora some ao fechar a página.</p><button type="button" className="lk" data-retry onClick={retry}>Tentar de novo</button><CopyButton id="json" label="Copiar backup" className="lk" text={() => backupText(s)} /></div></div>;
+  if (failed) return <div id="warn" className="warn" role="alert"><div className="in"><p>Não foi possível guardar neste aparelho. O que você registrar agora some ao fechar a página.</p><button type="button" className="lk" data-retry onClick={retry}>Tentar de novo</button><CopyButton id="json" label="Copiar meus dados" className="lk" text={() => backupText(s)} /></div></div>;
   if (unreadable === null) return null;
   return <div id="warn" className="warn" role="alert"><div className="in"><p>Não foi possível ler os dados guardados. {locked ? 'Eles continuam intactos e nada novo será gravado.' : 'O original foi guardado à parte.'}</p><CopyButton id="bad" label="Copiar original" className="lk" text={() => unreadable} /><button type="button" className="lk" data-seen onClick={forgetUnreadable}>Entendi</button></div></div>;
 }
@@ -83,7 +83,7 @@ export function Layout() {
     addEventListener('keydown', on);
     return () => removeEventListener('keydown', on);
   }, [go, sheetOpen, first]);
-  const back = () => { move(screen === 'caderneta' ? petUrl(id, 'saude') : screen === 'cruzamento' || screen === 'bem-estar' ? petUrl(id) : screen === 'historico' ? '/' : screen === 'relatorio' && pet(s, ui.report) ? petUrl(ui.report) : '/bichos'); };
+  const back = () => { move(screen === 'caderneta' || screen === 'doencas' ? petUrl(id, 'saude') : screen === 'cruzamento' || screen === 'bem-estar' ? petUrl(id) : screen === 'historico' ? '/' : screen === 'relatorio' && pet(s, ui.report) ? petUrl(ui.report) : '/bichos'); };
   return (
     <>
       <header className="chrome">

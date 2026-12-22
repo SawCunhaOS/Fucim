@@ -47,7 +47,7 @@ export function MoneyPage() {
 }
 
 function PriceItem({ list }: { list: Expense[] }) {
-  const [e, before] = list, varies = e.name === 'Exames e procedimentos', lowest = list.reduce((a, b) => (unitPrice(b) < unitPrice(a) ? b : a)), change = before && unitPrice(before) ? Math.round((unitPrice(e) / unitPrice(before) - 1) * 100) : null;
+  const [e, before] = list, varies = e.name === 'Exames, curativos e outros', lowest = list.reduce((a, b) => (unitPrice(b) < unitPrice(a) ? b : a)), change = before && unitPrice(before) ? Math.round((unitPrice(e) / unitPrice(before) - 1) * 100) : null;
   return (
     <li className="hh" style={{ flexWrap: 'nowrap', alignItems: 'flex-start', paddingBlock: 12 }}>
       <div><b>{e.name}</b><p className="sm mut">{fd(e.date)}{e.store && `, ${e.store}`}</p>{before && !varies && <p className="sm">{unitPrice(lowest) < unitPrice(e) ? `Menor: ${brl(unitPrice(lowest))}${e.kg ? ' por kg' : ''}${lowest.store ? `, ${lowest.store}` : ''}` : 'É o menor preço até agora'}</p>}</div>
@@ -90,7 +90,7 @@ export function CostReportPage() {
         <div className="acts"><button type="button" className="btn" data-down="csv" onClick={file}>Baixar planilha</button><CopyButton id="gasto" label="Copiar texto" text={() => costText(s, ui.pet, ui.per)} /><CopyButton id="csv" label="Copiar para planilha" text={() => sheet().map((x) => x.join('\t')).join('\n')} /><button type="button" className="btn" data-print onClick={() => { document.querySelectorAll<HTMLDetailsElement>('#gl details').forEach((d) => { d.open = true; }); print(); }}>Imprimir ou PDF</button></div></section>
       {!r.items.length ? <section className="z"><div className="cd"><Empty f="compra" action="Registrar gasto">Nenhum gasto neste período.</Empty></div></section> : <>
         <Sec id="tipo" title="Por tipo e por bicho"><Table r={r} /></Sec>
-        <Sec id="tudo" title="Todos os lançamentos" right={<span className="mut sm">{pl(r.items.length, 'lançamento', 'lançamentos')}</span>}><div id="gl">{months.map((m, i) => { const items = r.items.filter((e) => e.date.startsWith(m)); return <details key={m} data-m={m} open={i === 0}><summary><h3>{cap(monthName(m, { month: 'long', year: 'numeric' }))}</h3><b className="num">{brl(total(items))}</b><Icon name="down" /></summary>{items.map((e, n) => <Entry key={e.id + n} e={e} all={r.all} />)}</details>; })}</div></Sec></>}
+        <Sec id="tudo" title="Todos os gastos" right={<span className="mut sm">{pl(r.items.length, 'gasto', 'gastos')}</span>}><div id="gl">{months.map((m, i) => { const items = r.items.filter((e) => e.date.startsWith(m)); return <details key={m} data-m={m} open={i === 0}><summary><h3>{cap(monthName(m, { month: 'long', year: 'numeric' }))}</h3><b className="num">{brl(total(items))}</b><Icon name="down" /></summary>{items.map((e, n) => <Entry key={e.id + n} e={e} all={r.all} />)}</details>; })}</div></Sec></>}
       <p className="mut sm" style={{ margin: '20px 4px 0' }}>Compras da casa são divididas assim: ração pela quantidade que cada um come, areia entre quem usa as caixas e o resto por igual. A divisão fica gravada na data da compra e não muda depois.</p></Frame>
   );
 }

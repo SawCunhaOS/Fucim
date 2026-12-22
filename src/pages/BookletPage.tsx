@@ -21,7 +21,7 @@ function Stamps({ p, kinds, empty }: { p: Pet; kinds: VaxKind[]; empty: string }
     const last = current.find((c) => list.includes(c)), late = !!last?.next && diff(last.next) < 0;
     return (
       <div key={k} className="vg"><h3>{(last ?? list[0]).name}</h3><div className="sls">
-        {list.map((v) => <button key={v.id} type="button" className="sl" data-f="vacina" data-a={`e:${v.id}`} onClick={() => openForm('vacina', `e:${v.id}`)}>{v.img ? <img src={v.img} alt="Foto do selo" /> : <Icon name={KIND_ICON[v.kind]} />}<b className="num">{fd(v.date)}</b><small><Lines of={[v.lot && `lote ${v.lot}`, v.vet]} /></small></button>)}
+        {list.map((v) => <button key={v.id} type="button" className="sl" data-f="vacina" data-a={`e:${v.id}`} onClick={() => openForm('vacina', `e:${v.id}`)}>{v.img ? <img src={v.img} alt="Foto do adesivo" /> : <Icon name={KIND_ICON[v.kind]} />}<b className="num">{fd(v.date)}</b><small><Lines of={[v.lot && `lote ${v.lot}`, v.vet]} /></small></button>)}
         {!p.arq && last?.next && <button type="button" className={`sl nx1 ${late ? 'no' : ''}`} {...(late ? { 'data-menu': `v:${last.id}` } : { 'data-f': 'vacina', 'data-a': `v:${last.id}` })} onClick={() => (late ? openMenu(`v:${last.id}`) : openForm('vacina', `v:${last.id}`))}><Icon name="cal" /><b className="num">{fd(last.next)}</b><small className={late ? 'lt' : ''}>Próxima dose<br />{late ? 'venceu ' : ''}{rel(last.next)}</small></button>}
       </div></div>
     );
@@ -51,7 +51,7 @@ export function BookletPage() {
       <div className="book" id="book" ref={book} tabIndex={0} role="region" aria-label="Páginas da caderneta">
         <section className="leaf cov"><div><p className="mut">Caderneta de vacinação</p><h2>{p.name}</h2></div><span className="pt" style={{ viewTransitionName: `p-${id}` }}><Face look={p} /></span><Facts p={p} /></section>
         <section className="leaf"><div className="hh"><h2>Vacinas</h2>{l && <Add f="vacina" a={`p:${id}`}>Dose</Add>}</div><Stamps p={p} kinds={['vacina']} empty="Nenhuma vacina registrada. Copie da carteirinha de papel, uma dose por vez." /></section>
-        <section className="leaf"><div className="hh"><h2>Vermífugo e antipulgas</h2>{l && <Add f="vacina" a={`p:${id}:vermifugo`}>Dose</Add>}</div><Stamps p={p} kinds={['vermifugo', 'antipulga']} empty="Nada registrado ainda." /></section>
+        <section className="leaf"><div className="hh"><h2>Vermes, pulgas e carrapatos</h2>{l && <Add f="vacina" a={`p:${id}:vermifugo`}>Dose</Add>}</div><Stamps p={p} kinds={['vermifugo', 'antipulga']} empty="Nada registrado ainda." /></section>
         <section className="leaf"><div className="hh"><h2>Peso</h2>{l && <Add f="peso" a={id}>Peso</Add>}</div>{weights.length ? <Ul>{weights.map((w) => <li key={w.id} className="hh" style={{ paddingBlock: 12 }}><span>{fd(w.date)}</span><b className="num">{nf(w.kg)} kg</b></li>)}</Ul> : <Empty>Nenhuma pesagem ainda.</Empty>}<p className="sm mut" style={{ marginTop: 18 }}>Registro de quem cuida. Não substitui a carteira assinada pelo veterinário.</p></section>
       </div><div className="acts"><button type="button" className="btn" data-rep={id} onClick={() => report(id)}>Relatório para o veterinário</button></div></div>
   );

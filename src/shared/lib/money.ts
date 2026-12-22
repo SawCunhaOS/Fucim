@@ -4,7 +4,7 @@ import { brl, by, has, pl } from './text';
 import type { Buy, Split, State } from './types';
 
 export type Category = 'racao' | 'areia' | 'veterinario' | 'vacina' | 'remedio' | 'outro' | 'cria';
-export const CATEGORIES: Record<Category, string> = { racao: 'Ração', areia: 'Areia', veterinario: 'Veterinário', vacina: 'Vacinas e vermífugo', remedio: 'Remédios', outro: 'Outros', cria: 'Cruza e filhotes' };
+export const CATEGORIES: Record<Category, string> = { racao: 'Ração', areia: 'Areia', veterinario: 'Veterinário', vacina: 'Vacinas, vermes e pulgas', remedio: 'Remédios', outro: 'Outros', cria: 'Cruza e filhotes' };
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as Category[];
 export const isCategory = (x: string): x is Category => Object.hasOwn(CATEGORIES, x);
 
@@ -20,7 +20,7 @@ export const spend = (s: State): Expense[] => [
   ...s.buys.map((b): Expense => ({ id: b.id, src: 'buys', form: ['compra', `b:${b.id}`], date: b.date, pet: b.pet, food: by(s.foods, b.item)?.id, cat: isCategory(b.item) ? b.item : 'racao', name: b.desc || b.nm || 'Compra', split: b.split, kg: b.kg || 0, price: b.price, store: b.store ?? '' })),
   ...s.cruz.filter((c) => c.price).map((c): Expense => ({ id: c.id, src: 'cruz', form: ['cruza', `e:${c.id}`], date: c.date, pet: c.pet || c.macho, cat: 'cria', name: 'Cruza', price: c.price as number, store: '' })),
   ...s.vax.filter((v) => has(v.price)).map((v): Expense => ({ id: v.id, src: 'vax', form: ['vacina', `e:${v.id}`], date: v.date, pet: v.pet, cat: 'vacina', name: v.name, price: v.price as number, store: v.vet ?? '' })),
-  ...s.visits.filter((v) => v.done).flatMap((v) => ([[v.cost, v.kind || 'Consulta'], [v.extra, 'Exames e procedimentos']] as const).filter(([x]) => x).map(([x, name]): Expense => ({ id: v.id, src: 'visits', form: ['consulta', v.id], date: v.date, pet: v.pet, cat: 'veterinario', name, price: x as number, store: v.clinic ?? '' }))),
+  ...s.visits.filter((v) => v.done).flatMap((v) => ([[v.cost, v.kind || 'Consulta'], [v.extra, 'Exames, curativos e outros']] as const).filter(([x]) => x).map(([x, name]): Expense => ({ id: v.id, src: 'visits', form: ['consulta', v.id], date: v.date, pet: v.pet, cat: 'veterinario', name, price: x as number, store: v.clinic ?? '' }))),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 const equal = (ids: string[]): Split => Object.fromEntries(ids.map((id) => [id, 1 / ids.length]));

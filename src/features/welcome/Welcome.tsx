@@ -36,7 +36,7 @@ export function Welcome() {
           <Point mark={<span className="num">2</span>} title="Marque o que já fez"><p>A tela Hoje mostra o que falta. Um toque marca, outro desfaz.</p>
             <div className="b pc" style={{ ...tone(CARD[1]), padding: 8 }} aria-hidden="true"><div className="k" data-demo-row><span className="ki"><Icon name="bowl" /></span><span><b>Dar ração</b><small>30 g, 07:30</small></span><i style={{ background: 'var(--ink)', borderColor: 'var(--ink)' }}><Icon name="check" /></i></div></div></Point>
           <Point mark={<Icon name="plus" />} title="Registre o resto no botão +"><p>Vacina, ida ao veterinário, sintoma, peso ou compra. Tudo vai para a ficha do bicho.</p></Point>
-          <Point mark={<Icon name="clock" />} title="Receba os avisos na agenda"><p>Em Ajustes, leve os horários para a agenda do celular e guarde um backup de vez em quando.</p></Point>
+          <Point mark={<Icon name="clock" />} title="Receba os avisos na agenda"><p>Em Ajustes, leve os horários para a agenda do celular e guarde uma cópia dos dados de vez em quando.</p></Point>
         </ol>
         <div className="end"><button type="button" className="btn p" data-start onClick={start}>Cadastrar meu primeiro bicho</button>{!installed && <M k="instalar">Instalar no aparelho antes</M>}</div>
       </>}
