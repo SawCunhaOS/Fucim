@@ -25,7 +25,7 @@ export function Layout() {
       </main>
       <footer className="foot">
         <p>O diário dos seus bichos. Registro pessoal: não substitui o veterinário nem sugere vacina ou dose.</p>
-        <p>Versão {__APP_VERSION__} · <a href="https://github.com/SawCunhaOS/Fucim" target="_blank" rel="noopener noreferrer">Código aberto</a></p>
+        <p>Versão {__APP_VERSION__} · <a href="https://github.com/SawCunhaOS/Fucin" target="_blank" rel="noopener noreferrer">Código aberto</a></p>
       </footer>
     </>
   );
