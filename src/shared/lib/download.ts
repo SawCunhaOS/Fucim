@@ -17,7 +17,7 @@ export function openPdf(data: string): boolean {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
   return !!open(url, '_blank');
 }
-export const savePdf = (data: string, name: string) => { save(name.replace(/[\\/:*?"<>|]/g, '-'), pdfBlob(data)); };
+export const savePdf = (data: string, name: string) => { save(name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\\/:*?"<>|]/g, '-'), pdfBlob(data)); };
 const MAX_PDF = 4 * 1024 * 1024;
 /** What the person picked, ready to save: a lighter photo, or the PDF as it is. */
 export async function readDoc(file: File): Promise<string> {

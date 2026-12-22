@@ -37,6 +37,9 @@ export interface Log {
   op?: string; box?: string; note?: string; nm?: string; pets?: string[];
 }
 export interface Symptom { id: string; pet: string; kinds: string[]; date: string; time?: string; note?: string }
+/** A disease the person marked to show the vet. `st`: a doubt, confirmed by a vet, or already over. The name is copied in, so the record never changes by itself. */
+export type IllState = 'duvida' | 'tem' | 'teve';
+export interface Ill { id: string; pet: string; /** key in the app's list; empty when written by hand */ k: string; name: string; st: IllState; date: string; note?: string }
 export interface Doc { id: string; pet: string; kind: string; title?: string; date: string; /** an image, or a PDF */ img: string }
 export interface Clinic { id: string; name: string; tel?: string; vet?: string; end?: string; h?: string }
 export interface Heat { id: string; pet: string; start: string; end: string; note?: string }
@@ -59,14 +62,14 @@ export interface Reminders { refeicao: boolean; areia: boolean; remedio: boolean
 export interface State {
   v: 1;
   pets: Pet[]; vax: Vax[]; visits: Visit[]; meds: Med[]; foods: Food[]; plan: Plan[]; boxes: Box[]; w: Weight[]; log: Log[]; care: Care[];
-  syms: Symptom[]; docs: Doc[]; clin: Clinic[]; cios: Heat[]; cruz: Mating[]; fil: Pup[]; fw: PupWeight[]; buys: Buy[];
+  syms: Symptom[]; ills: Ill[]; docs: Doc[]; clin: Clinic[]; cios: Heat[]; cruz: Mating[]; fil: Pup[]; fw: PupWeight[]; buys: Buy[];
   sand: Sand; rem: Reminders;
   /** first steps still offered to who started from zero, minus the dismissed */ setup?: { dis: string[] };
   /** the welcome was already seen */ hi?: boolean;
   /** day whose leftovers were dismissed */ skip?: string;
   /** day of the last backup */ bk?: string;
 }
-export const LISTS = ['pets', 'vax', 'visits', 'meds', 'foods', 'plan', 'boxes', 'w', 'log', 'care', 'syms', 'docs', 'clin', 'cios', 'cruz', 'fil', 'fw', 'buys'] as const;
+export const LISTS = ['pets', 'vax', 'visits', 'meds', 'foods', 'plan', 'boxes', 'w', 'log', 'care', 'syms', 'ills', 'docs', 'clin', 'cios', 'cruz', 'fil', 'fw', 'buys'] as const;
 export type ListName = (typeof LISTS)[number];
 /** Lists whose items have an id: everything but the meal plan. */
 export type Deletable = Exclude<ListName, 'plan'>;

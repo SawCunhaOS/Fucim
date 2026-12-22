@@ -170,6 +170,6 @@ const restaurar: FormBuilder = (s) => {
     save(v) { const next = clean(v.txt)!; delete s.setup; delete s.skip; delete s.bk; Object.assign(s, next); return `Cópia recuperada: ${pl(s.pets.length, 'bicho', 'bichos')}`; },
   });
 };
-export const recordCount = (s: State) => s.log.length + s.vax.length + s.visits.length + s.buys.length + s.w.length + s.syms.length + s.docs.length + s.cios.length + s.cruz.length;
+export const recordCount = (s: State) => s.log.length + s.vax.length + s.visits.length + s.buys.length + s.w.length + s.syms.length + s.ills.length + s.docs.length + s.cios.length + s.cruz.length;
 
 export const SETUP = { pet, plano, racao, sacoareia, caixa, rotina, remedio, jeito, clinica, restaurar };

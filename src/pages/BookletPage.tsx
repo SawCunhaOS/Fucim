@@ -6,7 +6,7 @@ import { useReport } from '@/features/today/HealthLines';
 import { Facts } from '@/features/pet/tabs';
 import { currentDoses, pet } from '@/shared/lib/care';
 import { diff, fd, rel } from '@/shared/lib/dates';
-import { nf, plain } from '@/shared/lib/text';
+import { plain, weight } from '@/shared/lib/text';
 import type { Pet, Vax, VaxKind } from '@/shared/lib/types';
 import { Face } from '@/shared/ui/Face';
 import { Icon, type IconName } from '@/shared/ui/Icon';
@@ -52,7 +52,7 @@ export function BookletPage() {
         <section className="leaf cov"><div><p className="mut">Caderneta de vacinação</p><h2>{p.name}</h2></div><span className="pt" style={{ viewTransitionName: `p-${id}` }}><Face look={p} /></span><Facts p={p} /></section>
         <section className="leaf"><div className="hh"><h2>Vacinas</h2>{l && <Add f="vacina" a={`p:${id}`}>Dose</Add>}</div><Stamps p={p} kinds={['vacina']} empty="Nenhuma vacina registrada. Copie da carteirinha de papel, uma dose por vez." /></section>
         <section className="leaf"><div className="hh"><h2>Vermes, pulgas e carrapatos</h2>{l && <Add f="vacina" a={`p:${id}:vermifugo`}>Dose</Add>}</div><Stamps p={p} kinds={['vermifugo', 'antipulga']} empty="Nada registrado ainda." /></section>
-        <section className="leaf"><div className="hh"><h2>Peso</h2>{l && <Add f="peso" a={id}>Peso</Add>}</div>{weights.length ? <Ul>{weights.map((w) => <li key={w.id} className="hh" style={{ paddingBlock: 12 }}><span>{fd(w.date)}</span><b className="num">{nf(w.kg)} kg</b></li>)}</Ul> : <Empty>Nenhuma pesagem ainda.</Empty>}<p className="sm mut" style={{ marginTop: 18 }}>Registro de quem cuida. Não substitui a carteira assinada pelo veterinário.</p></section>
+        <section className="leaf"><div className="hh"><h2>Peso</h2>{l && <Add f="peso" a={id}>Peso</Add>}</div>{weights.length ? <Ul>{weights.map((w) => <li key={w.id} className="hh" style={{ paddingBlock: 12 }}><span>{fd(w.date)}</span><b className="num">{weight(w.kg)}</b></li>)}</Ul> : <Empty>Nenhuma pesagem ainda.</Empty>}<p className="sm mut" style={{ marginTop: 18 }}>Registro de quem cuida. Não substitui a carteira assinada pelo veterinário.</p></section>
       </div><div className="acts"><button type="button" className="btn" data-rep={id} onClick={() => report(id)}>Relatório para o veterinário</button></div></div>
   );
 }

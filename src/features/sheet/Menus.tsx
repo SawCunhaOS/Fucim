@@ -17,7 +17,7 @@ const Frame = ({ title, children }: { title: string; children: ReactNode }) => <
 const CallClinic = ({ id }: { id: string }) => <Call c={useClinic(id)} className="btn" named />;
 
 const EVENTS: [f: string, a: string, icon: IconName, label: string][] = [['refeicao', '', 'bowl', 'Refeição'], ['areia', '', 'litter', 'Areia'], ['cuidado', '', 'walk', 'Passeio, água, brincar'], ['dose', '', 'pill', 'Dei um remédio'], ['sintoma', '', 'note', 'Sintoma'], ['peso', '', 'scale', 'Peso'], ['vacina', '', 'vac', 'Vacina, vermes e pulgas'], ['consulta', 'd:', 'vet', 'Ida ao veterinário'], ['compra', '', 'bag', 'Compra']];
-const NEW: [f: string, label: string][] = [['remedio', 'Novo remédio'], ['rotina', 'Novo cuidado'], ['doc', 'Exame, foto ou receita'], ['clinica', 'Nova clínica'], ['pet', 'Novo bicho']];
+const NEW: [f: string, label: string][] = [['remedio', 'Novo remédio'], ['rotina', 'Novo cuidado'], ['doenca', 'Doença'], ['doc', 'Exame, foto ou receita'], ['clinica', 'Nova clínica'], ['pet', 'Novo bicho']];
 function Register() {
   if (!active(useApp().s).length) return <Frame title="Registrar"><p className="mut">Cadastre um bicho para começar a registrar.</p><F f="pet" className="btn p">Cadastrar bicho</F></Frame>;
   return <Frame title="O que aconteceu?"><div className="gr">{EVENTS.map(([f, a, i, l]) => <F key={f} f={f} a={a} className=""><Icon name={i} />{l}</F>)}</div><h3>Cadastrar</h3><div className="pls">{NEW.map(([f, l]) => <F key={f} f={f}>{l}</F>)}</div></Frame>;

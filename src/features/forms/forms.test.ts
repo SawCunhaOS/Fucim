@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { today } from '@/shared/lib/care';
+import { DISEASES } from '@/shared/lib/diseases';
+import { vetReport } from '@/shared/lib/report';
 import { emptyState } from '@/shared/lib/clean';
 import { addBreedingExample, example } from '@/shared/lib/example';
 import type { State } from '@/shared/lib/types';
@@ -86,4 +88,15 @@ describe('antiparasitário com repetição', () => {
     send(s, 'vacina', `v:${v.id}`); expect(s.vax.at(-1)).toMatchObject({ name: 'Coleira', cada: 90, next: '2027-03-21' });
   });
   it('dose antiga salva sem ganhar campo novo', () => { const s = example(), v = structuredClone(s.vax[0]); send(s, 'vacina', `e:${v.id}`); expect(s.vax[0]).not.toHaveProperty('cada'); expect(s.vax[0].next).toBe(v.next); });
+});
+
+it('peso de passarinho sai em gramas', () => { const s = example(); send(s, 'peso', 'frida', { kg: '0,086' }); expect(vetReport(s, s.pets.find((p) => p.id === 'frida')!).sections.find((x) => x.title === 'Peso')!.rows[0][1]).toBe('86 g'); });
+describe('doença marcada', () => {
+  it('sai no relatório dizendo quem falou, com o nome que o veterinário usa', () => {
+    const s = example(); send(s, 'doenca', 'p:pacoca:' + DISEASES.find((d) => d.nome === 'Calazar')!.k, { note: 'Unha crescendo muito' });
+    const rows = vetReport(s, s.pets.find((p) => p.id === 'pacoca')!).sections.find((x) => x.title === 'Doenças marcadas')!.rows;
+    expect(rows).toEqual([['Calazar (Leishmaniose visceral)', 'Dúvida de quem cuida, sem confirmação', '', 'Unha crescendo muito']]);
+    expect(vetReport(s, s.pets.find((p) => p.id === 'frida')!).sections.some((x) => x.title === 'Doenças marcadas')).toBe(false);
+  });
+  it('dá para escrever outra e corrigir', () => { const s = example(); expect(send(s, 'doenca', 'p:frida').errors).toHaveProperty('name'); send(s, 'doenca', 'p:frida', { name: 'Asma', st: 'tem' }); send(s, 'doenca', `e:${s.ills[0].id}`, { st: 'teve' }); expect(s.ills).toMatchObject([{ k: '', name: 'Asma', st: 'teve' }]); });
 });

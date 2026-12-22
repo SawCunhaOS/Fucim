@@ -2,7 +2,7 @@ import { matingsOf, partner, pupsText } from './breeding';
 import { pet } from './care';
 import { at, fd, hhmm, iso } from './dates';
 import { part, spend } from './money';
-import { brl, cap, join, nf, plain } from './text';
+import { brl, cap, join, nf, plain, weight } from './text';
 import { VAX_KINDS, type State } from './types';
 
 export type EntryType = 'refeicao' | 'remedio' | 'areia' | 'cuidado' | 'vacina' | 'consulta' | 'peso' | 'compra' | 'sintoma' | 'cria' | 'foto';
@@ -25,7 +25,7 @@ export function history(s: State, who = 'all', type = 'tudo', query = ''): Entry
   });
   s.vax.filter((v) => on(v.pet)).forEach((v) => add({ id: v.id, src: 'vax', type: 'vacina', pet: v.pet, day: v.date, ts: noon(v.date), title: v.name, sub: join([one ? VAX_KINDS[v.kind] : `${name(v.pet)}, ${VAX_KINDS[v.kind].toLowerCase()}`, v.lot && `lote ${v.lot}`]) }));
   s.visits.filter((v) => v.done && on(v.pet)).forEach((v) => add({ id: v.id, src: 'visits', type: 'consulta', pet: v.pet, day: v.date, ts: noon(v.date, v.time), title: v.reason, sub: join([one ? cap(v.clinic || 'veterinário') : `${name(v.pet)}, ${v.clinic || 'veterinário'}`, v.notes], '. ') }));
-  s.w.filter((w) => on(w.pet)).forEach((w) => add({ id: w.id, src: 'w', type: 'peso', pet: w.pet, day: w.date, ts: noon(w.date), title: `Peso: ${nf(w.kg)} kg`, sub: lead(w.pet) }));
+  s.w.filter((w) => on(w.pet)).forEach((w) => add({ id: w.id, src: 'w', type: 'peso', pet: w.pet, day: w.date, ts: noon(w.date), title: `Peso: ${weight(w.kg)}`, sub: lead(w.pet) }));
   spend(s).filter((e) => e.src === 'buys' && part(s, e, who)).forEach((e) => add({ id: e.id, src: 'buys', type: 'compra', pet: e.pet, day: e.date, ts: noon(e.date), title: e.name, sub: join([`Compra de ${brl(e.price)}`, e.kg && `${nf(e.kg)} kg`, e.store]) }));
   s.syms.filter((x) => on(x.pet)).forEach((x) => add({ id: x.id, src: 'syms', type: 'sintoma', pet: x.pet, day: x.date, ts: noon(x.date, x.time), title: x.kinds.join(', ') || 'Observação', sub: join([lead(x.pet), x.note], '. ') }));
   s.cios.filter((c) => on(c.pet)).forEach((c) => add({ id: c.id, src: 'cios', type: 'cria', pet: c.pet, day: c.start, ts: noon(c.start), title: 'Cio', sub: join([lead(c.pet), c.note], '. ') }));

@@ -22,7 +22,7 @@ const OLD_COLORS: Record<string, string> = { '#a9d8ee': '#84c8fd', '#f7b7a3': '#
 const NESTED = ['pets', 'split', 'kinds', 'prev', 'j'];
 
 export const emptyState = (): State => ({
-  v: 1, pets: [], vax: [], visits: [], meds: [], foods: [], plan: [], boxes: [], w: [], log: [], care: [], syms: [], docs: [], clin: [], cios: [], cruz: [], fil: [], fw: [], buys: [],
+  v: 1, pets: [], vax: [], visits: [], meds: [], foods: [], plan: [], boxes: [], w: [], log: [], care: [], syms: [], ills: [], docs: [], clin: [], cios: [], cruz: [], fil: [], fw: [], buys: [],
   sand: { pkg: 12, left: 0, use: 3, off: true }, rem: { refeicao: true, areia: true, remedio: true, saude: true, dias: 7 }, setup: { dis: [] },
 });
 
@@ -80,6 +80,7 @@ export function clean(raw: unknown): State | null {
   take('w', (w) => { w.kg = amount(w.kg); return own(w) && isDay(w.date) && Number(w.kg) > 0; });
   take('care', (c) => { times(c); c.every = amount(c.every) || 1; c.name = text(c.name) || 'Cuidado'; strings(c, 'how'); if (!isDay(c.start)) c.start = ''; return own(c) && !!c.times; });
   take('syms', (x) => { x.kinds = texts(x.kinds); x.time = hour(x.time); strings(x, 'note'); return own(x) && isDay(x.date); });
+  take('ills', (x) => { x.k = isId(x.k) ? x.k : ''; x.name = text(x.name); x.st = oneOf(['duvida', 'tem', 'teve'], x.st, 'duvida'); if (!isDay(x.date)) x.date = ''; strings(x, 'note'); return own(x) && !!x.name; });
   take('docs', (d) => { d.kind = text(d.kind) || 'Foto'; strings(d, 'title'); return own(d) && isDay(d.date) && (isImage(d.img) || isPdf(d.img)); });
   take('cios', (c) => { if (!isDay(c.end)) c.end = ''; strings(c, 'note'); return own(c) && isDay(c.start); });
   take('cruz', (c) => {

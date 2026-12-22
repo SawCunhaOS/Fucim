@@ -10,8 +10,10 @@ O que mudou em cada versão. O app mostra este arquivo em Sobre > Novidades, e a
 - Exames em PDF, além de foto, também na aba Saúde.
 - Trocar a água e brincar sugeridos logo depois do cadastro.
 - Página de bem-estar de cada bicho, com as cinco liberdades.
+- Marque uma doença como dúvida, confirmada ou já passada: ela sai no relatório do veterinário.
 - Doenças de cada espécie em linguagem simples: sinais, como prevenir, quando correr ao veterinário e o que passa para gente, com as fontes. Não é diagnóstico.
 - Convite para conversar com o veterinário sobre castração, que pode ser dispensado.
+- Peso em gramas para quem pesa menos de um quilo, como passarinho e filhote.
 - Textos mais simples em todo o app, sem palavra difícil.
 - Tudo o que já estava cadastrado continua igual.
 

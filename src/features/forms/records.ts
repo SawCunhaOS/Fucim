@@ -1,11 +1,12 @@
 import { cleanBox, giveBack, live, match, nameOf, rekey, round2 } from '@/shared/lib/care';
 import { clinicOf } from '@/shared/lib/clinics';
 import { addDays, ago, day, fd, hhmm, iso, localStamp } from '@/shared/lib/dates';
+import { DISEASES, ILL_STATES, fullName } from '@/shared/lib/diseases';
 import { howMuch } from '@/shared/lib/dose';
 import { CAST_REASON } from '@/shared/lib/welfare';
 import { isCategory, spend, stock } from '@/shared/lib/money';
 import { brl, by, has, nf, plain, uid } from '@/shared/lib/text';
-import { VAX_KINDS, type Amount, type Buy, type State, type Vax, type Visit } from '@/shared/lib/types';
+import { VAX_KINDS, type Amount, type Buy, type IllState, type State, type Vax, type Visit } from '@/shared/lib/types';
 import { CARES, NO_FUTURE, SYMPTOMS, after, later, notFuture, petOptions, pick, unique, whenFields, whenOf, whoField, type When } from './common';
 import { field, form, type FormBuilder, type Next } from './types';
 
@@ -130,6 +131,17 @@ const sintoma: FormBuilder = (s, a, here) => {
   });
 };
 
+/** "e:id" edits; "p:pet:key" marks one from the list, "p:pet" one written by hand. */
+const doenca: FormBuilder = (s, a, here) => {
+  const x = by(s.ills, after(a, 'e:')), [, who, k] = a.startsWith('p:') ? a.split(':') : [], d = DISEASES.find((y) => y.k === (x ? x.k : k));
+  return form<{ pet: string; name: string; st: IllState; date: string; note: string }>({
+    title: x?.name ?? (d ? d.nome : 'Marcar outra doença'), need: ['pets'], del: x && ['ills', x.id], hint: 'Vai para o relatório do veterinário. O app não confirma doença: quem confirma é ele.',
+    fields: [whoField(s, 'Bicho', here, x?.pet, who), field('name', 'Nome da doença', 'text', x?.name ?? (d ? fullName(d) : '')), field('st', 'Como está', 'pick', x?.st ?? 'duvida', ILL_STATES), field('date', 'Desde quando', 'date?', x?.date, undefined, 'pode ser aproximado'), field('note', 'O que você notou ou quer contar', 'area?', x?.note)],
+    show: () => ({ name: !d }), check: (v) => later(v.date) && ['date', NO_FUTURE],
+    save(v) { if (x) Object.assign(x, v); else s.ills.push({ id: uid(), k: d?.k ?? '', ...v }); return x ? 'Anotação corrigida' : 'Marcada para o relatório'; },
+  });
+};
+
 const doc: FormBuilder = (s, a, here) => {
   const x = by(s.docs, after(a, 'e:')), [, who, kind] = a.startsWith('p:') ? a.split(':') : [];
   return form<{ pet: string; img: string; kind: string; title: string; date: string }>({
@@ -206,7 +218,7 @@ const peso: FormBuilder = (s, a, here) => {
   const x = by(s.w, after(a, 'e:'));
   return form<{ pet: string; kg: number; date: string }>({
     title: x ? 'Editar peso' : 'Registrar peso', need: ['pets'], del: x && ['w', x.id],
-    fields: [whoField(s, 'Bicho', here, x?.pet, a), field('kg', 'Peso (kg)', 'num', x?.kg), field('date', 'Data', 'date', x?.date ?? ago(0))],
+    fields: [whoField(s, 'Bicho', here, x?.pet, a), field('kg', 'Peso (kg)', 'num', x?.kg, undefined, 'menos de 1 kg: 86 gramas é 0,086'), field('date', 'Data', 'date', x?.date ?? ago(0))],
     check: (v) => later(v.date) && ['date', NO_FUTURE],
     save(v) { if (x) Object.assign(x, v); else s.w.push({ id: uid(), ...v }); return x ? 'Peso corrigido' : 'Peso registrado'; },
   });
@@ -250,4 +262,4 @@ const compra: FormBuilder = (s, a, here) => {
   });
 };
 
-export const RECORDS = { refeicao, areia, cuidado, dose, marca, sintoma, doc, vacina, consulta, peso, compra };
+export const RECORDS = { refeicao, areia, cuidado, dose, marca, sintoma, doenca, doc, vacina, consulta, peso, compra };

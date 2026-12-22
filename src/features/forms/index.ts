@@ -12,7 +12,7 @@ const NEEDS_PET = ['plano', 'jeito'];
 export const canOpen = (s: State, k: string, a: string) => hasForm(k) && (!NEEDS_PET.includes(k) || s.pets.some((p) => p.id === a));
 
 const FIRST: Record<Need, [form: string, what: string]> = { pets: ['pet', 'o bicho'], foods: ['racao', 'a ração'], boxes: ['caixa', 'a caixa de areia'], meds: ['remedio', 'o remédio'] };
-const WHY: Record<string, string> = { refeicao: 'registrar a refeição', areia: 'registrar a areia', vacina: 'registrar a dose', consulta: 'registrar a ida ao veterinário', peso: 'registrar o peso', remedio: 'cadastrar o remédio', dose: 'registrar a dose', cuidado: 'registrar o cuidado', rotina: 'criar a rotina', sintoma: 'anotar o sintoma', doc: 'guardar a imagem', clinica: 'cadastrar a clínica' };
+const WHY: Record<string, string> = { refeicao: 'registrar a refeição', areia: 'registrar a areia', vacina: 'registrar a dose', consulta: 'registrar a ida ao veterinário', peso: 'registrar o peso', remedio: 'cadastrar o remédio', dose: 'registrar a dose', cuidado: 'registrar o cuidado', rotina: 'criar a rotina', sintoma: 'anotar o sintoma', doenca: 'marcar a doença', doc: 'guardar a imagem', clinica: 'cadastrar a clínica' };
 /** The record that must exist before this form makes sense; after saving it, the form asked for opens again. */
 export function missing(s: State, k: string, def: FormDef): { form: string; why: string } | undefined {
   const n = def.need?.find((x) => (x === 'meds' ? !def.any : !(x === 'pets' ? active(s) : s[x]).length));

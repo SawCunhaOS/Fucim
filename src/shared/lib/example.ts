@@ -50,7 +50,7 @@ export function example(): State {
     visits: VISITS.map(([who, n, time, kind, reason, notes, done, cost, extra]): Visit => ({ id: uid(), pet: who, date: ago(n), time, kind, reason, clinic: CLINIC, vet: VET, notes, done, cost, extra, ret: '' })),
     buys: purchases(),
     care: [{ id: 'cpasseio', pet: 'pacoca', name: 'Passeio', times: '07:15, 18:00', every: 1, start: ago(60), how: '20 minutos, com a guia curta perto da rua.' }, { id: 'cbanho', pet: 'pacoca', name: 'Banho', times: '10:00', every: 45, start: ahead(4), how: 'Água morna e xampu dela, que fica no armário do banheiro.' }],
-    syms: [{ id: 's1', pet: 'frida', kinds: ['Coceira'], date: ago(6), time: '20:10', note: 'Coçando a orelha direita.' }],
+    ills: [], syms: [{ id: 's1', pet: 'frida', kinds: ['Coceira'], date: ago(6), time: '20:10', note: 'Coçando a orelha direita.' }],
     meds: [{ id: uid(), pet: 'frida', name: 'Solução otológica', dose: 'Como na receita', times: '09:00, 21:00', start: ago(4), end: ahead(3) }],
     foods: [{ id: 'fg', name: 'Ração de gato adulto', pkg: 3000, left: 1210 }, { id: 'fc', name: 'Ração de cachorro porte médio', pkg: 15000, left: 1480 }],
     plan: [{ pet: 'mingau', food: 'fg', g: 30, times: '07:30, 19:00' }, { pet: 'frida', food: 'fg', g: 25, times: '07:30, 19:00' }, { pet: 'pacoca', food: 'fc', g: 140, times: '07:00, 18:30' }],
