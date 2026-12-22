@@ -2,6 +2,17 @@
 
 O que mudou em cada versão. O app mostra este arquivo em Sobre > Novidades, e a publicação usa o trecho da versão nas notas da release.
 
+## 1.4.0 (22/12/2026)
+
+- Remédio com quantidade e unidade: comprimido, ml, gotas, cápsula, sachê ou aplicação, com ¼ e ½ a um toque. Dá para continuar escrevendo do seu jeito.
+- Observação no remédio, como "dar com comida". Aparece em Hoje, no relatório e na agenda.
+- Vermífugo e antipulgas com repetição: 30, 40, 60, 90 dias ou o número que o veterinário disser. A próxima data é preenchida sozinha.
+- Exames em PDF, além de foto, também na aba Saúde.
+- Trocar a água e brincar sugeridos logo depois do cadastro.
+- Página de bem-estar de cada bicho, com as cinco liberdades.
+- Convite para conversar com o veterinário sobre castração, que pode ser dispensado.
+- Tudo o que já estava cadastrado continua igual.
+
 ## 1.3.0 (22/12/2026)
 
 - Instalar o Fucim no aparelho: um toque onde o navegador permite, e o passo a passo no iPhone, no Android e no computador. Fica nas boas-vindas, em Hoje e em Ajustes.

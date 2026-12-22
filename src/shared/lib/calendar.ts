@@ -1,3 +1,4 @@
+import { howMuch } from './dose';
 import { active, live, usedOn } from './care';
 import { addDays, ago, at, diff, fd, hhmm, iso, list } from './dates';
 import { and, join, pl } from './text';
@@ -28,7 +29,7 @@ export function reminders(s: State): Event[] {
   if (s.rem.areia) s.boxes.filter((b) => !b.pets.length || b.pets.some((id) => live(s, id))).forEach((b) => list(b.times).forEach((h) => group('areia', 'Limpar a areia', h, b.name)));
   out.push(...[...groups.values()].map(({ who, ...e }) => ({ ...e, title: `${e.title}: ${and(who)}` })));
   if (s.rem.remedio) s.meds.filter((m) => live(s, m.pet) && (m.start > t || usedOn(m, t))).forEach((m) => list(m.times).forEach((time) =>
-    out.push({ id: `remedio-${m.id}-${time.replace(':', '')}`, day: m.start > t ? m.start : t, time, title: `${m.name}: ${live(s, m.pet)!.name}`, note: m.dose, every: 1, until: m.end })));
+    out.push({ id: `remedio-${m.id}-${time.replace(':', '')}`, day: m.start > t ? m.start : t, time, title: `${m.name}: ${live(s, m.pet)!.name}`, note: howMuch(m), every: 1, until: m.end })));
   active(s).forEach((p) => s.care.filter((c) => c.pet === p.id).forEach((c) => {
     const every = c.every || 1, last = s.log.filter((l) => l.type === 'cuidado' && l.pet === c.pet && l.name === c.name).map((l) => iso(new Date(l.ts))).sort().at(-1), next = every > 1 && last ? addDays(last, every) : c.start;
     list(c.times).slice(0, every > 1 ? 1 : undefined).forEach((time) => out.push({ id: `cuidado-${c.id}-${time.replace(':', '')}`, day: next > t ? next : t, time, title: `${c.name}: ${p.name}`, note: c.how, every }));

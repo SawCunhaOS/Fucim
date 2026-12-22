@@ -75,7 +75,7 @@ Para outras espécies o app não calcula. A data dada pelo veterinário sempre v
 
 ## Como foi validado
 
-- **Testes automatizados (Vitest, 74 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, instalação, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
+- **Testes automatizados (Vitest, 103 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, instalação, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
 - **Navegador:** roteiros completos no Chromium, de 320 a 1440 px, no claro e no escuro.
 - **Tipos e lint:** TypeScript estrito e ESLint com checagem de tipos, sem APIs depreciadas.
 - **Integração contínua:** cada push roda lint, testes e build no GitHub Actions.

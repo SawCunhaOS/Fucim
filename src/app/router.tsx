@@ -1,6 +1,7 @@
 import { Navigate, createHashRouter } from 'react-router';
 import { Layout } from '@/app/Layout';
 import { BookletPage } from '@/pages/BookletPage';
+import { WelfarePage } from '@/pages/WelfarePage';
 import { BreedingPage } from '@/pages/BreedingPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { HousePage } from '@/pages/HousePage';
@@ -17,6 +18,7 @@ export const router = createHashRouter([{
     { index: true, element: <TodayPage /> },
     { path: 'bichos', element: <PetsPage /> },
     { path: 'bichos/:id/caderneta', element: <BookletPage /> },
+    { path: 'bichos/:id/bem-estar', element: <WelfarePage /> },
     { path: 'bichos/:id/cruzamento', element: <BreedingPage /> },
     { path: 'bichos/:id/:aba?', element: <PetPage /> },
     { path: 'casa', element: <HousePage /> },

@@ -60,3 +60,30 @@ it('pede primeiro o cadastro que falta', () => { const s = emptyState(); expect(
 it('todo formulário abre no exemplo e no app vazio', () => {
   for (const s of [example(), emptyState()]) for (const k of Object.keys(FORMS)) if (s.pets.length || !['plano', 'jeito'].includes(k)) expect(() => FORMS[k](s, s.pets[0]?.id ?? '', '')).not.toThrow();
 });
+
+describe('remédio', () => {
+  const base = { pet: 'frida', name: 'Xarope', times: '8h', start: '2026-12-21' };
+  it('junta quantidade e unidade no mesmo texto de sempre', () => {
+    const s = example(); send(s, 'remedio', '', { ...base, un: 'ml', qt: '2.5', obs: 'dar com comida' });
+    expect(s.meds.at(-1)).toMatchObject({ dose: '2,5 ml', obs: 'dar com comida' }); expect(s.meds.at(-1)).not.toHaveProperty('un');
+    expect(today(s).find((t) => t.name === 'Xarope')).toBeUndefined(); // 8h already passed when it was created
+  });
+  it('explica o que falta, sem adivinhar a dose', () => {
+    const e = (v: Values) => Object.keys(send(example(), 'remedio', '', { ...base, ...v }).errors ?? {});
+    expect([e({}), e({ un: 'ml' }), e({ un: 'ml', qt: '1.500' }), e({ un: 'livre' })]).toEqual([['un'], ['qt'], ['qt'], ['dose']]);
+  });
+  it('remédio antigo abre e salva sem mudar', () => {
+    for (const dose of ['Como na receita', '1 comprimido', '2.5ml', 'meio']) { const s = example(); s.meds[0].dose = dose; const before = structuredClone(s.meds[0]); send(s, 'remedio', s.meds[0].id); expect(s.meds[0]).toEqual({ ...before, obs: '' }); }
+  });
+  it('rascunho antigo, só com o texto, continua valendo', () => { const s = example(); send(s, 'remedio', '', { ...base, dose: '1 colher' }); expect(s.meds.at(-1)?.dose).toBe('1 colher'); });
+});
+describe('antiparasitário com repetição', () => {
+  const follow = (a: string, id: string, v: Record<string, string>) => { const def = FORMS.vacina(example(), a, ''), out: Record<string, unknown> = {}; def.follow!(id, (k) => v[k] ?? '', (k, x) => { out[k] = x; }); return out; };
+  it('preenche a próxima data', () => { expect(follow('p:frida', 'cada', { cada: '40', date: '2026-12-21', kind: 'antipulga' })).toEqual({ next: '2027-01-30' }); expect(follow('p:frida', 'cada', { cada: '1,5', date: '2026-12-21', kind: 'antipulga' })).toEqual({}); });
+  it('data escrita à mão vale mais', () => expect(follow('p:frida', 'next', { cada: '40', next: '2027-02-01' })).toEqual({ cada: '' }));
+  it('a dose seguinte já vem com a repetição', () => {
+    const s = example(); send(s, 'vacina', 'p:frida:antipulga', { name: 'Coleira', cada: '90', next: '2027-03-21' }); const v = s.vax.at(-1)!; expect(v.cada).toBe(90);
+    send(s, 'vacina', `v:${v.id}`); expect(s.vax.at(-1)).toMatchObject({ name: 'Coleira', cada: 90, next: '2027-03-21' });
+  });
+  it('dose antiga salva sem ganhar campo novo', () => { const s = example(), v = structuredClone(s.vax[0]); send(s, 'vacina', `e:${v.id}`); expect(s.vax[0]).not.toHaveProperty('cada'); expect(s.vax[0].next).toBe(v.next); });
+});

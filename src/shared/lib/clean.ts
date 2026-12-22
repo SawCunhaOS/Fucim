@@ -1,4 +1,6 @@
 import { ago, isDay, list } from './dates';
+import { PDF } from './download';
+import { TICKS } from './welfare';
 import { CARD, COATS, FUR, JEITO, LISTS, SPECIES, VAX_KINDS, type ListName, type State } from './types';
 
 type Row = Record<string, unknown>;
@@ -9,6 +11,8 @@ const isId = (x: unknown): x is string => typeof x === 'string' && /^\w{1,40}$/.
 const hour = (x: unknown) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(text(x)) ? text(x) : '');
 const color = (x: unknown, other: string) => (/^#[0-9a-f]{6}$/i.test(text(x)) ? text(x) : other);
 const isImage = (x: unknown) => typeof x === 'string' && /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(x);
+/** Looks for a wrong character instead of matching the whole file, which may have millions of them. */
+const isPdf = (x: unknown) => typeof x === 'string' && x.length > PDF.length && x.startsWith(PDF) && !/[^\w+/=]/.test(x.slice(PDF.length));
 const oneOf = (all: readonly string[], x: unknown, other: string) => (all.includes(text(x)) ? text(x) : other);
 const texts = (x: unknown) => (Array.isArray(x) ? x.map(text) : []);
 
@@ -52,13 +56,15 @@ export function clean(raw: unknown): State | null {
     for (const k of ['cli', 'pai', 'mae']) if (p[k] != null && !isId(p[k])) p[k] = '';
     if (p.rep) p.rep = '1';
     if (p.chk != null) p.chk = text(p.chk).replace(/[^a-z,]/g, '').slice(0, 60);
+    if (p.nc) p.nc = '1';
+    if (p.be != null) p.be = text(p.be).split(',').filter((k) => TICKS.includes(k)).join(',');
     if (isObject(p.j)) { const j = p.j; p.j = Object.fromEntries(JEITO.map(([k]) => [k, text(j[k])])); } else delete p.j;
     if (p.arq && !isDay(p.arq)) p.arq = ago(0);
     pets.add(p.id as string);
     return true;
   });
   take('clin', (c) => { c.name = text(c.name) || 'Clínica'; c.tel = text(c.tel).replace(/[^\d+()\s-]/g, '').slice(0, 24); strings(c, 'vet', 'end', 'h'); return true; });
-  take('vax', (v) => { v.kind = oneOf(Object.keys(VAX_KINDS), v.kind, 'vacina'); v.price = amount(v.price); v.name = text(v.name) || 'Dose'; strings(v, 'vet', 'lot'); if (v.img && !isImage(v.img)) v.img = ''; if (!isDay(v.next)) v.next = ''; return own(v) && isDay(v.date); });
+  take('vax', (v) => { v.kind = oneOf(Object.keys(VAX_KINDS), v.kind, 'vacina'); v.price = amount(v.price); v.name = text(v.name) || 'Dose'; strings(v, 'vet', 'lot'); if (v.img && !isImage(v.img)) v.img = ''; if (!isDay(v.next)) v.next = ''; if (v.cada != null) v.cada = amount(v.cada) || ''; return own(v) && isDay(v.date); });
   take('visits', (v) => { amounts(v, 'cost', 'extra'); v.time = hour(v.time); v.done = !!v.done; v.kind = text(v.kind) || 'Consulta'; v.reason = text(v.reason) || 'Consulta'; strings(v, 'clinic', 'vet', 'notes', 'retId'); if (!isDay(v.ret)) v.ret = ''; return own(v) && isDay(v.date); });
   take('buys', (b) => {
     b.price = amount(b.price) || 0; b.kg = amount(b.kg); b.pet = own(b) ? b.pet : ''; strings(b, 'desc', 'store', 'nm');
@@ -67,14 +73,14 @@ export function clean(raw: unknown): State | null {
     if (isObject(b.prev)) b.prev = Object.fromEntries(Object.entries(b.prev).filter((e): e is [string, Row] => isObject(e[1])).map(([k, x]) => [k, { split: share(x.split), ...(x.nm != null && { nm: text(x.nm) }) }])); else delete b.prev;
     return isId(b.item) && isDay(b.date);
   });
-  take('meds', (m) => { times(m); m.name = text(m.name) || 'Remédio'; m.dose = text(m.dose); if (!isDay(m.end)) m.end = ''; return own(m) && isDay(m.start); });
+  take('meds', (m) => { times(m); m.name = text(m.name) || 'Remédio'; m.dose = text(m.dose); strings(m, 'obs'); if (!isDay(m.end)) m.end = ''; return own(m) && isDay(m.start); });
   take('foods', (f) => { f.pkg = amount(f.pkg) || 1000; f.left = amount(f.left) || 0; f.name = text(f.name) || 'Ração'; return true; });
   take('plan', (p) => { times(p); p.g = amount(p.g) || 0; return own(p) && isId(p.food); });
   take('boxes', (b) => { times(b); b.every = amount(b.every) || 7; b.pets = inHouse(b.pets); b.name = text(b.name) || 'Caixa'; return true; });
   take('w', (w) => { w.kg = amount(w.kg); return own(w) && isDay(w.date) && Number(w.kg) > 0; });
   take('care', (c) => { times(c); c.every = amount(c.every) || 1; c.name = text(c.name) || 'Cuidado'; strings(c, 'how'); if (!isDay(c.start)) c.start = ''; return own(c) && !!c.times; });
   take('syms', (x) => { x.kinds = texts(x.kinds); x.time = hour(x.time); strings(x, 'note'); return own(x) && isDay(x.date); });
-  take('docs', (d) => { d.kind = text(d.kind) || 'Foto'; strings(d, 'title'); return own(d) && isDay(d.date) && isImage(d.img); });
+  take('docs', (d) => { d.kind = text(d.kind) || 'Foto'; strings(d, 'title'); return own(d) && isDay(d.date) && (isImage(d.img) || isPdf(d.img)); });
   take('cios', (c) => { if (!isDay(c.end)) c.end = ''; strings(c, 'note'); return own(c) && isDay(c.start); });
   take('cruz', (c) => {
     c.pet = own(c) ? c.pet : ''; c.macho = pets.has(text(c.macho)) ? c.macho : ''; strings(c, 'par', 'note'); amounts(c, 'price', 'vivos', 'perd'); c.st = oneOf(['sim', 'nao'], c.st, '');

@@ -1,11 +1,12 @@
 import { useInstall } from '@/features/settings/install';
 import { dueText } from '@/app/labels';
-import { A, F, tone } from '@/app/parts';
+import { A, F, Fold, tone } from '@/app/parts';
 import { openForm, change, toggleFold, useApp } from '@/app/store';
 import { pregnancy } from '@/shared/lib/breeding';
 import { calm, cleanBox, foodDays, lastBox, live, overdue, pending, soon, tomorrow, urgent, visitsToday, type TodayTask } from '@/shared/lib/care';
 import { daysSince, hhmm } from '@/shared/lib/dates';
-import { join, of, pl } from '@/shared/lib/text';
+import { PLAY, WATER, hasPlay, hasWater } from '@/shared/lib/welfare';
+import { join, of, pl, the } from '@/shared/lib/text';
 import type { Pet, State } from '@/shared/lib/types';
 import { petUrl } from '@/shared/lib/routes';
 import { Face } from '@/shared/ui/Face';
@@ -71,20 +72,23 @@ export function HouseCard({ all }: { all: TodayTask[] }) {
 
 /** Only for who started from zero: what is missing for the app to really help. */
 export function ToDo() {
-  const { s } = useApp(), { installed } = useInstall();
+  const { s, ui } = useApp(), { installed } = useInstall();
   if (!s.setup) return null;
-  const living = s.pets.filter((p) => !p.arq), off = s.setup.dis, items: { k: string; icon: 'bowl' | 'litter' | 'vac' | 'clock' | 'down2'; text: string; f: [string, string] }[] = [];
+  const living = s.pets.filter((p) => !p.arq), off = s.setup.dis, items: { k: string; icon: 'bowl' | 'litter' | 'vac' | 'clock' | 'down2' | 'drop' | 'spark'; text: string; f: [string, string] }[] = [];
   living.filter((p) => !s.plan.some((x) => x.pet === p.id)).forEach((p) => items.push({ k: `c${p.id}`, icon: 'bowl', text: `Horários de comida ${of(p)}`, f: ['plano', p.id] }));
   if (living.some((p) => p.sp === 'gato') && !s.boxes.length) items.push({ k: 'b', icon: 'litter', text: 'Caixa de areia', f: ['caixa', ''] });
   living.filter((p) => !s.vax.some((v) => v.pet === p.id)).forEach((p) => items.push({ k: `v${p.id}`, icon: 'vac', text: `Vacinas ${of(p)}, da carteirinha`, f: ['vacina', `p:${p.id}`] }));
+  const thirsty = living.find((p) => !hasWater(s, p.id) && !off.includes(`a${p.id}`)), bored = living.find((p) => !hasPlay(s, p.id) && !off.includes(`g${p.id}`));
+  if (thirsty) items.push({ k: `a${thirsty.id}`, icon: 'drop', text: `Lembrar da água ${of(thirsty)}`, f: ['rotina', `p:${thirsty.id}:${WATER}`] });
+  if (bored) items.push({ k: `g${bored.id}`, icon: 'spark', text: `Hora de brincar com ${the(bored)}`, f: ['rotina', `p:${bored.id}:${PLAY}`] });
   if (!s.rem.ok) items.push({ k: 'r', icon: 'clock', text: 'Escolher os avisos', f: ['ajustes', ''] });
   if (!installed) items.push({ k: 'i', icon: 'down2', text: 'Instalar o Fucim no aparelho', f: ['instalar', ''] });
-  const left = items.filter((x) => !off.includes(x.k)).slice(0, 5);
+  const all = items.filter((x) => !off.includes(x.k)), left = ui.fold.todo || all.length < 6 ? all : all.slice(0, 4);
   if (!left.length) return null;
   return (
     <section className="cd todo" style={{ marginBottom: 12 }}><h2 style={{ padding: '12px 0 2px' }}>Para completar</h2><ul className="list">{left.map((x) => (
       <li key={x.k} className="rw"><button type="button" className="it" data-f={x.f[0]} data-a={x.f[1]} onClick={() => openForm(...x.f)}><span className="dot"><Icon name={x.icon} /></span><span className="m"><b>{x.text}</b></span></button>
         <button type="button" className="ico" data-dis={x.k} aria-label={`Dispensar: ${x.text}`} onClick={() => change((d) => { d.setup?.dis.push(x.k); return 'Dispensado'; })}><Icon name="x" /></button></li>
-    ))}</ul></section>
+    ))}</ul>{all.length > 5 && <p style={{ paddingBlock: 6 }}><Fold k="todo" more={`Mais ${all.length - 4}`} less="Mostrar menos" /></p>}</section>
   );
 }

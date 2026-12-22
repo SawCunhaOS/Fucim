@@ -13,17 +13,19 @@ export interface Pet {
   /** '1' when the person follows breeding */ rep?: string;
   /** archived since */ arq?: string;
   /** the pet's ways, by JEITO key */ j?: Record<string, string>;
+  /** what the pet already has for its welfare, comma separated */ be?: string;
+  /** '1' when the person dismissed the note about neutering */ nc?: string;
   /** checklist before breeding, comma separated */ chk?: string;
   pai?: string; pain?: string; mae?: string; maen?: string; ped?: string;
 }
-export interface Vax { id: string; pet: string; kind: VaxKind; name: string; date: string; next: string; vet?: string; lot?: string; price?: Amount; img?: string }
+export interface Vax { id: string; pet: string; kind: VaxKind; name: string; date: string; next: string; vet?: string; lot?: string; price?: Amount; img?: string; /** repeats every so many days, as told by the vet or the label */ cada?: Amount }
 export interface Visit {
   id: string; pet: string; date: string; time?: string; kind: string; reason: string; done: boolean; cost: Amount; extra: Amount;
   clinic?: string; vet?: string; notes?: string; ret?: string; /** the visit created by `ret` */ retId?: string;
 }
 /** `desde`: changes to a routine only count from this moment on; the past never changes. */
 interface Routine { times: string; desde?: number }
-export interface Med extends Routine { id: string; pet: string; name: string; dose: string; start: string; end: string }
+export interface Med extends Routine { id: string; pet: string; name: string; dose: string; start: string; end: string; /** how to give it */ obs?: string }
 export interface Food { id: string; name: string; /** grams */ pkg: number; /** grams */ left: number }
 export interface Plan extends Routine { pet: string; food: string; g: number }
 export interface Box extends Routine { id: string; name: string; pets: string[]; /** days between full changes */ every: number }
@@ -35,7 +37,7 @@ export interface Log {
   op?: string; box?: string; note?: string; nm?: string; pets?: string[];
 }
 export interface Symptom { id: string; pet: string; kinds: string[]; date: string; time?: string; note?: string }
-export interface Doc { id: string; pet: string; kind: string; title?: string; date: string; img: string }
+export interface Doc { id: string; pet: string; kind: string; title?: string; date: string; /** an image, or a PDF */ img: string }
 export interface Clinic { id: string; name: string; tel?: string; vet?: string; end?: string; h?: string }
 export interface Heat { id: string; pet: string; start: string; end: string; note?: string }
 export interface Mating {

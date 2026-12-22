@@ -2,6 +2,7 @@ import { breedingReport } from './breeding';
 import { usedOn } from './care';
 import { clinicOf } from './clinics';
 import { age, ago, fd, list } from './dates';
+import { howMuch } from './dose';
 import { by, gen, join, nf } from './text';
 import { JEITO, SPECIES, type Pet, type State } from './types';
 
@@ -23,7 +24,7 @@ export function vetReport(s: State, p: Pet): VetReport {
       ...(booked.length ? [{ title: 'Consulta marcada', rows: booked }] : []),
       { title: 'Sintomas anotados', rows: s.syms.filter(mine).sort(newest).slice(0, 10).map((x) => [x.kinds.join(', ') || 'Observação', fd(x.date), x.note ?? '']) },
       { title: 'Vacinas', rows: doses((k) => k === 'vacina') }, { title: 'Vermífugo e antipulgas', rows: doses((k) => k !== 'vacina') },
-      { title: 'Remédios em uso', rows: s.meds.filter((x) => mine(x) && usedOn(x, t)).map((x) => [x.name, x.dose, hours(x.times)]) },
+      { title: 'Remédios em uso', rows: s.meds.filter((x) => mine(x) && usedOn(x, t)).map((x) => [x.name, howMuch(x), hours(x.times)]) },
       { title: 'Consultas', rows: s.visits.filter((v) => mine(v) && v.done).sort(newest).map((v) => [v.reason, fd(v.date), v.notes ?? '']) },
       { title: 'Peso', rows: s.w.filter(mine).sort(newest).slice(0, 6).map((w) => [fd(w.date), `${nf(w.kg)} kg`]) },
       ...(ways.length ? [{ title: `O jeito ${gen(p, 'dela', 'dele', 'dele')}`, rows: ways }] : []),

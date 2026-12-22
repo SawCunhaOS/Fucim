@@ -16,3 +16,5 @@ dialog.full{width:100vw;height:100dvh;max-height:none;border-radius:0}dialog.ful
 .pcard .lt{justify-self:start;padding:2px 8px;border-radius:9px;background:var(--lateb)}
 .cap .pt .ic{color:light-dark(var(--ink),#16181a)}
 @media(prefers-contrast:more){:root{--mut:var(--ink);--edge:var(--ink);--rule:light-dark(#8a9093,#7d868a)}.b.pc,.cap small,.tl{--mut:var(--ink)}.cd,.b,.tl,.pcard,.k{outline:1px solid var(--edge)}}
+.docs .ad.pdf { border: 0; background: var(--sf); align-content: center; justify-items: center; gap: 6px; } .docs .ad.pdf .ic { width: 34px; height: 34px; }
+.castc { margin-top: 12px; display: grid; gap: 8px; } .castc h2 { font-size: 21px; }

@@ -2,12 +2,13 @@ import type { Category } from '@/shared/lib/money';
 import { nameOf, type Due, type TodayTask, type Task } from '@/shared/lib/care';
 import { lastBox } from '@/shared/lib/care';
 import { diff, hhmm, rel, since } from '@/shared/lib/dates';
+import { howMuch } from '@/shared/lib/dose';
 import type { Entry } from '@/shared/lib/history';
 import { by, join, low, plain } from '@/shared/lib/text';
 import type { State } from '@/shared/lib/types';
 import type { IconName } from '@/shared/ui/Icon';
 
-export const careIcon = (name = ''): IconName => ({ passeio: 'walk', banho: 'drop' } as Record<string, IconName>)[plain(name)] ?? 'spark';
+export const careIcon = (name = ''): IconName => ({ passeio: 'walk', banho: 'drop', 'trocar a agua': 'drop' } as Record<string, IconName>)[plain(name)] ?? 'spark';
 const ICONS: Record<Entry['type'], IconName> = { refeicao: 'bowl', remedio: 'pill', areia: 'litter', vacina: 'vac', consulta: 'vet', peso: 'scale', compra: 'bag', sintoma: 'note', foto: 'cam', cria: 'heart', cuidado: 'spark' };
 export const iconOf = (t: { type: Entry['type']; name?: string }): IconName => (t.type === 'cuidado' ? careIcon(t.name) : ICONS[t.type]);
 export const CATEGORY_ICONS: Record<Category, IconName> = { racao: 'bowl', areia: 'litter', veterinario: 'vet', vacina: 'vac', remedio: 'pill', outro: 'bag', cria: 'heart' };
@@ -19,7 +20,7 @@ export function taskText(s: State, t: TodayTask): [string, string, string] {
     const n = by(s.foods, t.food)?.name ?? '', dry = /ração/i.test(n), several = s.plan.filter((p) => p.pet === t.pet).length > 1;
     return [dry || !n ? 'Dar ração' : 'Dar comida', `${t.g} g${n && (!dry || several) ? ` de ${n}` : ''}`, h];
   }
-  if (t.type === 'remedio') return [`Dar remédio: ${t.name}`, t.dose ?? '', h];
+  if (t.type === 'remedio') return [`Dar remédio: ${t.name}`, howMuch({ dose: t.dose, obs: t.how }), h];
   if (t.type === 'cuidado') return [t.name ?? '', t.how ?? '', h];
   const last = t.log ? 0 : lastBox(s, t.box!, 'limpeza');
   return [/^caixa/i.test(t.a) ? `Limpar ${low(t.a)}` : `Limpar caixa: ${t.a}`, last ? `limpa ${since(last)}` : '', h];

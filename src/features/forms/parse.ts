@@ -16,7 +16,7 @@ export function parse(def: FormDef, raw: Values): { values: Values; errors: Reco
   const values: Values = {}, errors: Record<string, string> = {};
   for (const { id, label, type, optional } of def.fields) {
     let x = raw[id];
-    if (typeof x === 'string' && type !== 'image') x = x.trim();
+    if (typeof x === 'string' && type !== 'image' && type !== 'doc') x = x.trim();
     if (type === 'money' && (x || !optional)) {
       let t = String(x).replace(/R\$|\s/g, '');
       if (t.includes(',') || THOUSANDS.test(t)) t = t.replace(/\./g, '').replace(',', '.');

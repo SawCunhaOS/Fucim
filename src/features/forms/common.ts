@@ -1,16 +1,17 @@
 import { active, live } from '@/shared/lib/care';
 import { ago, localStamp } from '@/shared/lib/dates';
 import type { State } from '@/shared/lib/types';
+import { PLAY, WATER } from '@/shared/lib/welfare';
 import { field, type Problem } from './types';
 
 export const SYMPTOMS = ['Vômito', 'Diarreia', 'Sem apetite', 'Bebendo muito', 'Xixi diferente', 'Cocô diferente', 'Coceira', 'Tosse', 'Mancando', 'Mais quieto'];
-export const CARES = ['Passeio', 'Banho', 'Escovação', 'Cortar unhas', 'Brincadeira'];
+export const CARES = ['Passeio', 'Banho', 'Escovação', 'Cortar unhas', PLAY, WATER];
 /** Only names of common care for each species. How much and when is up to the person and the vet. */
 export const SUGGESTED = {
-  gato: ['Escovação', 'Cortar unhas', 'Escovar os dentes', 'Trocar a água', 'Brincadeira', 'Limpar as orelhas'],
-  cachorro: ['Passeio', 'Banho', 'Escovação', 'Cortar unhas', 'Escovar os dentes', 'Limpar as orelhas', 'Trocar a água'],
-  coelho: ['Repor o feno', 'Limpar a casinha', 'Escovação', 'Cortar unhas', 'Trocar a água', 'Tempo solto'],
-  ave: ['Limpar a gaiola', 'Trocar a água', 'Banho', 'Tempo fora da gaiola', 'Lavar os potes'], outro: ['Trocar a água', 'Limpar o lugar dele', 'Brincadeira'],
+  gato: [WATER, PLAY, 'Escovação', 'Cortar unhas', 'Escovar os dentes', 'Limpar as orelhas'],
+  cachorro: [WATER, PLAY, 'Passeio', 'Banho', 'Escovação', 'Cortar unhas', 'Escovar os dentes', 'Limpar as orelhas'],
+  coelho: [WATER, PLAY, 'Repor o feno', 'Limpar a casinha', 'Tempo solto', 'Escovação', 'Cortar unhas'],
+  ave: [WATER, PLAY, 'Limpar a gaiola', 'Banho', 'Tempo fora da gaiola', 'Lavar os potes'], outro: [WATER, PLAY, 'Limpar o lugar dele'],
 };
 export const FROM_NOW = 'Vale a partir de agora. O que já foi registrado não muda.';
 export const NO_FUTURE = 'A data não pode ser no futuro.';

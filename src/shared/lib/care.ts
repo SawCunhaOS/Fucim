@@ -27,7 +27,7 @@ export function tasks(s: State, d: string): Task[] {
   s.plan.filter((p) => live(s, p.pet)).forEach((p) => list(p.times).forEach((time) =>
     add(p, { key: `${d}|f|${p.pet}|${time}`, type: 'refeicao', pet: p.pet, food: p.food, g: p.g, time, a: nameOf(s, p.pet) })));
   s.meds.filter((m) => live(s, m.pet) && usedOn(m, d)).forEach((m) => list(m.times).forEach((time) =>
-    add(m, { key: `${d}|m|${m.id}|${time}`, type: 'remedio', pet: m.pet, name: m.name, dose: m.dose, time, a: nameOf(s, m.pet) })));
+    add(m, { key: `${d}|m|${m.id}|${time}`, type: 'remedio', pet: m.pet, name: m.name, dose: m.dose, how: m.obs, time, a: nameOf(s, m.pet) })));
   s.boxes.filter((b) => !b.pets.length || b.pets.some((id) => live(s, id))).forEach((b) => list(b.times).forEach((time) =>
     add(b, { key: `${d}|b|${b.id}|${time}`, type: 'areia', op: 'limpeza', box: b.id, time, a: b.name })));
   s.care.filter((c) => live(s, c.pet) && (!c.start || c.start <= d)).forEach((c) => {

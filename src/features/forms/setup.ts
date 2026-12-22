@@ -1,5 +1,7 @@
 import { active, pet as petOf } from '@/shared/lib/care';
 import { clean } from '@/shared/lib/clean';
+import { FREE, QUICK, UNIT_OPTIONS, amountText, doseText, readDose } from '@/shared/lib/dose';
+import { PLAY, WATER } from '@/shared/lib/welfare';
 import { ago } from '@/shared/lib/dates';
 import { isExample } from '@/shared/lib/example';
 import { by, gen, has, of, pl, uid } from '@/shared/lib/text';
@@ -95,13 +97,15 @@ const caixa: FormBuilder = (s, a) => {
   });
 };
 
+/** A starting point the person can change, as the meal times already have. */
+const USUAL: Record<string, string> = { [WATER]: '08:00, 20:00', [PLAY]: '19:00' };
 /** A care id edits it; "p:pet:name" starts from a suggestion. */
 const rotina: FormBuilder = (s, a, here) => {
   const x = by(s.care, a), [, who, name] = a.startsWith('p:') ? a.split(':') : [], p = petOf(s, x?.pet ?? who);
   return form<{ pet: string; name: string; how: string; every: number; times: string; start: string }>({
     title: x ? 'Editar cuidado' : 'Novo cuidado na rotina', need: ['pets'], del: x && ['care', a], hint: x ? FROM_NOW : 'Aparece em Hoje quando chega a hora.',
     fields: [whoField(s, 'Bicho', here, x?.pet, who), field('name', 'Cuidado', 'text', x?.name ?? name, p ? SUGGESTED[p.sp] : CARES), field('how', 'Como fazer', 'area?', x?.how, undefined, 'aparece em Hoje'), field('every', 'Repete a cada (dias)', 'num', x?.every ?? 1, undefined, '1 é todo dia'),
-      field('times', 'Horários', 'times', x?.times, undefined, 'ex.: 07:15, 18:00'), field('start', 'Começa em', 'date', x?.start ?? ago(0))],
+      field('times', 'Horários', 'times', x?.times ?? USUAL[name ?? ''], undefined, 'ex.: 07:15, 18:00'), field('start', 'Começa em', 'date', x?.start ?? ago(0))],
     save(v) {
       const o = { ...v, every: Math.max(1, Math.round(v.every)), ...(x?.times === v.times ? {} : { desde: Date.now() }) };
       if (x) Object.assign(x, o); else s.care.push({ id: uid(), ...o });
@@ -111,13 +115,15 @@ const rotina: FormBuilder = (s, a, here) => {
 };
 
 const remedio: FormBuilder = (s, a, here) => {
-  const x = by(s.meds, a);
-  return form<{ pet: string; name: string; dose: string; times: string; start: string; end: string; price?: Amount }>({
+  const x = by(s.meds, a), was = readDose(x?.dose), free = (un: string, dose: string) => un === FREE || (!un && !!dose);
+  return form<{ pet: string; name: string; un: string; qt: string; dose: string; obs: string; times: string; start: string; end: string; price?: Amount }>({
     title: x ? 'Editar remédio' : 'Novo remédio', need: ['pets'], del: x && ['meds', a], hint: x ? FROM_NOW : 'Copie da receita. Depois, marque cada dose em Hoje.',
-    fields: [whoField(s, 'Bicho', here, x?.pet, after(a, 'p:')), field('name', 'Nome', 'text', x?.name), field('dose', 'Quanto dar', 'text', x?.dose, undefined, 'como está na receita'), field('times', 'Horários', 'times', x?.times, undefined, 'ex.: 08:00, 20:00'), field('start', 'Começa em', 'date', x?.start ?? ago(0)),
-      field('end', 'Termina em', 'date?', x?.end, undefined, 'em branco, uso contínuo'), ...(x ? [] : [field('price', 'Valor pago (R$)', 'money?', '', undefined, 'opcional, entra nos gastos')])],
-    check: (v) => !!v.end && v.end < v.start && ['end', 'Precisa ser depois do começo.'],
-    save({ price, ...v }) {
+    fields: [whoField(s, 'Bicho', here, x?.pet, after(a, 'p:')), field('name', 'Nome', 'text', x?.name), field('un', 'Quanto dar', 'pick', was.un, UNIT_OPTIONS), field('qt', 'Quantidade', 'quick?', was.qt, undefined, 'como está na receita, ex.: 2,5 ou ½'), field('dose', 'Escreva como está na receita', 'text?', was.un === FREE ? x?.dose : '', undefined, 'ex.: 1 comprimido de manhã e meio à noite'), field('times', 'Horários', 'times', x?.times, undefined, 'ex.: 08:00, 20:00'), field('start', 'Começa em', 'date', x?.start ?? ago(0)),
+      field('end', 'Termina em', 'date?', x?.end, undefined, 'em branco, uso contínuo'), field('obs', 'Observação', 'area?', x?.obs, undefined, 'ex.: dar com comida. Aparece em Hoje'), ...(x ? [] : [field('price', 'Valor pago (R$)', 'money?', '', undefined, 'opcional, entra nos gastos')])],
+    show: (get) => { const f = free(get('un') as string, get('dose') as string); return { dose: f, qt: !!get('un') && !f }; }, quick: (get) => ({ qt: QUICK[get('un') as string] ?? [] }),
+    check: (v) => (free(v.un, v.dose) ? !v.dose && ['dose', 'Escreva quanto dar.'] : !v.un ? ['un', 'Escolha comprimido, ml ou outra opção.'] : !amountText(v.qt) && ['qt', 'Escreva um número, como 2,5 ou ½.']) || (!!v.end && v.end < v.start && ['end', 'Precisa ser depois do começo.']),
+    save({ price, un, qt, ...v }) {
+      if (!free(un, v.dose)) v.dose = doseText(qt, un);
       if (x) { Object.assign(x, v, x.times === v.times ? {} : { desde: Date.now() }); return 'Remédio salvo'; }
       s.meds.push({ id: uid(), desde: Date.now(), ...v });
       if (has(price)) s.buys.push({ id: uid(), item: 'remedio', desc: v.name, price, kg: '', store: '', pet: v.pet, date: ago(0), stk: false });

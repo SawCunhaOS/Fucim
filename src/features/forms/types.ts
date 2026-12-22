@@ -1,6 +1,6 @@
 import type { Deletable, State } from '@/shared/lib/types';
 
-export type FieldType = 'text' | 'num' | 'money' | 'date' | 'time' | 'datetime-local' | 'tel' | 'times' | 'area' | 'sel' | 'seg' | 'pets' | 'color' | 'who' | 'pick' | 'species' | 'chips' | 'image' | 'json' | 'chk';
+export type FieldType = 'text' | 'num' | 'money' | 'date' | 'time' | 'datetime-local' | 'tel' | 'times' | 'area' | 'sel' | 'seg' | 'pets' | 'color' | 'who' | 'pick' | 'species' | 'chips' | 'image' | 'json' | 'chk' | 'quick' | 'doc';
 export type Value = string | number | boolean | string[];
 export type Values = Record<string, Value>;
 export interface Field { id: string; label: string; type: FieldType; optional: boolean; value?: Value; /** [value, label] */ pairs: [string, string][]; /** suggestions, chips or colours */ words?: string[]; hint: string }
@@ -13,6 +13,7 @@ export function field(id: string, label: string, type: FieldType | `${FieldType}
 /** What opens after this sheet closes. */
 export type Next = { form: string; a: string; next?: Next } | { menu: string };
 export type Problem = [field: string, message: string] | false | undefined;
+export type Set = (id: string, v?: Value, /** even over what the person already filled */ force?: boolean) => void;
 export type Get = (id: string) => Value;
 export type Need = 'pets' | 'foods' | 'boxes' | 'meds';
 /**
@@ -25,7 +26,8 @@ export interface FormDef<V extends object = Values> {
   /** ids inside "Mais detalhes" */ more?: string[]; groups?: [string, string[]][];
   /** full screen with the live portrait */ full?: boolean; /** offers "Agora não" */ skip?: boolean;
   /** what the delete button removes */ del?: [Deletable, string]; editing?: boolean; /** field that still follows others while editing */ free?: string;
-  hintFor?: (get: Get) => string; show?: (get: Get) => Record<string, unknown>; follow?: (id: string, get: Get, set: (id: string, v?: Value) => void) => void;
+  hintFor?: (get: Get) => string; show?: (get: Get) => Record<string, unknown>; follow?: (id: string, get: Get, set: Set) => void;
+  /** shortcuts of a "quick" field, when they depend on another one */ quick?: (get: Get) => Record<string, string[]>;
   check?: (v: V) => Problem; ask?: (v: V) => { q: string; yes: string; no: string; field?: string } | undefined;
   save: (v: V) => string | { msg: string; go?: Next };
 }

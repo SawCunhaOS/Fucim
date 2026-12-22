@@ -12,8 +12,8 @@ import { pl } from '@/shared/lib/text';
 import { Icon, Mark, type IconName } from '@/shared/ui/Icon';
 import { backupText } from '@/features/settings/Settings';
 
-const NAV: [string, IconName, string, Screen[]][] = [['/', 'home', 'Hoje', ['hoje']], ['/bichos', 'paw', 'Bichos', ['bichos', 'bicho', 'caderneta', 'cruzamento', 'relatorio']], ['/casa', 'bowl', 'Casa', ['casa']], ['/gastos', 'wallet', 'Gastos', ['gastos']]];
-const INNER: Screen[] = ['bicho', 'caderneta', 'cruzamento', 'relatorio', 'historico'];
+const NAV: [string, IconName, string, Screen[]][] = [['/', 'home', 'Hoje', ['hoje']], ['/bichos', 'paw', 'Bichos', ['bichos', 'bicho', 'caderneta', 'cruzamento', 'bem-estar', 'relatorio']], ['/casa', 'bowl', 'Casa', ['casa']], ['/gastos', 'wallet', 'Gastos', ['gastos']]];
+const INNER: Screen[] = ['bicho', 'caderneta', 'cruzamento', 'bem-estar', 'relatorio', 'historico'];
 const focusOn = (e: HTMLElement | null) => { if (!e) return; if (!e.matches('a[href],button,select,input')) e.tabIndex = -1; e.focus({ preventScroll: true }); };
 const clearPet = () => setUi({ pet: 'all' });
 
@@ -83,7 +83,7 @@ export function Layout() {
     addEventListener('keydown', on);
     return () => removeEventListener('keydown', on);
   }, [go, sheetOpen, first]);
-  const back = () => { move(screen === 'caderneta' ? petUrl(id, 'saude') : screen === 'cruzamento' ? petUrl(id) : screen === 'historico' ? '/' : screen === 'relatorio' && pet(s, ui.report) ? petUrl(ui.report) : '/bichos'); };
+  const back = () => { move(screen === 'caderneta' ? petUrl(id, 'saude') : screen === 'cruzamento' || screen === 'bem-estar' ? petUrl(id) : screen === 'historico' ? '/' : screen === 'relatorio' && pet(s, ui.report) ? petUrl(ui.report) : '/bichos'); };
   return (
     <>
       <header className="chrome">

@@ -14,6 +14,13 @@ describe('dados guardados e backups', () => {
     expect(clean(JSON.stringify(s))).toEqual(json(s));
     expect(clean(json(emptyState()))).toEqual(emptyState());
   });
+  it('guarda o que chegou na 1.4.0 e confere cada campo', () => {
+    const s = example(), pdf = `data:application/pdf;base64,${'JVBERi0x'.repeat(300_000)}`;
+    s.meds[0].obs = 'dar com comida'; s.vax[0].cada = 40; s.pets[0].be = 'cama,alto'; s.pets[0].nc = '1'; s.docs.push({ id: 'pdf1', pet: 'frida', kind: 'Exame', date: '2026-12-01', img: pdf });
+    expect(clean(JSON.stringify(s))).toEqual(json(s));
+    s.pets[0].be = 'cama,<b>'; s.docs[s.docs.length - 1].img = `${pdf}"><b>`;
+    const c = clean(json(s))!; expect(c.pets[0].be).toBe('cama'); expect(c.docs.some((d) => d.id === 'pdf1')).toBe(false);
+  });
   it('confere campo a campo: cor, data, imagem, valor e hora', () => {
     const X = '"><img src=x>';
     const s = clean({ v: 1, pets: [{ id: 'a', name: 7, sp: 'dragão', fur: 'red;x:url()', col: X, birth: '2026-99-99', j: { come: 5, outro: X } }, { id: 'a' }, { id: X }],

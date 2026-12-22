@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "Samuel Gonçalves Cunha",
   "repository": "github:SawCunhaOS/Fucim",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
