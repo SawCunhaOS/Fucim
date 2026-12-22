@@ -1,21 +1,30 @@
 import { Navigate, createHashRouter } from 'react-router';
 import { Layout } from '@/app/Layout';
-import { FoodPage } from '@/pages/FoodPage';
-import { PetFormPage } from '@/pages/PetFormPage';
+import { BookletPage } from '@/pages/BookletPage';
+import { BreedingPage } from '@/pages/BreedingPage';
+import { HistoryPage } from '@/pages/HistoryPage';
+import { HousePage } from '@/pages/HousePage';
+import { CostReportPage, MoneyPage, PricesPage } from '@/pages/MoneyPage';
+import { PetPage } from '@/pages/PetPage';
 import { PetsPage } from '@/pages/PetsPage';
 import { TodayPage } from '@/pages/TodayPage';
+import { VetReportPage } from '@/pages/VetReportPage';
 
 // Hash routing: GitHub Pages serves one index.html and has no rewrite for deep links.
-export const router = createHashRouter([
-  {
-    element: <Layout />,
-    children: [
-      { index: true, element: <TodayPage /> },
-      { path: 'bichos', element: <PetsPage /> },
-      { path: 'bichos/novo', element: <PetFormPage /> },
-      { path: 'bichos/:id', element: <PetFormPage /> },
-      { path: 'bichos/:id/comida', element: <FoodPage /> },
-      { path: '*', element: <Navigate to="/" replace /> },
-    ],
-  },
-]);
+export const router = createHashRouter([{
+  element: <Layout />,
+  children: [
+    { index: true, element: <TodayPage /> },
+    { path: 'bichos', element: <PetsPage /> },
+    { path: 'bichos/:id/caderneta', element: <BookletPage /> },
+    { path: 'bichos/:id/cruzamento', element: <BreedingPage /> },
+    { path: 'bichos/:id/:aba?', element: <PetPage /> },
+    { path: 'casa', element: <HousePage /> },
+    { path: 'gastos', element: <MoneyPage /> },
+    { path: 'gastos/precos', element: <PricesPage /> },
+    { path: 'gastos/relatorio', element: <CostReportPage /> },
+    { path: 'historico', element: <HistoryPage /> },
+    { path: 'relatorio', element: <VetReportPage /> },
+    { path: '*', element: <Navigate to="/" replace /> },
+  ],
+}]);

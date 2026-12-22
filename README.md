@@ -8,26 +8,21 @@ Gratuito, sem anúncios, sem cadastro e sem servidor: os dados ficam só no nave
 
 > Registro pessoal. Não substitui o veterinário, não faz diagnóstico e não sugere vacina, remédio ou dose.
 
-![Todas as telas do protótipo](docs/telas/todas-as-telas.png)
+![Todas as telas](docs/telas/todas-as-telas.png)
 
-## Situação
+## O que tem
 
-O desenho está completo no protótipo (`docs/prototipo/index.html`, abra no navegador). O app em React está sendo construído a partir dele.
+- **Hoje:** o que falta em cada turno, com um toque para marcar e outro para desfazer. O que ficou de ontem pode ser marcado depois.
+- **Bichos:** ficha com retrato, saúde, rotina, gastos e histórico; o jeito de cada um; fotos e documentos; arquivo para quem já não está em casa.
+- **Saúde:** caderneta de vacinação com selos, remédios, idas ao veterinário, sintomas, peso e clínicas com "Ligar".
+- **Casa:** ração e caixas de areia, com quantos dias ainda duram.
+- **Gastos:** por bicho, por tipo e por mês; preços pagos; previsão de 30 dias; planilha.
+- **Cruzamento (opcional):** cio, cruza, previsão de parto, filhotes e família.
+- **Relatório para o veterinário**, para mostrar, copiar, imprimir ou salvar em PDF.
+- **Lembretes pela agenda do celular:** o app gera um arquivo `.ics`. Sem servidor, um site não consegue avisar com o app fechado.
+- **Backup** em arquivo, para guardar ou levar a outro aparelho.
 
-| Parte | Protótipo | App |
-|---|---|---|
-| Cadastro do bicho, com retrato | Sim | **Sim** |
-| Rotina de comida e estoque de ração | Sim | **Sim** |
-| Hoje: marcar e desmarcar refeições | Sim | **Sim** |
-| Areia, remédios, passeio e banho | Sim | Não |
-| Jeito de cada bicho e como fazer cada cuidado | Sim | Não |
-| Cruzamento: cio, cruza, gestação e filhotes | Sim | Não |
-| Vacinas e caderneta | Sim | Não |
-| Veterinário, sintomas e clínicas com "Ligar" | Sim | Não |
-| Gastos, preços e relatório por bicho | Sim | Não |
-| Histórico, com corrigir e apagar | Sim | Não |
-| Relatório para o veterinário | Sim | Não |
-| Backup, fotos e lembretes | Sim (avisos não tocam) | Não |
+Ainda não testado em Safari, Firefox e leitores de tela.
 
 ## Regras do produto
 

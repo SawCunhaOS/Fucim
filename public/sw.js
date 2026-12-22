@@ -2,7 +2,18 @@
 // Pages: network first (a new deploy shows up at once). Hashed assets: cache first.
 const CACHE = 'fucim-v1'; // bump when a public/ file keeps its name but changes (icons)
 
-self.addEventListener('install', () => self.skipWaiting());
+// the first visit already leaves everything ready: the page, its scripts and styles, and the fonts named in them
+const found = (text, base, re) => [...text.matchAll(re)].map((m) => new URL(m[1], base).href);
+async function prepare() {
+  const cache = await caches.open(CACHE), home = new URL('./', self.location).href, page = await fetch(home, { cache: 'no-cache' });
+  if (!page.ok) return;
+  await cache.put(home, page.clone());
+  const files = found(await page.text(), home, /(?:src|href)="(\.\/[^"]+)"/g);
+  await cache.addAll(files);
+  for (const css of files.filter((f) => f.endsWith('.css'))) await cache.addAll(found(await (await cache.match(css)).text(), css, /url\(["']?(?!data:)([^"')]+)/g));
+}
+// a failure here only means the files are saved as they are used
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(prepare().catch(() => undefined)); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
