@@ -28,8 +28,16 @@
     {
      "titulo": "Canine Distemper (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/canine-distemper-hardpad-disease"
+    },
+    {
+     "titulo": "Canine Distemper (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/infectious-diseases/canine-distemper/canine-distemper"
     }
-   ]
+   ],
+   "tec": "Cinomose canina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode se recuperar, mas nem sempre. Podem ficar sequelas, como tremores e convulsão."
   },
   {
    "k": "parvovirose",
@@ -59,8 +67,16 @@
     {
      "titulo": "Disorders of the Stomach and Intestines in Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs"
+    },
+    {
+     "titulo": "Canine Parvovirus Infection (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/digestive-system/infectious-diseases-of-the-gastrointestinal-tract-in-small-animals/canine-parvovirus-infection-parvoviral-enteritis-in-dogs"
     }
-   ]
+   ],
+   "tec": "Parvovirose canina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, muitos cães se curam quando são tratados logo, de preferência internados. Sem ajuda rápida, pode matar."
   },
   {
    "k": "calazar",
@@ -95,8 +111,16 @@
     {
      "titulo": "Perguntas e respostas sobre leishmaniose (CFMV)",
      "url": "https://www.cfmv.gov.br/wp-content/uploads/2019/12/Perguntas-e-rsspostas-sobre-leishmaniose.pdf"
+    },
+    {
+     "titulo": "Leishmaniosis in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/infectious-diseases/leishmaniosis/leishmaniosis-in-dogs"
     }
-   ]
+   ],
+   "tec": "Leishmaniose visceral canina",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Não tem cura completa. O tratamento controla, mas o parasita pode ficar no corpo e a doença voltar."
   },
   {
    "k": "carrapato",
@@ -130,8 +154,20 @@
     {
      "titulo": "Blood Parasites of Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/blood-parasites-of-dogs"
+    },
+    {
+     "titulo": "Ehrlichiosis in Dogs (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/infectious-diseases/rickettsial-diseases-in-dogs/ehrlichiosis-in-dogs"
+    },
+    {
+     "titulo": "Babesiosis in Animals (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/circulatory-system/blood-parasites/babesiosis-in-animals"
     }
-   ]
+   ],
+   "tec": "Hemoparasitose (erliquiose ou babesiose)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Costuma melhorar com tratamento, ainda mais no começo. Alguns cães seguem com o parasita, e casos antigos deixam danos."
   },
   {
    "k": "leptospirose",
@@ -161,8 +197,16 @@
     {
      "titulo": "Leptospirosis in Dogs (Manual MSD Veterinário)",
      "url": "https://www.msdvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/leptospirosis-in-dogs"
+    },
+    {
+     "titulo": "Leptospirosis in Dogs, versão para veterinários (Manual MSD Veterinário)",
+     "url": "https://www.msdvetmanual.com/infectious-diseases/leptospirosis/leptospirosis-in-dogs"
     }
-   ]
+   ],
+   "tec": "Leptospirose canina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode se recuperar com tratamento rápido. Às vezes fica com problema nos rins ou segue passando a bactéria pelo xixi."
   },
   {
    "k": "raiva",
@@ -203,7 +247,11 @@
      "titulo": "Raiva em gatos (Manual MSD Veterinário)",
      "url": "https://www.msdvetmanual.com/pt/cat-owners/distúrbios-do-cérebro-da-medula-espinhal-e-dos-nervos-em-gatos/raiva-em-gatos"
     }
-   ]
+   ],
+   "tec": "Raiva",
+   "cura": "nao",
+   "trata": false,
+   "curatxt": "Não tem cura nem tratamento, e depois dos sinais o bicho morre. Por isso a vacina é tão importante."
   },
   {
    "k": "vermecoracao",
@@ -233,8 +281,16 @@
     {
      "titulo": "Heartworm Disease in Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/heartworm-disease-in-dogs"
+    },
+    {
+     "titulo": "Heartworm Disease in Dogs, Cats, and Ferrets (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/circulatory-system/heartworm-disease/heartworm-disease-in-dogs-cats-and-ferrets"
     }
-   ]
+   ],
+   "tec": "Dirofilariose canina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, o tratamento pode acabar com os vermes. Se demorar, podem ficar danos no pulmão e no coração."
   },
   {
    "k": "tossecanis",
@@ -266,7 +322,11 @@
      "titulo": "Kennel Cough (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/kennel-cough"
     }
-   ]
+   ],
+   "tec": "Traqueobronquite infecciosa canina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, a maioria melhora bem. Mas filhotes e cães fracos podem ter pneumonia."
   },
   {
    "k": "otite",
@@ -298,7 +358,11 @@
      "titulo": "Ear Infections and Otitis Externa in Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/ear-infections-and-otitis-externa-in-dogs"
     }
-   ]
+   ],
+   "tec": "Otite externa",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Costuma melhorar com tratamento. Volta com facilidade se a causa não for descoberta e tratada."
   },
   {
    "k": "alergia",
@@ -329,7 +393,11 @@
      "titulo": "Allergies in Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/allergies-in-dogs?redirectid=349%3Fruleredirectid%3D30"
     }
-   ]
+   ],
+   "tec": "Dermatite alérgica (atópica ou alimentar)",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Em geral dura a vida toda, mas dá para controlar. Com cuidado certo, a coceira diminui e as crises ficam mais raras."
   },
   {
    "k": "sarna",
@@ -358,7 +426,11 @@
      "titulo": "Mite Infestation (Mange, Acariasis, Scabies) in Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/mite-infestation-mange-acariasis-scabies-in-dogs"
     }
-   ]
+   ],
+   "tec": "Escabiose (sarna sarcóptica)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, melhora com tratamento. Pode voltar se outro bicho da casa ou a cama ainda tiver sarna."
   },
   {
    "k": "dentes",
@@ -394,7 +466,11 @@
      "titulo": "Feline Dental Disease (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/3924"
     }
-   ]
+   ],
+   "tec": "Doença periodontal",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "No começo, a gengiva inflamada pode voltar ao normal. Se já atingiu o osso, o dano fica e só dá para controlar."
   },
   {
    "k": "piometra",
@@ -426,7 +502,11 @@
      "titulo": "Reproductive Disorders of Female Dogs (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/dog-owners/reproductive-disorders-of-dogs/reproductive-disorders-of-female-dogs"
     }
-   ]
+   ],
+   "tec": "Piometra",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, se tratada a tempo, quase sempre com cirurgia. Sem retirar o útero, pode voltar."
   },
   {
    "k": "obesidade",
@@ -463,7 +543,11 @@
      "titulo": "Obesity (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/4071"
     }
-   ]
+   ],
+   "tec": "Obesidade",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, dá para voltar ao peso certo, aos poucos e com o veterinário. O peso volta se o cuidado parar."
   },
   {
    "k": "fiv",
@@ -494,7 +578,11 @@
      "titulo": "Feline Immunodeficiency Virus (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-immunodeficiency-virus-fiv"
     }
-   ]
+   ],
+   "tec": "Imunodeficiência viral felina (FIV)",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Não tem cura. Com bons cuidados e consultas, muitos gatos vivem bem por anos."
   },
   {
    "k": "felv",
@@ -527,7 +615,11 @@
      "titulo": "Feline Leukemia Virus (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/4016"
     }
-   ]
+   ],
+   "tec": "Leucemia viral felina (FeLV)",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Não tem cura. Alguns gatos controlam o vírus sozinhos, e o veterinário trata os problemas que surgem."
   },
   {
    "k": "pif",
@@ -558,8 +650,16 @@
     {
      "titulo": "Feline Infectious Peritonitis (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/3928"
+    },
+    {
+     "titulo": "Guideline for Feline Infectious Peritonitis (ABCD)",
+     "url": "https://www.abcdcatsvets.org/guideline-for-feline-infectious-peritonitis/"
     }
-   ]
+   ],
+   "tec": "Peritonite infecciosa felina (PIF)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Antes quase todos morriam. Hoje há tratamento e muitos se recuperam, mas nem todos."
   },
   {
    "k": "panleucopenia",
@@ -592,7 +692,11 @@
      "titulo": "Feline Panleukopenia Virus (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-panleukopenia-virus"
     }
-   ]
+   ],
+   "tec": "Panleucopenia felina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode se curar com tratamento rápido. É muito perigosa em filhotes, que podem morrer mesmo tratados."
   },
   {
    "k": "gripegato",
@@ -624,7 +728,11 @@
      "titulo": "Respiratory Infections (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections"
     }
-   ]
+   ],
+   "tec": "Complexo respiratório felino (herpesvírus e calicivírus)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "A crise costuma passar. Mas o vírus pode ficar no corpo a vida toda e voltar no estresse."
   },
   {
    "k": "esporotricose",
@@ -655,7 +763,11 @@
      "titulo": "Nota técnica sobre esporotricose, 2025 (CRMV-SP)",
      "url": "https://crmvsp.gov.br/wp-content/uploads/2025/08/NOTA-TECNICA-00001.2025-ESPOROTRICOSE-CRMV_SP-15.12.2025.pdf"
     }
-   ]
+   ],
+   "tec": "Esporotricose felina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, a maioria dos gatos se cura. O tratamento é longo e não pode parar antes da hora, pois ela pode voltar."
   },
   {
    "k": "xixi",
@@ -688,7 +800,11 @@
      "titulo": "Feline Lower Urinary Tract Disease (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease"
     }
-   ]
+   ],
+   "tec": "Doença do trato urinário inferior dos felinos (DTUIF)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "A crise costuma passar com tratamento, mas pode voltar. Água, calma e peso certo ajudam a evitar."
   },
   {
    "k": "rim",
@@ -718,7 +834,11 @@
      "titulo": "Chronic Kidney Disease (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/4058"
     }
-   ]
+   ],
+   "tec": "Doença renal crônica (DRC)",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Não tem cura, porque o rim não volta ao que era. O cuidado pode deixar a doença mais lenta."
   },
   {
    "k": "diabetes",
@@ -754,7 +874,11 @@
      "titulo": "Diabetes Mellitus in Dogs and Cats (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/endocrine-system/the-pancreas/diabetes-mellitus-in-dogs-and-cats?autoredirectid=11523%3Fredirectid%3D570%3Fruleredirectid%3D30"
     }
-   ]
+   ],
+   "tec": "Diabetes mellitus felino",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Não tem cura, mas dá para controlar. Alguns gatos param de precisar de remédio, e a doença pode voltar."
   },
   {
    "k": "figado",
@@ -784,7 +908,11 @@
      "titulo": "Hepatic Lipidosis (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/4062"
     }
-   ]
+   ],
+   "tec": "Lipidose hepática felina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode se recuperar se tratado logo, com comida na forma certa. Sem tratamento rápido, pode morrer."
   },
   {
    "k": "toxoplasmose",
@@ -816,7 +944,11 @@
      "titulo": "Toxoplasmosis in Cats (Cornell Feline Health Center)",
      "url": "https://www.vet.cornell.edu/node/3942"
     }
-   ]
+   ],
+   "tec": "Toxoplasmose felina",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode melhorar bem com tratamento, mas é grave no pulmão ou no fígado. O parasita pode ficar parado no corpo."
   },
   {
    "k": "barrigaparada",
@@ -851,7 +983,11 @@
      "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
     }
-   ]
+   ],
+   "tec": "Estase gastrointestinal",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, muitos coelhos melhoram se tratados logo. Pode voltar se a causa continuar e, sem ajuda, pode matar."
   },
   {
    "k": "dentescoelho",
@@ -882,7 +1018,11 @@
      "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
     }
-   ]
+   ],
+   "tec": "Má oclusão dentária",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Em geral não se resolve de vez. Os dentes precisam de acompanhamento e, às vezes, de desgaste ou retirada."
   },
   {
    "k": "pasteurelose",
@@ -915,7 +1055,11 @@
      "titulo": "Bacterial and Mycotic Diseases of Rabbits (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/bacterial-and-mycotic-diseases-of-rabbits"
     }
-   ]
+   ],
+   "tec": "Pasteurelose",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "O tratamento alivia, mas a bactéria quase sempre fica no corpo. Pode voltar, ainda mais em época de estresse."
   },
   {
    "k": "cabecatorta",
@@ -944,7 +1088,11 @@
      "titulo": "Disorders Affecting Multiple Body Systems of Rabbits (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/disorders-affecting-multiple-body-systems-of-rabbits"
     }
-   ]
+   ],
+   "tec": "Encefalitozoonose (Encephalitozoon cuniculi)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode melhorar, mas nenhum tratamento garante a cura."
   },
   {
    "k": "patas",
@@ -978,7 +1126,11 @@
      "titulo": "Noninfectious Diseases of Rabbits (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/noninfectious-diseases-of-rabbits"
     }
-   ]
+   ],
+   "tec": "Pododermatite ulcerativa",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode sarar, mas costuma demorar e dar trabalho. Se chegar ao osso, fica bem mais grave."
   },
   {
    "k": "sarnacoelho",
@@ -1008,7 +1160,11 @@
      "titulo": "Skin Disorders of Rabbits (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/skin-disorders-of-rabbits"
     }
-   ]
+   ],
+   "tec": "Acaríase (sarna psoróptica ou queiletielose)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, melhora com o tratamento do veterinário. Se demorar, pode machucar o ouvido por dentro."
   },
   {
    "k": "utero",
@@ -1059,7 +1215,11 @@
      "titulo": "Uterine Adenocarcinoma in Rabbits (Universidade Estadual de Michigan)",
      "url": "https://www.canr.msu.edu/uploads/219/38708/Uterine_Adenocarcinoma_in_Rabbits_Jan-Feb_20130001.pdf"
     }
-   ]
+   ],
+   "tec": "Adenocarcinoma uterino",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Há chance se for achado cedo e retirado com cirurgia. Se já se espalhou, costuma levar à morte."
   },
   {
    "k": "mixomatose",
@@ -1094,7 +1254,11 @@
      "titulo": "Situação das doenças de animais terrestres no Brasil, 2023 (Ministério da Agricultura)",
      "url": "https://www.gov.br/agricultura/pt-br/assuntos/sanidade-animal-e-vegetal/saude-animal/arquivos-sisa/Situacao_doencas_animais_terrestres_Brasil_2023.pdf"
     }
-   ]
+   ],
+   "tec": "Mixomatose",
+   "cura": "nao",
+   "trata": false,
+   "curatxt": "Não tem cura nem tratamento que funcione. Quase sempre mata, por isso é tão importante evitar."
   },
   {
    "k": "psitacose",
@@ -1125,8 +1289,16 @@
     {
      "titulo": "Disorders Affecting Multiple Body Systems of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds"
+    },
+    {
+     "titulo": "Bacterial Diseases of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/bacterial-diseases-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Clamidiose aviária (psitacose)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode melhorar com tratamento longo, feito até o fim. A ave pode pegar de novo."
   },
   {
    "k": "aspergilose",
@@ -1157,8 +1329,16 @@
     {
      "titulo": "Lung and Airway Disorders of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+    },
+    {
+     "titulo": "Mycotic Diseases of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/mycotic-diseases-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Aspergilose",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode melhorar, mais ainda se tratada cedo. O tratamento é longo, nem sempre funciona e a doença pode voltar."
   },
   {
    "k": "vitaminaa",
@@ -1188,8 +1368,16 @@
     {
      "titulo": "Nutritional Disorders of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds"
+    },
+    {
+     "titulo": "Nutritional Diseases of Pet Birds (Manual Merck Veterinário)",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Hipovitaminose A",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Costuma melhorar com a alimentação certa e o cuidado do veterinário. Pode voltar se comer só sementes."
   },
   {
    "k": "bicopenas",
@@ -1219,7 +1407,11 @@
      "titulo": "Skin and Feather Disorders of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Doença do bico e das penas dos psitacídeos (PBFD)",
+   "cura": "nao",
+   "trata": true,
+   "curatxt": "Não tem cura. O cuidado ajuda a ave a viver melhor, mas a doença pode matar."
   },
   {
    "k": "arrancapenas",
@@ -1249,7 +1441,11 @@
      "titulo": "Skin and Feather Disorders of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Comportamento destrutivo de penas",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode melhorar quando se acha a causa e muda a rotina. Em algumas aves, o costume continua um pouco."
   },
   {
    "k": "ovopreso",
@@ -1282,7 +1478,11 @@
      "titulo": "Reproductive Disorders of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/reproductive-disorders-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Retenção de ovo (distocia)",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Pode se resolver com ajuda rápida do veterinário, às vezes com cirurgia. Sem ajuda, pode matar."
   },
   {
    "k": "sarnaave",
@@ -1312,7 +1512,11 @@
      "titulo": "Skin and Feather Disorders of Pet Birds (Manual Merck Veterinário)",
      "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
     }
-   ]
+   ],
+   "tec": "Sarna knemidocóptica",
+   "cura": "pode",
+   "trata": true,
+   "curatxt": "Sim, melhora com tratamento e gaiola bem limpa. O bico pode continuar torto se demorar a tratar."
   }
  ],
  "emergencia": {

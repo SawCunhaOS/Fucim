@@ -37,9 +37,14 @@ export interface Log {
   op?: string; box?: string; note?: string; nm?: string; pets?: string[];
 }
 export interface Symptom { id: string; pet: string; kinds: string[]; date: string; time?: string; note?: string }
-/** A disease the person marked to show the vet. `st`: a doubt, confirmed by a vet, or already over. The name is copied in, so the record never changes by itself. */
-export type IllState = 'duvida' | 'tem' | 'teve';
-export interface Ill { id: string; pet: string; /** key in the app's list; empty when written by hand */ k: string; name: string; st: IllState; date: string; note?: string }
+/** `sim`: a vet confirmed it; `suspeita`: still to find out; `nao`: looked into, and not confirmed. */
+export type IllState = 'sim' | 'suspeita' | 'nao';
+/** Treatment of a confirmed disease. '' means "not informed". */
+export type Treatment = '' | 'sem' | 'tratando' | 'controlada' | 'curado';
+/** `nao`: no known cure, only control. '' means "not known". */
+export type Cure = 'pode' | 'nao' | '';
+/** A disease the person marked to show the vet. Names and `cura` are copied in, so the record never changes by itself. */
+export interface Ill { id: string; pet: string; /** key in the app's list; empty when written by hand */ k: string; name: string; /** the name vets use */ tec: string; cura: Cure; st: IllState; tr: Treatment; date: string; /** when it was cured */ fim: string; note?: string }
 export interface Doc { id: string; pet: string; kind: string; title?: string; date: string; /** an image, or a PDF */ img: string }
 export interface Clinic { id: string; name: string; tel?: string; vet?: string; end?: string; h?: string }
 export interface Heat { id: string; pet: string; start: string; end: string; note?: string }

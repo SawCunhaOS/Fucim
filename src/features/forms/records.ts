@@ -1,12 +1,12 @@
 import { cleanBox, giveBack, live, match, nameOf, rekey, round2 } from '@/shared/lib/care';
 import { clinicOf } from '@/shared/lib/clinics';
 import { addDays, ago, day, fd, hhmm, iso, localStamp } from '@/shared/lib/dates';
-import { DISEASES, ILL_STATES, fullName } from '@/shared/lib/diseases';
+import { DISEASES, ILL_HINTS, ILL_STATES, treatments } from '@/shared/lib/diseases';
 import { howMuch } from '@/shared/lib/dose';
 import { CAST_REASON } from '@/shared/lib/welfare';
 import { isCategory, spend, stock } from '@/shared/lib/money';
-import { brl, by, has, nf, plain, uid } from '@/shared/lib/text';
-import { VAX_KINDS, type Amount, type Buy, type IllState, type State, type Vax, type Visit } from '@/shared/lib/types';
+import { brl, by, has, join, nf, plain, uid } from '@/shared/lib/text';
+import { VAX_KINDS, type Amount, type Buy, type Cure, type IllState, type State, type Treatment, type Vax, type Visit } from '@/shared/lib/types';
 import { CARES, NO_FUTURE, SYMPTOMS, after, later, notFuture, petOptions, pick, unique, whenFields, whenOf, whoField, type When } from './common';
 import { field, form, type FormBuilder, type Next } from './types';
 
@@ -133,12 +133,19 @@ const sintoma: FormBuilder = (s, a, here) => {
 
 /** "e:id" edits; "p:pet:key" marks one from the list, "p:pet" one written by hand. */
 const doenca: FormBuilder = (s, a, here) => {
-  const x = by(s.ills, after(a, 'e:')), [, who, k] = a.startsWith('p:') ? a.split(':') : [], d = DISEASES.find((y) => y.k === (x ? x.k : k));
-  return form<{ pet: string; name: string; st: IllState; date: string; note: string }>({
-    title: x?.name ?? (d ? d.nome : 'Marcar outra doença'), need: ['pets'], del: x && ['ills', x.id], hint: 'Vai para o relatório do veterinário. O app não confirma doença: quem confirma é ele.',
-    fields: [whoField(s, 'Bicho', here, x?.pet, who), field('name', 'Nome da doença', 'text', x?.name ?? (d ? fullName(d) : '')), field('st', 'Como está', 'pick', x?.st ?? 'duvida', ILL_STATES), field('date', 'Desde quando', 'date?', x?.date, undefined, 'pode ser aproximado'), field('note', 'O que você notou ou quer contar', 'area?', x?.note)],
-    show: () => ({ name: !d }), check: (v) => later(v.date) && ['date', NO_FUTURE],
-    save(v) { if (x) Object.assign(x, v); else s.ills.push({ id: uid(), k: d?.k ?? '', ...v }); return x ? 'Anotação corrigida' : 'Marcada para o relatório'; },
+  const x = by(s.ills, after(a, 'e:')), [, who, k] = a.startsWith('p:') ? a.split(':') : [], d = DISEASES.find((y) => y.k === (x ? x.k : k)), known = x?.cura || d?.cura || '';
+  return form<{ pet: string; name: string; cura: Cure; st: IllState; tr: Treatment; date: string; fim: string; note: string }>({
+    title: x?.name ?? (d ? d.nome : 'Marcar outra doença'), need: ['pets'], del: x && ['ills', x.id],
+    fields: [whoField(s, 'Bicho', here, x?.pet, who), field('name', 'Nome da doença', 'text', x?.name ?? d?.nome), field('st', 'Como está', 'pick', x?.st ?? 'suspeita', ILL_STATES), field('cura', 'Essa doença tem cura?', 'pick', known, [['', 'Não sei'], ['pode', 'Tem'], ['nao', 'Não tem']]),
+      field('tr', 'Tratamento', 'pick', x?.tr ?? '', treatments(d ? known : '')), field('date', 'Desde quando', 'date?', x?.date, undefined, 'pode ser aproximado'), field('fim', 'Quando ficou curado', 'date?', x?.fim, undefined, 'pode ser aproximado'), field('note', 'O que você quer contar ao veterinário', 'area?', x?.note)],
+    show: (get) => { const yes = get('st') === 'sim'; return { name: !d, cura: !d, tr: yes && d?.trata !== false, fim: yes && get('tr') === 'curado' }; },
+    hintFor: (get) => join([ILL_HINTS[get('st') as IllState], d && get('st') === 'sim' && d.curatxt, 'Vai para o relatório do veterinário.'], ' '),
+    check: (v) => (later(v.date) ? ['date', NO_FUTURE] : v.st === 'sim' && v.tr === 'curado' && v.cura === 'nao' ? ['tr', 'Você marcou que não tem cura. Escolha outra opção de tratamento.'] : v.st === 'sim' && v.tr === 'curado' && (later(v.fim) ? ['fim', NO_FUTURE] : !!v.fim && !!v.date && v.fim < v.date && ['fim', 'Precisa ser depois do começo.'])),
+    save(v) {
+      const yes = v.st === 'sim', o = { ...v, tr: yes ? v.tr : '' as const, fim: yes && v.tr === 'curado' ? v.fim : '', tec: d ? x?.tec || d.tec : v.name };
+      if (x) Object.assign(x, o); else s.ills.push({ id: uid(), k: d?.k ?? '', ...o });
+      return x ? 'Anotação corrigida' : 'Marcada para o relatório';
+    },
   });
 };
 

@@ -47,7 +47,7 @@ As imagens usam dados de exemplo. Nomes, telefones e preços são inventados.
 | **Cruzamento** | Opcional. Cio, cruza, gestação, nascimento, peso dos filhotes e família. Avisa quando os dois são parentes pelo cadastro. |
 | **Instalar** | Coloca o Fucim na tela inicial: um toque no Chrome e no Edge, passo a passo no iPhone e no Mac, com aviso para levar o backup. |
 | **Bem-estar** | As cinco liberdades de cada bicho: o que já está anotado e o que a casa oferece, sem nota. |
-| **Doenças** | As mais comuns ou graves em gatos, cachorros, coelhos e aves: sinais, prevenção, quando correr e o que passa para gente, com fontes. Não é diagnóstico. |
+| **Doenças** | As mais comuns ou graves em gatos, cachorros, coelhos e aves: sinais, prevenção, se tem cura, quando correr e o que passa para gente, com fontes. Dá para marcar como confirmada, suspeita ou não confirmada, com o tratamento, e sai no relatório em termos técnicos. O app não faz diagnóstico. |
 | **Lembretes** | Abre cada horário no Google Agenda já preenchido, ou todos de uma vez no Calendário do iPhone ou em um arquivo `.ics`. Sem servidor, um site não consegue avisar com o app fechado. |
 
 ## Regras do produto
@@ -77,7 +77,7 @@ Para outras espécies o app não calcula. A data dada pelo veterinário sempre v
 
 ## Como foi validado
 
-- **Testes automatizados (Vitest, 110 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, instalação, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
+- **Testes automatizados (Vitest, 111 testes):** rotina e turnos, estoque, divisão de gastos, previsão de parto, agenda, instalação, formulários, leitura de dados e contraste das cores, inclusive para daltonismo.
 - **Navegador:** roteiros completos no Chromium, de 320 a 1440 px, no claro e no escuro.
 - **Tipos e lint:** TypeScript estrito e ESLint com checagem de tipos, sem APIs depreciadas.
 - **Integração contínua:** cada push roda lint, testes e build no GitHub Actions.

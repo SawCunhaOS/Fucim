@@ -92,11 +92,22 @@ describe('antiparasitário com repetição', () => {
 
 it('peso de passarinho sai em gramas', () => { const s = example(); send(s, 'peso', 'frida', { kg: '0,086' }); expect(vetReport(s, s.pets.find((p) => p.id === 'frida')!).sections.find((x) => x.title === 'Peso')!.rows[0][1]).toBe('86 g'); });
 describe('doença marcada', () => {
-  it('sai no relatório dizendo quem falou, com o nome que o veterinário usa', () => {
-    const s = example(); send(s, 'doenca', 'p:pacoca:' + DISEASES.find((d) => d.nome === 'Calazar')!.k, { note: 'Unha crescendo muito' });
-    const rows = vetReport(s, s.pets.find((p) => p.id === 'pacoca')!).sections.find((x) => x.title === 'Doenças marcadas')!.rows;
-    expect(rows).toEqual([['Calazar (Leishmaniose visceral)', 'Dúvida de quem cuida, sem confirmação', '', 'Unha crescendo muito']]);
-    expect(vetReport(s, s.pets.find((p) => p.id === 'frida')!).sections.some((x) => x.title === 'Doenças marcadas')).toBe(false);
+  const key = (cura: string) => DISEASES.find((d) => d.sp.includes('cachorro') && d.cura === cura && d.trata)!;
+  const report = (s: State) => vetReport(s, s.pets.find((p) => p.id === 'pacoca')!), rows = (s: State) => report(s).ills;
+  it('sai no relatório com o nome técnico e a situação', () => {
+    const s = example(), d = key('pode'); expect(rows(s)).toEqual([]);
+    send(s, 'doenca', `p:pacoca:${d.k}`, { st: 'sim', tr: 'curado', date: '2026-11-01', fim: '2026-12-01', note: 'Voltou a comer' });
+    expect(rows(s)).toEqual([[d.tec, 'Diagnóstico confirmado', 'Tratamento concluído, cura relatada', 'Início: 1 nov 2026, Cura: 1 dez 2026', 'Voltou a comer']]);
   });
-  it('dá para escrever outra e corrigir', () => { const s = example(); expect(send(s, 'doenca', 'p:frida').errors).toHaveProperty('name'); send(s, 'doenca', 'p:frida', { name: 'Asma', st: 'tem' }); send(s, 'doenca', `e:${s.ills[0].id}`, { st: 'teve' }); expect(s.ills).toMatchObject([{ k: '', name: 'Asma', st: 'teve' }]); });
+  it('sem cura: não oferece "curado" e aparece primeiro', () => {
+    const s = example(), d = key('nao'), opts = FORMS.doenca(s, `p:pacoca:${d.k}`, '').fields.find((f) => f.id === 'tr')!.pairs.map(([k]) => k);
+    expect(opts).toEqual(['', 'sem', 'tratando', 'controlada']);
+    send(s, 'doenca', `p:pacoca:${key('pode').k}`); send(s, 'doenca', `p:pacoca:${d.k}`, { st: 'sim', tr: 'tratando' });
+    expect(rows(s)[0].slice(0, 3)).toEqual([d.tec, 'Diagnóstico confirmado, sem cura conhecida', 'Em tratamento de controle']); expect(report(s).id).toContainEqual(['Doença sem cura', d.tec]);
+    expect(send(s, 'doenca', 'p:pacoca', { name: 'Outra', st: 'sim', cura: 'nao', tr: 'curado' }).errors).toHaveProperty('tr');
+  });
+  it('suspeita e não confirmada nunca guardam tratamento', () => {
+    const s = example(); send(s, 'doenca', 'p:frida', { name: 'Asma', st: 'sim', tr: 'tratando' }); const id = s.ills[0].id;
+    for (const st of ['suspeita', 'nao']) { send(s, 'doenca', `e:${id}`, { st }); expect(s.ills[0]).toMatchObject({ k: '', name: 'Asma', tec: 'Asma', st, tr: '', fim: '' }); }
+  });
 });

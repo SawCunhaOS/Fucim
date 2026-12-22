@@ -10,7 +10,8 @@ O que mudou em cada versão. O app mostra este arquivo em Sobre > Novidades, e a
 - Exames em PDF, além de foto, também na aba Saúde.
 - Trocar a água e brincar sugeridos logo depois do cadastro.
 - Página de bem-estar de cada bicho, com as cinco liberdades.
-- Marque uma doença como dúvida, confirmada ou já passada: ela sai no relatório do veterinário.
+- Marque uma doença como confirmada, suspeita ou não confirmada, e diga se está em tratamento ou se já foi curada. As que não têm cura ficam em destaque na ficha.
+- No relatório, as doenças saem com o nome e os termos que o veterinário usa.
 - Doenças de cada espécie em linguagem simples: sinais, como prevenir, quando correr ao veterinário e o que passa para gente, com as fontes. Não é diagnóstico.
 - Convite para conversar com o veterinário sobre castração, que pode ser dispensado.
 - Peso em gramas para quem pesa menos de um quilo, como passarinho e filhote.

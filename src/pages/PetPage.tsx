@@ -4,6 +4,7 @@ import { A, Avatar, Tabs, tone } from '@/app/parts';
 import { useApp } from '@/app/store';
 import { Costs, Health, HistoryTab, RoutineTab, Summary } from '@/features/pet/tabs';
 import { active, calm, pet } from '@/shared/lib/care';
+import { forLife } from '@/shared/lib/diseases';
 import { age } from '@/shared/lib/dates';
 import { PET_TABS, petUrl, type PetTab } from '@/shared/lib/routes';
 import { join, kindOf, weight } from '@/shared/lib/text';
@@ -36,7 +37,7 @@ export function PetPage() {
   return (
     <div className="fic" ref={root}>
       <div className="ph pc" style={tone(p.col)}><div className="in"><div className="tt1"><h1>{p.name}</h1><p className="mut">{join([kindOf(p), age(p.birth)])}</p>
-        <div className="cx">{kg && <span className="chip num">{weight(kg.kg)}</span>}{p.al && <span className="chip no">Alergia: {p.al.toLowerCase()}</span>}{p.arq && <span className="chip">Arquivado</span>}</div>{p.arq && <div className="acts"><button type="button" className="btn p" data-unarq={id} onClick={() => bringBack(p)}>Reativar</button></div>}</div>
+        <div className="cx">{kg && <span className="chip num">{weight(kg.kg)}</span>}{p.al && <span className="chip no">Alergia: {p.al.toLowerCase()}</span>}{forLife(s, id).map((x) => <span key={x.id} className="chip no">{x.name}</span>)}{p.arq && <span className="chip">Arquivado</span>}</div>{p.arq && <div className="acts"><button type="button" className="btn p" data-unarq={id} onClick={() => bringBack(p)}>Reativar</button></div>}</div>
         <span className="pt" style={{ viewTransitionName: `p-${id}` }}><Face look={p} sleeping={calm(s, id)} /></span></div></div>
       <div className="in pc" style={tone(p.col)}>
         {others.length > 0 && <div className="fl sw1" role="group" aria-label="Trocar de bicho">{others.map((q) => <A key={q.id} to={petUrl(q.id, tab)}><Avatar p={q} /><span className="n">{q.name}</span></A>)}</div>}
