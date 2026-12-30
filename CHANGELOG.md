@@ -2,6 +2,13 @@
 
 O que mudou em cada versão. O app mostra este arquivo em Sobre > Novidades, e a publicação usa o trecho da versão nas notas da release.
 
+## 1.4.1 (30/12/2026)
+
+- No modo escuro, cada bicho tem uma cor mais viva e mais fácil de diferenciar.
+- O aviso de data vencida aparece melhor no modo escuro.
+- O círculo de "feito hoje" e o da ração mostram com clareza quanto falta.
+- Contornos mais fortes na bolinha de marcar e nos campos, no modo claro.
+
 ## 1.4.0 (22/12/2026)
 
 - Remédio com quantidade e unidade: comprimido, líquido (ml), gotas, cápsula, sachê, pomada ou spray, com ¼ e ½ a um toque. Dá para continuar escrevendo do seu jeito.
