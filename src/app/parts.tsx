@@ -3,12 +3,12 @@ import { Link, useNavigate } from 'react-router';
 import { animate, canAnimate, openForm, openMenu, setUi, toggleFold, useApp } from '@/app/store';
 import { clinicOf, phoneOf } from '@/shared/lib/clinics';
 import { PERIODS, PERIOD_KEYS, type Period } from '@/shared/lib/money';
-import type { Clinic, Pet } from '@/shared/lib/types';
+import { darkOf, type Clinic, type Pet } from '@/shared/lib/types';
 import { Face } from '@/shared/ui/Face';
 import { Icon, type IconName } from '@/shared/ui/Icon';
 
 /** A pet's colour as the source of every tone of a block. */
-export const tone = (c?: string) => ({ '--c': c }) as CSSProperties;
+export const tone = (c?: string) => ({ '--c': c, '--ck': c && darkOf(c) }) as CSSProperties;
 
 interface AProps { to: string; className?: string; children: ReactNode; /** section to land on */ sec?: string; style?: CSSProperties; current?: boolean; id?: string; onClick?: () => void; hidden?: boolean }
 /** Navigation with the page transition, where the browser and the person allow it. */

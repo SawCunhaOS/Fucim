@@ -82,6 +82,10 @@ export type Deletable = Exclude<ListName, 'plan'>;
 export const SPECIES: Record<Species, string> = { gato: 'Gato', cachorro: 'Cachorro', coelho: 'Coelho', ave: 'Ave', outro: 'Outro' };
 export const COATS: Coat[] = ['liso', 'tigrado', 'branco'];
 export const CARD = ['#ffd45c', '#84c8fd', '#fbaf78', '#aaeec0', '#e4d9ff', '#e3b3c9'];
+/** The same cards in the dark theme. Chosen by hand: a formula turned them into tones too close to each other. */
+export const CARD_DARK: Record<string, string> = { '#ffd45c': '#574100', '#84c8fd': '#003f7c', '#fbaf78': '#522400', '#aaeec0': '#053b2c', '#e4d9ff': '#362251', '#e3b3c9': '#70264f' };
+/** A colour outside the six still gets a dark tone, worked out from it. */
+export const darkOf = (c: string) => CARD_DARK[c] ?? `oklch(from ${c} calc(.27 + (l - .75)*.75) min(calc(c*.75),.085) h)`;
 export const FUR = ['#e8a55b', '#c98a4b', '#8d8f94', '#33363b', '#f3efe6', '#7a5438'];
 export const VAX_KINDS: Record<VaxKind, string> = { vacina: 'Vacina', vermifugo: 'Remédio de verme', antipulga: 'Remédio de pulga e carrapato' };
 /** [key, title, hint] */

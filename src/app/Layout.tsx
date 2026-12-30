@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { CopyButton } from '@/app/CopyButton';
 import { A, Avatar, F, M, tone, useGo } from '@/app/parts';
+import { darkOf } from '@/shared/lib/types';
 import { clearFresh, fixHour, forgetUnreadable, openMenu, retry, setUi, undo, useApp } from '@/app/store';
 import { SheetHost } from '@/features/sheet/SheetHost';
 import { Welcome } from '@/features/welcome/Welcome';
@@ -73,7 +74,7 @@ export function Layout() {
   const { pathname } = useLocation(), go = useNavigate(), move = useGo(), { s, ui, sheetOpen } = useApp(), { screen, pet: id } = screenOf(pathname), first = !s.pets.length && !s.hi, inner = INNER.includes(screen), color = screen === 'bicho' ? pet(s, id)?.col : undefined;
   useScreenChange(); useKeepFocus();
   // the top bar takes the pet's colour on its page
-  useLayoutEffect(() => { document.body.dataset.k = first ? 'welcome' : screen; document.body.style.setProperty('--pf', color ? `light-dark(${color},oklch(from ${color} calc(.27 + (l - .75)*.75) min(calc(c*.75),.085) h))` : 'var(--bg)'); }, [screen, color, first]);
+  useLayoutEffect(() => { document.body.dataset.k = first ? 'welcome' : screen; document.body.style.setProperty('--pf', color ? `light-dark(${color},${darkOf(color)})` : 'var(--bg)'); }, [screen, color, first]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (first || sheetOpen || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('input,textarea,select')) return;
